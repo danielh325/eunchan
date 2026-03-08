@@ -119,7 +119,7 @@ const ProjectCard = ({ p, index, isHero = false }: { p: typeof projects[0]; inde
       )}
       <div className="p-6 relative">
         <span className="text-[10px] font-bold text-primary uppercase tracking-[0.2em]">{p.tag}</span>
-        <h3 className="text-xl font-display text-foreground mt-2 mb-3 group-hover:text-primary transition-colors">{p.title}</h3>
+        <h3 className="text-xl font-bold text-foreground mt-2 mb-3 group-hover:text-primary transition-colors">{p.title}</h3>
         <p className="text-sm text-muted-foreground leading-relaxed">{p.description}</p>
       </div>
     </motion.div>
