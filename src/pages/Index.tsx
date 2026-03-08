@@ -301,7 +301,7 @@ const Index = () => {
                 >
                   <div className="sm:col-span-2 pt-1 flex flex-col items-start gap-2">
                     {exp.logo && (
-                      <div className="w-10 h-10 rounded-lg bg-secondary border border-border/50 flex items-center justify-center overflow-hidden p-1.5">
+                      <div className="w-14 h-14 rounded-lg bg-secondary border border-border/50 flex items-center justify-center overflow-hidden p-2">
                         <img src={exp.logo} alt={exp.org} className="w-full h-full object-contain" />
                       </div>
                     )}
