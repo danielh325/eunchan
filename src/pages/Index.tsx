@@ -278,7 +278,7 @@ const Index = () => {
               ].map((skill) => (
                 <span
                   key={skill}
-                  className="rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary"
+                  className="rounded-full bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary"
                 >
                   {skill}
                 </span>
