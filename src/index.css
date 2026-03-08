@@ -69,8 +69,8 @@
   }
 
   ::selection {
-    background: hsl(217 91% 60% / 0.3);
-    color: hsl(210 40% 96%);
+    background: hsl(215 60% 50% / 0.3);
+    color: hsl(210 30% 96%);
   }
 }
 
