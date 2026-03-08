@@ -15,26 +15,7 @@ const experiences = [
     org: "3D CURE",
     role: "Founder & 3D CAD Designer / Prosthetist",
     period: "Mar 2024 – Present",
-    desc: "Designed 70+ prosthetics and surgical devices. MOUs with 5 hospitals & 2 med-tech firms. AwardX 3rd place in East Africa.",
-    highlight: true,
-    logo: cureLogo,
-    featured: true,
-  },
-  {
-    org: "Stanford SCi3",
-    role: "Research Assistant — CT/PET Segmentation, BiRAT Project",
-    period: "May 2025 – Present",
-    desc: "Research segmentation of CT/PET images using Computer Vision and Imalytics under Prof. Frezghi Habte. 3D-designing novel mice beds for MRI scans. Programming DICOM decompression pipelines for the BiRAT project. Best Presentation awardee at the Medical Imaging Techniques symposium (250 attendees).",
-    logo: stanfordLogo,
-    featured: true,
-  },
-  {
-    org: "Yee Collins Research Group (YCRG)",
-    role: "Machine Learning Researcher",
-    period: "Mar 2026 – Present",
-    logo: ycrgLogo,
-    featured: true,
-  },
+    desc: "Designed 70+ prosthetics and surgical devices. MOUs with 5 hospitals & 2 med-tech firms. AwardX 3rd place in East Africach segmentation of CT/PET images using Computer Vision and Imalytics under Prof. Frezghi Habte. 3D-designing novel mice beds for MRI scans. Programming DICOM decompression pipelines for the BiRAT project. Best PresentaCT/PET image segmentation and DICOM pipelines under Prof. Frezghi Habte. Best Presentation awardee
   {
     org: "Armauer Hansen Research Institute",
     role: "Visiting Assistant Researcher",
