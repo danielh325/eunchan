@@ -412,7 +412,7 @@ const Index = () => {
             </ul>
 
             {/* Publications */}
-            <h3 className="text-xs font-bold uppercase tracking-widest text-foreground mt-14 mb-4">Publications</h3>
+            <h3 className="text-sm font-bold uppercase tracking-widest text-foreground mt-16 mb-5">Publications</h3>
             <ul className="space-y-3">
               {[
                 "AI-based malaria forecasting using satellite data (Oxford)",
