@@ -299,7 +299,12 @@ const Index = () => {
                   transition={{ duration: 0.4, delay: i * 0.05 }}
                   className="group relative grid sm:grid-cols-8 gap-2 rounded-lg p-4 hover:bg-card hover:shadow-sm transition-all duration-200 -mx-4"
                 >
-                  <div className="sm:col-span-2 pt-1">
+                  <div className="sm:col-span-2 pt-1 flex flex-col items-start gap-2">
+                    {exp.logo && (
+                      <div className="w-10 h-10 rounded-lg bg-secondary border border-border/50 flex items-center justify-center overflow-hidden p-1.5">
+                        <img src={exp.logo} alt={exp.org} className="w-full h-full object-contain" />
+                      </div>
+                    )}
                     <p className="text-xs font-medium text-muted-foreground/70 uppercase tracking-wide">
                       {exp.period}
                     </p>
@@ -358,7 +363,7 @@ const Index = () => {
                     rel={p.link ? "noopener noreferrer" : undefined}
                     className="group relative grid sm:grid-cols-8 gap-4 rounded-lg p-4 hover:bg-card hover:shadow-sm transition-all duration-200 -mx-4"
                   >
-                    <div className="sm:col-span-2">
+                    <div className="sm:col-span-3">
                       <div className="rounded-md overflow-hidden border border-border/50 aspect-video">
                         <img
                           src={p.image}
@@ -368,7 +373,7 @@ const Index = () => {
                         />
                       </div>
                     </div>
-                    <div className="sm:col-span-6">
+                    <div className="sm:col-span-5">
                       <h3 className="text-lg font-semibold text-foreground group-hover:text-primary transition-colors leading-snug inline-flex items-center gap-1">
                         {p.title}
                         {p.link && <ArrowUpRight size={16} className="opacity-0 group-hover:opacity-100 transition-all group-hover:-translate-y-0.5" />}
