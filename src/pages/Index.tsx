@@ -404,7 +404,7 @@ const Index = () => {
                   whileInView={{ opacity: 1 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.3, delay: i * 0.04 }}
-                  className="text-base text-muted-foreground leading-relaxed pl-4 border-l-2 border-border hover:border-primary hover:text-foreground transition-colors"
+                  className="text-lg text-muted-foreground leading-relaxed pl-5 border-l-2 border-border hover:border-primary hover:text-foreground transition-colors"
                 >
                   {award}
                 </motion.li>
