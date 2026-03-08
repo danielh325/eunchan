@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { ExternalLink, ChevronDown } from "lucide-react";
-import projectStanford from "@/assets/project-stanford.jpg";
-import projectWolfram from "@/assets/project-wolfram.jpg";
+import project3dcure from "@/assets/project-3dcure.jpg";
+import projectStanford from "@/assets/project-stanford.png";
+import projectWolfram from "@/assets/project-wolfram.png";
 import projectSpringmass from "@/assets/project-springmass.jpg";
 import projectEataway from "@/assets/project-eataway.jpg";
 import projectYes from "@/assets/project-yes.jpg";
@@ -15,7 +16,7 @@ const projects = [
     tag: "Social Impact",
     description:
       "Designing and manufacturing 3D-printed prosthetics, braces, and surgical tools for patients and refugees across Ethiopia. Partnered with 5 hospitals and 2 medical companies. Featured in Dumari News for a fundraising 5K run in Amsterdam.",
-    image: "https://www.dumari.nl/news/wp-content/uploads/2025/05/WhatsApp-Image-2025-05-25-at-15.00.26.jpeg",
+    image: project3dcure,
     link: "https://3d-cure.vercel.app/",
     featured: true,
   },
