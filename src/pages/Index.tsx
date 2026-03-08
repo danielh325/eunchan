@@ -169,16 +169,16 @@ const Index = () => {
               transition={{ duration: 0.5 }}
             >
               <div className="mb-6">
-                <div className="w-20 h-20 rounded-full overflow-hidden ring-2 ring-border mb-6">
+                <div className="w-28 h-28 rounded-full overflow-hidden ring-2 ring-border mb-8">
                   <img src={profileImg} alt="Eunchan Hwang" className="w-full h-full object-cover object-top" />
                 </div>
-                <h1 className="text-5xl font-bold tracking-tight text-foreground">
+                <h1 className="text-6xl lg:text-7xl font-bold tracking-tight text-foreground">
                   Eunchan Hwang
                 </h1>
-                <h2 className="mt-3 text-xl font-medium text-foreground/80">
+                <h2 className="mt-4 text-2xl font-medium text-foreground/80">
                   Researcher · Founder · Bioengineer
                 </h2>
-                <p className="mt-4 max-w-xs text-base leading-relaxed text-muted-foreground">
+                <p className="mt-5 max-w-sm text-lg leading-relaxed text-muted-foreground">
                   Building 3D-printed prosthetics for underserved communities. Biomedical AI research at Stanford, AHRI & Wolfram.
                 </p>
               </div>
