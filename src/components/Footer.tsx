@@ -1,9 +1,27 @@
+import { motion } from "framer-motion";
+
 const Footer = () => (
-  <footer className="py-8 border-t border-border">
-    <div className="max-w-5xl mx-auto px-6 text-center">
-      <p className="text-xs text-muted-foreground">
-        © {new Date().getFullYear()} Eunchan Hwang. All rights reserved.
-      </p>
+  <footer className="py-10 border-t border-border/30">
+    <div className="max-w-6xl mx-auto px-6">
+      <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+        <p className="font-display text-lg text-foreground">
+          E<span className="text-gradient">.</span>H
+        </p>
+        <p className="text-xs text-muted-foreground/50">
+          © {new Date().getFullYear()} Eunchan Hwang — Built with passion.
+        </p>
+        <div className="flex gap-6">
+          {["About", "Experience", "Projects", "Contact"].map((l) => (
+            <a
+              key={l}
+              href={`#${l.toLowerCase()}`}
+              className="text-xs text-muted-foreground/50 hover:text-primary transition-colors"
+            >
+              {l}
+            </a>
+          ))}
+        </div>
+      </div>
     </div>
   </footer>
 );

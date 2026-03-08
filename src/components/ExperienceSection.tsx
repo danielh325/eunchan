@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { ChevronDown } from "lucide-react";
+import { motion, useInView, AnimatePresence } from "framer-motion";
 import stanfordLogo from "@/assets/logos/stanford.png";
 import wolframLogo from "@/assets/logos/wolfram.svg";
 import cureLogo from "@/assets/logos/3dcure.png";
@@ -58,7 +59,6 @@ const experiences = [
     logo: traLogo,
     featured: true,
   },
-  // --- Collapsible ---
   {
     org: "Stanford Deliberative Democracy Lab",
     role: "Climate Leaders Fellowship",
@@ -93,75 +93,94 @@ const experiences = [
   },
 ];
 
-const ExperienceCard = ({ exp }: { exp: typeof experiences[0] }) => (
-  <div
-    className={`relative pl-8 pb-10 border-l-2 ${
-      exp.highlight ? "border-accent" : "border-border"
-    } last:pb-0`}
-  >
-    <div
-      className={`absolute left-0 top-1 w-3 h-3 rounded-full -translate-x-[7px] ${
-        exp.highlight ? "bg-accent" : "bg-muted-foreground/40"
-      }`}
-    />
-    <div className="flex items-start gap-3">
-      {exp.logo && (
-        <div className="w-14 h-14 rounded-xl bg-background border border-border flex items-center justify-center overflow-hidden shrink-0 p-1.5">
-          <img src={exp.logo} alt={exp.org} className="w-full h-full object-contain" />
+const ExperienceCard = ({ exp, index }: { exp: typeof experiences[0]; index: number }) => {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-50px" });
+
+  return (
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, x: -30 }}
+      animate={isInView ? { opacity: 1, x: 0 } : {}}
+      transition={{ duration: 0.6, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
+      className="group relative pl-8 pb-10 border-l border-border/50 last:pb-0 hover:border-l-primary/50 transition-colors"
+    >
+      <div className={`absolute left-0 top-2 w-2.5 h-2.5 rounded-full -translate-x-[5.5px] transition-colors ${
+        exp.highlight ? "bg-primary" : "bg-muted-foreground/30 group-hover:bg-primary/50"
+      }`} />
+
+      <div className="flex items-start gap-4">
+        {exp.logo && (
+          <div className="w-12 h-12 rounded-xl bg-secondary border border-border/50 flex items-center justify-center overflow-hidden shrink-0 p-1.5 group-hover:border-primary/20 transition-colors">
+            <img src={exp.logo} alt={exp.org} className="w-full h-full object-contain" />
+          </div>
+        )}
+        <div className="flex-1 min-w-0">
+          <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-1">
+            <h3 className="text-base font-semibold text-foreground group-hover:text-primary transition-colors">{exp.org}</h3>
+            <span className="text-xs text-muted-foreground/60 shrink-0 font-mono">{exp.period}</span>
+          </div>
+          <p className="text-sm text-primary/80 font-medium mb-1">{exp.role}</p>
+          {exp.location && <p className="text-xs text-muted-foreground mb-1">📍 {exp.location}</p>}
+          {exp.desc && <p className="text-sm text-muted-foreground leading-relaxed">{exp.desc}</p>}
         </div>
-      )}
-      <div className="flex-1 min-w-0">
-        <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-1">
-          <h3 className="text-base font-semibold text-foreground">{exp.org}</h3>
-          <span className="text-xs text-muted-foreground shrink-0">{exp.period}</span>
-        </div>
-        <p className="text-sm text-accent font-medium mb-1">{exp.role}</p>
-        {exp.location && <p className="text-xs text-muted-foreground mb-1">{exp.location}</p>}
-        {exp.desc && <p className="text-sm text-muted-foreground leading-relaxed">{exp.desc}</p>}
       </div>
-    </div>
-  </div>
-);
+    </motion.div>
+  );
+};
 
 const ExperienceSection = () => {
   const [expanded, setExpanded] = useState(false);
   const featured = experiences.filter((e) => e.featured);
   const rest = experiences.filter((e) => !e.featured);
+  const ref = useRef(null);
 
   return (
-    <section id="experience" className="py-24 bg-secondary/40">
-      <div className="max-w-5xl mx-auto px-6">
-        <h2 className="text-3xl md:text-4xl font-display text-foreground mb-12">Experience</h2>
+    <section id="experience" className="py-32 relative noise">
+      <div className="absolute inset-0 bg-secondary/30" />
+      <div className="max-w-6xl mx-auto px-6 relative z-10" ref={ref}>
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.7 }}
+        >
+          <div className="flex items-center gap-4 mb-4">
+            <span className="text-xs font-semibold text-primary tracking-[0.3em] uppercase">02</span>
+            <div className="h-px flex-1 max-w-[60px] bg-primary/30" />
+          </div>
+          <h2 className="text-4xl md:text-5xl font-display text-foreground mb-16">
+            Experi<span className="text-gradient italic">ence</span>
+          </h2>
+        </motion.div>
+
         <div className="space-y-0">
           {featured.map((exp, i) => (
-            <ExperienceCard key={i} exp={exp} />
+            <ExperienceCard key={i} exp={exp} index={i} />
           ))}
 
-          {rest.length > 0 && (
-            <>
-              <div
-                className={`overflow-hidden transition-all duration-500 ${
-                  expanded ? "max-h-[2000px] opacity-100" : "max-h-0 opacity-0"
-                }`}
-              >
-                {rest.map((exp, i) => (
-                  <ExperienceCard key={`rest-${i}`} exp={exp} />
-                ))}
-              </div>
-
-              <button
-                onClick={() => setExpanded(!expanded)}
-                className="mt-6 ml-8 inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline transition-colors"
-              >
-                {expanded ? "Show less" : `Show ${rest.length} more experiences`}
-                <ChevronDown
-                  size={16}
-                  className={`transition-transform duration-300 ${expanded ? "rotate-180" : ""}`}
-                />
-              </button>
-            </>
-          )}
+          <AnimatePresence>
+            {expanded && rest.map((exp, i) => (
+              <ExperienceCard key={`rest-${i}`} exp={exp} index={i} />
+            ))}
+          </AnimatePresence>
         </div>
+
+        {rest.length > 0 && (
+          <motion.button
+            onClick={() => setExpanded(!expanded)}
+            whileHover={{ x: 5 }}
+            className="mt-8 ml-8 inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-foreground transition-colors"
+          >
+            {expanded ? "Show less" : `Show ${rest.length} more`}
+            <motion.span
+              animate={{ rotate: expanded ? 180 : 0 }}
+              transition={{ duration: 0.3 }}
+            >
+              <ChevronDown size={16} />
+            </motion.span>
+          </motion.button>
+        )}
       </div>
     </section>
   );
