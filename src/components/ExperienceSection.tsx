@@ -15,14 +15,10 @@ const experiences = [
     org: "3D CURE",
     role: "Founder & 3D CAD Designer / Prosthetist",
     period: "Mar 2024 – Present",
-    desc: "Designed 70+ prosthetics and surgical devices. MOUs with 5 hospitals & 2 med-tech firms. AwardX 3rd place in East Africa image segmentation and DICOM pipelines under Prof. Frezghi Habte. Best Presentation awardeechers. Working with CHS Advisory and Addis Ababa University for mentorship and publication. Hosted 10+ workshops.",
-    logo: CT/PET image segmentation and DICOM pipelines under Prof. Frezghi Habte. Best Presentation awardeertebral/spinal components, oral-maxillofacial models, and femoral/orthopedic fixation guides.",
+    desc: "Designed 70+ prosthetics and surgical devices. MOUs with 5 hospitals & 2 med-tech firms. AwardX 3rd place in East Africa image segmentation and DICOM pipelines under Prof. Frezghi Habte. Best Presentation awardeertebral/spinal components, oral-maxillofacial models, and femoral/orthopedic fixation guides.",
   },
   {
-    org: "Future Impact Initiative (NX3)",
-    role: "ML/AI Researcher",
-    period: "Jun – Sep 2025",
-    desc: "Selected as 1 of 50 globally for the Nexus AI Fellowship. Developed 8 AI projects spanning CV, NLP, and RL. Co-auGraduate-level research on robotic hand manipulation (<8% acceptance). Builtug 2025 – Present",
+    org: "Future ImpaCT/PET image segmentation and DICOM pipelines under Prof. Frezghi Habte. Best Presentation awardeePresent",
     logo: wolframLogo,
   },
 ];
@@ -35,11 +31,7 @@ const ExperienceCard = ({ exp, index }: { exp: typeof experiences[0]; index: num
     <motion.div
       ref={ref}
       initial={{ opacity: 0, x: -30 }}
-      animate={isInView ? { opacity: 1, x: 0 } : {}}
-      transition={{ duration: 0.6, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
-      className="group relative pl-8 pb-10 border-l border-border/50 last:pb-0 hover:border-l-primary/50 transition-colors"
-    >
-      <div className={`absolute left-0 top-2 w-2.5 h-2.5 rounded-full -translate-x-[5.5px] transition-colors ${
+      animate={isInViGraduate-level research on robotic hand manipulation (<8% acceptance). Built     <div className={`absolute left-0 top-2 w-2.5 h-2.5 rounded-full -translate-x-[5.5px] transition-colors ${
         exp.highlight ? "bg-primary" : "bg-muted-foreground/30 group-hover:bg-primary/50"
       }`} />
 
