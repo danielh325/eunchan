@@ -15,28 +15,17 @@ const experiences = [
     org: "3D CURE",
     role: "Founder & 3D CAD Designer / Prosthetist",
     period: "Mar 2024 – Present",
-    desc: "Designed 70+ prosthetics and surgical devices. MOUs with 5 hospitals & 2 med-tech firms. AwardX 3rd place in East Africach segmentation of CT/PET images using Computer Vision and Imalytics under Prof. Frezghi Habte. 3D-designing novel mice beds for MRI scans. Programming DICOM decompression pipelines for the BiRAT project. Best PresentaCT/PET image segmentation and DICOM pipelines under Prof. Frezghi Habte. Best Presentation awardee
+    desc: "Designed 70+ prosthetics and surgical devices. MOUs with 5 hospitals & 2 med-tech firms. AwardX 3rd place in East Africa image segmentation and DICOM pipelines under Prof. Frezghi Habte. Best Presentation awardee
   {
     org: "Armauer Hansen Research Institute",
     role: "Visiting Assistant Researcher",
-    period: "Feb 2026 – Present",
-    location: "Addis Ababa, Ethiopia",
-    logo: ahriLogo,
-    featured: true,
-  },
-  {
-    org: "Wolfram Summer Research Program",
-    role: "Research Fellow",
-    period: "Jun – Jul 2025",
-    desc: "Admitted to intensive 3-week program (<8% acceptance). Conducted graduate-level research on robotic/prosthetic hand manipulation. Produced full-closure grasp-map analysis with friction-cone and minimum-wrench validation. Built forward and inverse kinematics models in Wolfram Language.",
+    period: "Feb 2026 – PresenCT/PET image segmentation and DICOM pipelines under Prof. Frezghi Habte. Best Presentation awardee on robotic/prosthetic hand manipulation. Produced full-closure grasp-map analysis with friction-cone and minimum-wrench validation. Built forward and inverse kinematics models in Wolfram Language.",
     logo: wolframLogo,
     featured: true,
   },
   {
     org: "GM3D Tech Institute / MCM Hospital",
-    role: "Bioengineer Technician / Intern",
-    period: "Nov 2023 – Present",
-    desc: "Designed 10+ 3D-printed prosthetics at Myung Sung Christian Medical Center. Collaborated with doctors and prosthetists on functional/aesthetic requirements. Conducted testing and quality checks. Developed proficiency in 3D scanning/CAD software.",
+    role: "Bioengineer Technician /Graduate-level research on robotic hand manipulation (<8% acceptance). Builtecks. Developed proficiency in 3D scanning/CAD software.",
     featured: true,
   },
   {
