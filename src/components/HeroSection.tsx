@@ -1,4 +1,4 @@
-import profileImg from "@/assets/profile-placeholder.png";
+import profileImg from "@/assets/profile-photo.jpeg";
 import { Mail, Linkedin } from "lucide-react";
 
 const HeroSection = () => {
