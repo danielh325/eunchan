@@ -70,8 +70,8 @@
   }
 
   ::selection {
-    background: hsl(215 60% 50% / 0.3);
-    color: hsl(210 30% 96%);
+    background: hsl(215 50% 45% / 0.2);
+    color: hsl(222 47% 11%);
   }
 }
 
