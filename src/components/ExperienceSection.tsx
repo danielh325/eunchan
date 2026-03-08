@@ -15,7 +15,7 @@ const experiences = [
     org: "3D CURE",
     role: "Founder & 3D CAD Designer / Prosthetist",
     period: "Mar 2024 – Present",
-    desc: "Founded and established 3D CURE. Designed 70+ prosthetics/braces/casts/medical & surgical devices. Executed MOUs with 5 hospitals & 2 med-tech firms. Developed colostomy devices, stethoscopes, tongue depressors, mesh-lattice orthopedic implants, and socket molds. AwardX 2025 3rd place in East Africa; partnered with NGO Dumari to raise $2,000+.",
+    desc: "Designed 70+ prosthetics and surgical devices. MOUs with 5 hospitals & 2 med-tech firms. AwardX 3rd place in East Africa.",
     highlight: true,
     logo: cureLogo,
     featured: true,
