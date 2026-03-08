@@ -169,16 +169,16 @@ const Index = () => {
               transition={{ duration: 0.5 }}
             >
               <div className="mb-6">
-                <div className="w-20 h-20 rounded-full overflow-hidden ring-2 ring-border mb-6">
+                <div className="w-28 h-28 rounded-full overflow-hidden ring-2 ring-border mb-8">
                   <img src={profileImg} alt="Eunchan Hwang" className="w-full h-full object-cover object-top" />
                 </div>
-                <h1 className="text-5xl font-bold tracking-tight text-foreground">
+                <h1 className="text-6xl lg:text-7xl font-bold tracking-tight text-foreground">
                   Eunchan Hwang
                 </h1>
-                <h2 className="mt-3 text-xl font-medium text-foreground/80">
+                <h2 className="mt-4 text-2xl font-medium text-foreground/80">
                   Researcher · Founder · Bioengineer
                 </h2>
-                <p className="mt-4 max-w-xs text-base leading-relaxed text-muted-foreground">
+                <p className="mt-5 max-w-sm text-lg leading-relaxed text-muted-foreground">
                   Building 3D-printed prosthetics for underserved communities. Biomedical AI research at Stanford, AHRI & Wolfram.
                 </p>
               </div>
@@ -256,15 +256,15 @@ const Index = () => {
           <section id="about" className="mb-24 scroll-mt-24">
             <SectionLabel className="lg:hidden">ABOUT</SectionLabel>
             <div className="space-y-5">
-              <p className="text-lg leading-relaxed text-muted-foreground">
+              <p className="text-xl leading-relaxed text-muted-foreground">
                 I'm an IB Diploma student (Class of 2026) at ICS Addis Ababa with a <span className="text-foreground font-medium">1540 SAT</span>. I founded{" "}
                 <Highlight>3D CURE</Highlight> to design and manufacture prosthetics and medical devices for patients across Ethiopia.
               </p>
-              <p className="text-lg leading-relaxed text-muted-foreground">
+              <p className="text-xl leading-relaxed text-muted-foreground">
                 Currently a research fellow at <Highlight>Stanford SCi3</Highlight>,{" "}
                 <Highlight>AHRI</Highlight>, and the <Highlight>Wolfram Summer Research Program</Highlight>. Publishing 3 papers on AI-driven healthcare and 3D-printing.
               </p>
-              <p className="text-lg leading-relaxed text-muted-foreground">
+              <p className="text-xl leading-relaxed text-muted-foreground">
                 Co-founded <Highlight>Developers Ethiopia Inc.</Highlight> to build AI-integrated textbooks for 6,000+ students across 200+ schools.
               </p>
             </div>
@@ -278,7 +278,7 @@ const Index = () => {
               ].map((skill) => (
                 <span
                   key={skill}
-                  className="rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary"
+                  className="rounded-full bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary"
                 >
                   {skill}
                 </span>
@@ -305,11 +305,11 @@ const Index = () => {
                     </p>
                   </div>
                   <div className="sm:col-span-6">
-                    <h3 className="text-base font-semibold text-foreground group-hover:text-primary transition-colors leading-snug">
+                    <h3 className="text-lg font-semibold text-foreground group-hover:text-primary transition-colors leading-snug">
                       {exp.role} · {exp.org}
                     </h3>
                     {exp.desc && (
-                      <p className="mt-1.5 text-sm text-muted-foreground leading-relaxed">
+                      <p className="mt-2 text-base text-muted-foreground leading-relaxed">
                         {exp.desc}
                       </p>
                     )}
@@ -318,7 +318,7 @@ const Index = () => {
                         {exp.tags.map((tag) => (
                           <span
                             key={tag}
-                            className="rounded-full bg-primary/10 px-2.5 py-0.5 text-[11px] font-medium text-primary"
+                            className="rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary"
                           >
                             {tag}
                           </span>
@@ -369,18 +369,18 @@ const Index = () => {
                       </div>
                     </div>
                     <div className="sm:col-span-6">
-                      <h3 className="text-base font-semibold text-foreground group-hover:text-primary transition-colors leading-snug inline-flex items-center gap-1">
+                      <h3 className="text-lg font-semibold text-foreground group-hover:text-primary transition-colors leading-snug inline-flex items-center gap-1">
                         {p.title}
-                        {p.link && <ArrowUpRight size={14} className="opacity-0 group-hover:opacity-100 transition-all group-hover:-translate-y-0.5" />}
+                        {p.link && <ArrowUpRight size={16} className="opacity-0 group-hover:opacity-100 transition-all group-hover:-translate-y-0.5" />}
                       </h3>
-                      <p className="mt-1.5 text-sm text-muted-foreground leading-relaxed">
+                      <p className="mt-2 text-base text-muted-foreground leading-relaxed">
                         {p.description}
                       </p>
                       <div className="mt-3 flex flex-wrap gap-1.5">
                         {p.tags.map((tag) => (
                           <span
                             key={tag}
-                            className="rounded-full bg-primary/10 px-2.5 py-0.5 text-[11px] font-medium text-primary"
+                            className="rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary"
                           >
                             {tag}
                           </span>
@@ -404,7 +404,7 @@ const Index = () => {
                   whileInView={{ opacity: 1 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.3, delay: i * 0.04 }}
-                  className="text-base text-muted-foreground leading-relaxed pl-4 border-l-2 border-border hover:border-primary hover:text-foreground transition-colors"
+                  className="text-lg text-muted-foreground leading-relaxed pl-5 border-l-2 border-border hover:border-primary hover:text-foreground transition-colors"
                 >
                   {award}
                 </motion.li>
@@ -412,14 +412,14 @@ const Index = () => {
             </ul>
 
             {/* Publications */}
-            <h3 className="text-xs font-bold uppercase tracking-widest text-foreground mt-14 mb-4">Publications</h3>
+            <h3 className="text-sm font-bold uppercase tracking-widest text-foreground mt-16 mb-5">Publications</h3>
             <ul className="space-y-3">
               {[
                 "AI-based malaria forecasting using satellite data (Oxford)",
                 "Domain Generalization of TB diagnosis on Chest X-rays (Cornell/Stanford)",
                 "3D-printing technology for medical equipment manufacturing (IJHSR/IYRC/SSRN)",
               ].map((pub, i) => (
-                <li key={i} className="text-sm text-muted-foreground leading-relaxed pl-4 border-l-2 border-primary/30">
+                <li key={i} className="text-base text-muted-foreground leading-relaxed pl-5 border-l-2 border-primary/30">
                   {pub}
                 </li>
               ))}
