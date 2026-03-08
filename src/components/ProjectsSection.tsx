@@ -16,7 +16,7 @@ const projects = [
     tag: "Social Impact",
     description:
       "Designing and manufacturing 3D-printed prosthetics, braces, and surgical tools for patients and refugees across Ethiopia. Partnered with 5 hospitals and 2 medical companies. Featured in Dumari News for a fundraising 5K run in Amsterdam.",
-    image: "https://www.dumari.nl/news/wp-content/uploads/2025/05/WhatsApp-Image-2025-05-25-at-15.00.26.jpeg",
+    image: project3dcure,
     link: "https://3d-cure.vercel.app/",
     featured: true,
   },
