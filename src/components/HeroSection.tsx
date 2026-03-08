@@ -53,9 +53,7 @@ const HeroSection = () => {
               transition={{ duration: 0.8, delay: 0.6 }}
               className="text-base md:text-lg text-muted-foreground leading-relaxed max-w-md mb-10"
             >
-              Building 3D-printed prosthetics for underserved communities.
-              Researching at the intersection of biomedical engineering and AI/ML
-              at Stanford, AHRI, and YCRG.
+              3D-printed prosthetics for underserved communities. Biomedical AI research at Stanford, AHRI & YCRG.
             </motion.p>
 
             <motion.div

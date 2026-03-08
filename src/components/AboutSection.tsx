@@ -49,28 +49,12 @@ const AboutSection = () => {
           <div className="md:col-span-3">
             <FadeInWhenVisible delay={0.1}>
               <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-                I'm a student at the International Community School of Addis Ababa pursuing an IB Diploma (Class of 2026).
-                SAT: 1540 | IB HL: Math AA, Physics, Computer Science, Economics | AP Calculus AB/BC (5).
+                IB Diploma student (Class of 2026) at ICS Addis Ababa. SAT: 1540. Founder of <span className="text-primary font-medium">3D CURE</span> — designing 70+ prosthetics and medical devices for patients across Ethiopia.
               </p>
             </FadeInWhenVisible>
             <FadeInWhenVisible delay={0.2}>
-              <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-                As the founder of <span className="text-primary font-medium">3D CURE</span>, I've designed and manufactured 70+
-                3D-printed prosthetics, braces, casts, and surgical devices for patients and refugees in Ethiopia — executing MOUs with
-                5 hospitals & 2 med-tech firms, and partnering with NGO Dumari to raise $2,000+.
-              </p>
-            </FadeInWhenVisible>
-            <FadeInWhenVisible delay={0.3}>
-              <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-                I've completed research fellowships at Stanford's SCi3 center (Best Presentation awardee), the Armauer Hansen Research Institute,
-                and the Wolfram Summer Research Program (&lt;8% acceptance). I'm currently publishing 3 research papers on AI-based malaria forecasting,
-                TB diagnosis domain generalization, and 3D-printing in healthcare.
-              </p>
-            </FadeInWhenVisible>
-            <FadeInWhenVisible delay={0.35}>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                Beyond research, I co-founded <span className="text-primary font-medium">Developers Ethiopia Inc.</span>, collaborating with
-                Camara Education to develop AI-integrated smart textbooks impacting 200+ schools and 6,000+ students.
+                Research fellow at Stanford SCi3, AHRI, and the Wolfram Summer Research Program. Publishing 3 papers on AI-driven healthcare and 3D-printing. Co-founded <span className="text-primary font-medium">Developers Ethiopia Inc.</span> to build AI-integrated textbooks for 6,000+ students.
               </p>
             </FadeInWhenVisible>
           </div>
