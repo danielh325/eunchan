@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { ExternalLink, ChevronDown } from "lucide-react";
-import projectStanford from "@/assets/project-stanford.jpg";
-import projectWolfram from "@/assets/project-wolfram.jpg";
+import project3dcure from "@/assets/project-3dcure.jpg";
+import projectStanford from "@/assets/project-stanford.png";
+import projectWolfram from "@/assets/project-wolfram.png";
 import projectSpringmass from "@/assets/project-springmass.jpg";
 import projectEataway from "@/assets/project-eataway.jpg";
 import projectYes from "@/assets/project-yes.jpg";
