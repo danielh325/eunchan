@@ -419,7 +419,7 @@ const Index = () => {
                 "Domain Generalization of TB diagnosis on Chest X-rays (Cornell/Stanford)",
                 "3D-printing technology for medical equipment manufacturing (IJHSR/IYRC/SSRN)",
               ].map((pub, i) => (
-                <li key={i} className="text-sm text-muted-foreground leading-relaxed pl-4 border-l-2 border-primary/30">
+                <li key={i} className="text-base text-muted-foreground leading-relaxed pl-5 border-l-2 border-primary/30">
                   {pub}
                 </li>
               ))}
