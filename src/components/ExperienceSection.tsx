@@ -15,14 +15,9 @@ const experiences = [
     org: "3D CURE",
     role: "Founder & 3D CAD Designer / Prosthetist",
     period: "Mar 2024 – Present",
-    desc: "Designed 70+ prosthetics and surgical devices. MOUs with 5 hospitals & 2 med-tech firms. AwardX 3rd place in East Africa image segmentation and DICOM pipelines under Prof. Frezghi Habte. Best Presentation awardeeped proficiency in 3D scanning/CAD software.",
-    featured: true,
-  },
-  {
-    org: "Universal Limbs",
-    role: "3D CAD DesiCT/PET image segmentation and DICOM pipelines under Prof. Frezghi Habte. Best Presentation awardeeo-President / Co-Founder, Lead Software Engineer",
+    desc: "Designed 70+ prosthetics and surgical devices. MOUs with 5 hospitals & 2 med-tech firms. AwardX 3rd place in East Africa image segmentation and DICOM pipelines under Prof. Frezghi Habte. Best Presentation awardeeo-President / Co-Founder, Lead Software Engineer",
     period: "Aug 2023 – Present",
-    desc: "Collaborating with Camara Education to develop AI-integrated smart textbooks (Ollama 3:2) impacting 200+ schools and 6,000+ students. Built website software for schools, hospitals, and NGOs. Taught 30 students programming (HTML, Python,Graduate-level research on robotic hand manipulation (<8% acceptance). Builtudent researchers. Working with CHS Advisory and Addis Ababa University for mentorship and publication. Hosted 10+ workshops.",
+    desc: "Collaborating with Camara EdCT/PET image segmentation and DICOM pipelines under Prof. Frezghi Habte. Best Presentation awardeechers. Working with CHS Advisory and Addis Ababa University for mentorship and publication. Hosted 10+ workshops.",
     logo: traLogo,
     featured: true,
   },
@@ -33,10 +28,7 @@ const experiences = [
     logo: stanfordLogo,
   },
   {
-    org: "CHi — Corner for Healthcare Innovation Lab",
-    role: "Student Researcher",
-    period: "Mar 2024 – Present",
-    desc: "Conducted research on utilizing 3D-printing for medical equipment and academic simulations. Produced anatomical and surgical models: vertebral/spinal components, oral-maxillofacial models, and femoral/orthopedic fixation guides.",
+    org: "CHiGraduate-level research on robotic hand manipulation (<8% acceptance). Builtl models: vertebral/spinal components, oral-maxillofacial models, and femoral/orthopedic fixation guides.",
   },
   {
     org: "Future Impact Initiative (NX3)",
