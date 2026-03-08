@@ -305,11 +305,11 @@ const Index = () => {
                     </p>
                   </div>
                   <div className="sm:col-span-6">
-                    <h3 className="text-base font-semibold text-foreground group-hover:text-primary transition-colors leading-snug">
+                    <h3 className="text-lg font-semibold text-foreground group-hover:text-primary transition-colors leading-snug">
                       {exp.role} · {exp.org}
                     </h3>
                     {exp.desc && (
-                      <p className="mt-1.5 text-sm text-muted-foreground leading-relaxed">
+                      <p className="mt-2 text-base text-muted-foreground leading-relaxed">
                         {exp.desc}
                       </p>
                     )}
