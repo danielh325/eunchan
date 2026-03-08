@@ -10,23 +10,143 @@ import fiiLogo from "@/assets/logos/fii.png";
 import tksLogo from "@/assets/logos/tks.png";
 import ycrgLogo from "@/assets/logos/ycrg.png";
 
-const experiences = [
+interface Experience {
+  org: string;
+  role: string;
+  period: string;
+  desc?: string;
+  highlight?: boolean;
+  logo?: string;
+  featured?: boolean;
+  location?: string;
+}
+
+const experiences: Experience[] = [
   {
     org: "3D CURE",
     role: "Founder & 3D CAD Designer / Prosthetist",
     period: "Mar 2024 – Present",
-    desc: "Designed 70+ prosthetics and surgical devices. MOUs with 5 hospitals & 2 med-tech firms. AwardX 3rd place in East Africa image segmentation and DICOM pipelines under Prof. Frezghi Habte. Best Presentation awardeePresent",
+    desc: "70+ prosthetics and surgical devices. MOUs with 5 hospitals & 2 med-tech firms. AwardX 3rd place in East Africa.",
+    highlight: true,
+    logo: cureLogo,
+    featured: true,
+  },
+  {
+    org: "Stanford SCi3",
+    role: "Research Assistant — CT/PET Segmentation",
+    period: "May 2025 – Present",
+    desc: "CT/PET segmentation and DICOM pipelines under Prof. Frezghi Habte. Best Presentation awardee.",
+    logo: stanfordLogo,
+    featured: true,
+  },
+  {
+    org: "Yee Collins Research Group (YCRG)",
+    role: "Machine Learning Researcher",
+    period: "Mar 2026 – Present",
+    logo: ycrgLogo,
+    featured: true,
+  },
+  {
+    org: "Armauer Hansen Research Institute",
+    role: "Visiting Assistant Researcher",
+    period: "Feb 2026 – Present",
+    location: "Addis Ababa, Ethiopia",
+    logo: ahriLogo,
+    featured: true,
+  },
+  {
+    org: "Wolfram Summer Research Program",
+    role: "Research Fellow",
+    period: "Jun – Jul 2025",
+    desc: "Robotic hand manipulation research (<8% acceptance). Kinematics models in Wolfram Language.",
+    logo: wolframLogo,
+    featured: true,
+  },
+  {
+    org: "GM3D Tech Institute / MCM Hospital",
+    role: "Bioengineer Technician / Intern",
+    period: "Nov 2023 – Present",
+    desc: "10+ 3D-printed prosthetics. Collaborated with doctors on functional requirements.",
+    featured: true,
+  },
+  {
+    org: "Universal Limbs",
+    role: "3D CAD Designer / Prosthetist",
+    period: "Feb 2025 – Present",
+    location: "Vancouver, Canada (Remote)",
+    desc: "Modular prosthetics in SolidWorks/Fusion 360 — 30% faster fabrication, 20% lower cost.",
+    featured: true,
+  },
+  {
+    org: "Developers Ethiopia Inc.",
+    role: "Co-President / Co-Founder",
+    period: "Aug 2023 – Present",
+    desc: "AI-integrated smart textbooks for 200+ schools and 6,000+ students.",
+    featured: true,
+  },
+  {
+    org: "Teen Research Association",
+    role: "COO/CTO & Co-founder",
+    period: "Feb 2024 – Present",
+    desc: "300+ student researchers. Partnered with Addis Ababa University. 10+ workshops.",
+    logo: traLogo,
+    featured: true,
+  },
+  {
+    org: "Stanford Deliberative Democracy Lab",
+    role: "Climate Leaders Fellowship",
+    period: "Feb 2026 – Present",
+    logo: stanfordLogo,
+  },
+  {
+    org: "CHi — Corner for Healthcare Innovation Lab",
+    role: "Student Researcher",
+    period: "Mar 2024 – Present",
+    desc: "3D-printed anatomical and surgical models for medical research.",
+  },
+  {
+    org: "Future Impact Initiative (NX3)",
+    role: "ML/AI Researcher",
+    period: "Jun – Sep 2025",
+    desc: "1 of 50 globally. 8 AI projects across CV, NLP, and RL.",
+    logo: fiiLogo,
+  },
+  {
+    org: "The Knowledge Society (TKS)",
+    role: "Student Scholar",
+    period: "Sep 2025 – Present",
+    logo: tksLogo,
+  },
+  {
+    org: "Wolfram",
+    role: "Student Ambassador",
+    period: "Aug 2025 – Present",
     logo: wolframLogo,
   },
 ];
 
-const ExperienceCard = ({ exp, index }: { exp: typeof experiences[0]; index: number CT/PET image segmentation and DICOM pipelines under Prof. Frezghi Habte. Best Presentation awardeeassName={`absolute left-0 top-2 w-2.5 h-2.5 rounded-full -translate-x-[5.5px] transition-colors ${
+const ExperienceCard = ({ exp, index }: { exp: Experience; index: number }) => {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-50px" });
+
+  return (
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, x: -30 }}
+      animate={isInView ? { opacity: 1, x: 0 } : {}}
+      transition={{ duration: 0.6, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
+      className="group relative pl-8 pb-10 border-l border-border/50 last:pb-0 hover:border-l-primary/50 transition-colors"
+    >
+      <div className={`absolute left-0 top-2 w-2.5 h-2.5 rounded-full -translate-x-[5.5px] transition-colors ${
         exp.highlight ? "bg-primary" : "bg-muted-foreground/30 group-hover:bg-primary/50"
       }`} />
 
       <div className="flex items-start gap-4">
         {exp.logo && (
-          <div className="w-12 h-12 rounded-xl bg-secondary bGraduate-level research on robotic hand manipulation (<8% acceptance). Built      )}
+          <div className="w-12 h-12 rounded-xl bg-secondary border border-border/50 flex items-center justify-center overflow-hidden shrink-0 p-1.5 group-hover:border-primary/20 transition-colors">
+            <img src={exp.logo} alt={exp.org} className="w-full h-full object-contain" />
+          </div>
+        )}
         <div className="flex-1 min-w-0">
           <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-1">
             <h3 className="text-base font-semibold text-foreground group-hover:text-primary transition-colors">{exp.org}</h3>
