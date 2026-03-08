@@ -106,7 +106,7 @@ const ExperienceCard = ({ exp }: { exp: typeof experiences[0] }) => (
     />
     <div className="flex items-start gap-3">
       {exp.logo && (
-        <div className="w-10 h-10 rounded-lg bg-background border border-border flex items-center justify-center overflow-hidden shrink-0 p-1">
+        <div className="w-14 h-14 rounded-xl bg-background border border-border flex items-center justify-center overflow-hidden shrink-0 p-1.5">
           <img src={exp.logo} alt={exp.org} className="w-full h-full object-contain" />
         </div>
       )}
