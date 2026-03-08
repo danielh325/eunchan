@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,35 +6,35 @@
 
 @layer base {
   :root {
-    --background: 40 20% 98%;
-    --foreground: 220 20% 12%;
+    --background: 220 14% 4%;
+    --foreground: 60 9% 92%;
 
-    --card: 40 15% 96%;
-    --card-foreground: 220 20% 12%;
+    --card: 220 14% 8%;
+    --card-foreground: 60 9% 92%;
 
-    --popover: 40 20% 98%;
-    --popover-foreground: 220 20% 12%;
+    --popover: 220 14% 4%;
+    --popover-foreground: 60 9% 92%;
 
-    --primary: 220 60% 22%;
-    --primary-foreground: 40 20% 98%;
+    --primary: 45 100% 60%;
+    --primary-foreground: 220 14% 4%;
 
-    --secondary: 40 15% 93%;
-    --secondary-foreground: 220 20% 12%;
+    --secondary: 220 12% 12%;
+    --secondary-foreground: 60 9% 92%;
 
-    --muted: 40 10% 92%;
-    --muted-foreground: 220 10% 46%;
+    --muted: 220 10% 15%;
+    --muted-foreground: 220 10% 55%;
 
-    --accent: 24 80% 55%;
-    --accent-foreground: 40 20% 98%;
+    --accent: 45 100% 60%;
+    --accent-foreground: 220 14% 4%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 40 15% 88%;
-    --input: 40 15% 88%;
-    --ring: 220 60% 22%;
+    --border: 220 12% 14%;
+    --input: 220 12% 14%;
+    --ring: 45 100% 60%;
 
-    --radius: 0.5rem;
+    --radius: 0.75rem;
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
@@ -45,38 +45,12 @@
     --sidebar-border: 220 13% 91%;
     --sidebar-ring: 217.2 91.2% 59.8%;
 
-    --font-display: 'DM Serif Display', serif;
-    --font-body: 'DM Sans', sans-serif;
-  }
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'Space Grotesk', sans-serif;
 
-  .dark {
-    --background: 220 20% 8%;
-    --foreground: 40 15% 92%;
-    --card: 220 18% 12%;
-    --card-foreground: 40 15% 92%;
-    --popover: 220 20% 8%;
-    --popover-foreground: 40 15% 92%;
-    --primary: 40 20% 92%;
-    --primary-foreground: 220 20% 8%;
-    --secondary: 220 15% 16%;
-    --secondary-foreground: 40 15% 92%;
-    --muted: 220 12% 18%;
-    --muted-foreground: 220 10% 60%;
-    --accent: 24 80% 55%;
-    --accent-foreground: 40 20% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 220 15% 20%;
-    --input: 220 15% 20%;
-    --ring: 40 20% 92%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --gradient-gold: linear-gradient(135deg, hsl(45 100% 60%), hsl(35 100% 50%));
+    --gradient-subtle: linear-gradient(135deg, hsl(220 14% 8%), hsl(220 14% 12%));
+    --shadow-glow: 0 0 60px -12px hsl(45 100% 60% / 0.15);
   }
 }
 
@@ -93,10 +67,49 @@
   h1, h2, h3, h4 {
     font-family: var(--font-display);
   }
+
+  ::selection {
+    background: hsl(45 100% 60% / 0.3);
+    color: hsl(60 9% 92%);
+  }
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  .text-gradient {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .border-gradient {
+    border-image: var(--gradient-gold) 1;
+  }
+
+  .glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .glass {
+    background: hsl(220 14% 8% / 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .noise {
+    position: relative;
+  }
+
+  .noise::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
   }
 }
