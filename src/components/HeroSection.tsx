@@ -40,12 +40,12 @@ const HeroSection = () => {
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              className="text-6xl md:text-7xl lg:text-8xl font-boldeground leading-[0.95] mb-8"
+              className="text-6xl md:text-7xl lg:text-8xl font-bold text-foreground leading-[0.95] mb-8"
             >
               Eunchan
               <br />
-              <span className="text-gradient itwan>
-     </motion.h1>
+              <span className="text-gradient">Hwang</span>
+            </motion.h1>
 
             <motion.p
               initial={{ opacity: 0, y: 30 }}
