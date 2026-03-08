@@ -33,8 +33,8 @@ const AboutSection = () => {
             <span className="text-xs font-semibold text-primary tracking-[0.3em] uppercase">01</span>
             <div className="h-px flex-1 max-w-[60px] bg-primary/30" />
           </div>
-          <h2 className="text-4xl md:text-5xl font-display text-foreground mb-16">
-            About <span className="text-gradient italic">Me</span>
+           <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-16">
+             About <span className="text-gradient">Me</span>
           </h2>
         </FadeInWhenVisible>
 
