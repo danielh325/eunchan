@@ -1,4 +1,8 @@
 import { ExternalLink } from "lucide-react";
+import projectStanford from "@/assets/project-stanford.jpg";
+import projectWolfram from "@/assets/project-wolfram.jpg";
+import projectSpringmass from "@/assets/project-springmass.jpg";
+import projectEataway from "@/assets/project-eataway.jpg";
 
 const projects = [
   {
@@ -14,6 +18,7 @@ const projects = [
     tag: "Research",
     description:
       "Developing DICOM compression programs and server backup pipelines. Research segmentation of CT/PET images using Computer Vision and Imalytics.",
+    image: projectStanford,
     link: "https://med.stanford.edu/sci3.html",
   },
   {
@@ -21,19 +26,22 @@ const projects = [
     tag: "Wolfram",
     description:
       "Modeled wrist-driven kinematics and performed force-closure grasp analysis for prosthetic hands designed for underserved communities, using Wolfram Language.",
-    link: "https://www.wolfram.com/summer-research-program/",
+    image: projectWolfram,
+    link: "https://community.wolfram.com/groups/-/m/t/3503134",
   },
   {
     title: "Spring-Mass Running Model",
     tag: "Computational",
     description:
       "Extended a classical spring-mass model into a two-segment hip-knee system, deriving phase-based motion equations and modeling a full apex-to-apex step cycle.",
+    image: projectSpringmass,
   },
   {
     title: "EatAway",
     tag: "Startup",
     description:
       "Entrepreneur in residence at YFS'26 — building an AI-driven food platform.",
+    image: projectEataway,
   },
 ];
 
@@ -51,7 +59,7 @@ const ProjectsSection = () => {
               }`}
             >
               {p.image && (
-                <div className="h-56 md:h-72 overflow-hidden">
+                <div className={`${i === 0 ? "h-56 md:h-72" : "h-48"} overflow-hidden`}>
                   <img
                     src={p.image}
                     alt={p.title}
