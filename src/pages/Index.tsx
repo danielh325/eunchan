@@ -256,15 +256,15 @@ const Index = () => {
           <section id="about" className="mb-24 scroll-mt-24">
             <SectionLabel className="lg:hidden">ABOUT</SectionLabel>
             <div className="space-y-5">
-              <p className="text-lg leading-relaxed text-muted-foreground">
+              <p className="text-xl leading-relaxed text-muted-foreground">
                 I'm an IB Diploma student (Class of 2026) at ICS Addis Ababa with a <span className="text-foreground font-medium">1540 SAT</span>. I founded{" "}
                 <Highlight>3D CURE</Highlight> to design and manufacture prosthetics and medical devices for patients across Ethiopia.
               </p>
-              <p className="text-lg leading-relaxed text-muted-foreground">
+              <p className="text-xl leading-relaxed text-muted-foreground">
                 Currently a research fellow at <Highlight>Stanford SCi3</Highlight>,{" "}
                 <Highlight>AHRI</Highlight>, and the <Highlight>Wolfram Summer Research Program</Highlight>. Publishing 3 papers on AI-driven healthcare and 3D-printing.
               </p>
-              <p className="text-lg leading-relaxed text-muted-foreground">
+              <p className="text-xl leading-relaxed text-muted-foreground">
                 Co-founded <Highlight>Developers Ethiopia Inc.</Highlight> to build AI-integrated textbooks for 6,000+ students across 200+ schools.
               </p>
             </div>
