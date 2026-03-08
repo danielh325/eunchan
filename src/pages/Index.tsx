@@ -363,7 +363,7 @@ const Index = () => {
                     rel={p.link ? "noopener noreferrer" : undefined}
                     className="group relative grid sm:grid-cols-8 gap-4 rounded-lg p-4 hover:bg-card hover:shadow-sm transition-all duration-200 -mx-4"
                   >
-                    <div className="sm:col-span-2">
+                    <div className="sm:col-span-3">
                       <div className="rounded-md overflow-hidden border border-border/50 aspect-video">
                         <img
                           src={p.image}
@@ -373,7 +373,7 @@ const Index = () => {
                         />
                       </div>
                     </div>
-                    <div className="sm:col-span-6">
+                    <div className="sm:col-span-5">
                       <h3 className="text-lg font-semibold text-foreground group-hover:text-primary transition-colors leading-snug inline-flex items-center gap-1">
                         {p.title}
                         {p.link && <ArrowUpRight size={16} className="opacity-0 group-hover:opacity-100 transition-all group-hover:-translate-y-0.5" />}
