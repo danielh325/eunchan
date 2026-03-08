@@ -149,9 +149,9 @@ const ExperienceSection = () => {
             <span className="text-xs font-semibold text-primary tracking-[0.3em] uppercase">02</span>
             <div className="h-px flex-1 max-w-[60px] bg-primary/30" />
           </div>
-          <h2 className="text-4xl md:text-5xl font-display text-foreground mb-16">
-            Experi<span className="text-gradient italic">ence</span>
-          </h2>
+           <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-16">
+             Experi<span className="text-gradient">ence</span>
+           </h2>
         </motion.div>
 
         <div className="space-y-0">

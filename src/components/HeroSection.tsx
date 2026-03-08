@@ -40,12 +40,12 @@ const HeroSection = () => {
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              className="text-6xl md:text-7xl lg:text-8xl font-boldforeground leading-[0.95] mb-8"
+              className="text-6xl md:text-7xl lg:text-8xl font-boldeground leading-[0.95] mb-8"
             >
               Eunchan
               <br />
               <span className="text-gradient itwan>
-            </motion.h1>
+     </motion.h1>
 
             <motion.p
               initial={{ opacity: 0, y: 30 }}
@@ -66,7 +66,7 @@ const HeroSection = () => {
             >
               <a
                 href="mailto:eunchanh325@gmail.com"
-                className="group inline-flex items-center gap-2 px-7 py-3.5 bg-primary text-primary-foreground rounded-full text-sm font-semibold hover:shadow-[0_0_30px_-5px_hsl(45_100%_60215_50%_45%/0.3ion-all duration-300"
+                className="group inline-flex items-center gap-2 px-7 py-3.5 bg-primary text-primary-foreground rounded-full text-sm font-semibold hover:shadow-[0_0_30px_-5px_hsl(45_100%_60215_50%_45215_50%_45%/0.3ration-300"
               >
                 <Mail size={16} /> Get in Touch
                 <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
@@ -94,7 +94,7 @@ const HeroSection = () => {
                 { num: "3", label: "Research Labs" },
               ].map((stat) => (
                 <div key={stat.label}>
-                  <p className="text-2xl font-display text-gradient">{stat.num}</p>
+                  <p className="text-2xl font-display teboldient">{stat.num}</p>
                   <p className="text-xs text-muted-foreground mt-1">{stat.label}</p>
                 </div>
               ))}

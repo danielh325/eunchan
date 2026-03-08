@@ -4,9 +4,9 @@ const Footer = () => (
   <footer className="py-10 border-t border-border/30">
     <div className="max-w-6xl mx-auto px-6">
       <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-        <p className="font-display text-lg text-foreground">
-          E<span className="text-gradient">.</span>H
-        </p>
+         <p className="text-lg font-bold text-foreground">
+           Eunchan<span className="text-gradient"> H</span>
+         </p>
         <p className="text-xs text-muted-foreground/50">
           © {new Date().getFullYear()} Eunchan Hwang — Built with passion.
         </p>

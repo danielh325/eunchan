@@ -144,9 +144,9 @@ const ProjectsSection = () => {
             <span className="text-xs font-semibold text-primary tracking-[0.3em] uppercase">03</span>
             <div className="h-px flex-1 max-w-[60px] bg-primary/30" />
           </div>
-          <h2 className="text-4xl md:text-5xl font-display text-foreground mb-16">
-            Proj<span className="text-gradient italic">ects</span>
-          </h2>
+           <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-16">
+             Proj<span className="text-gradient">ects</span>
+           </h2>
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-6">

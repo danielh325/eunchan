@@ -39,7 +39,7 @@ const ContactSection = () => {
         >
           <a
             href="mailto:eunchanh325@gmail.com"
-            className="group inline-flex items-center gap-3 px-8 py-4 bg-primary text-primary-foreground rounded-full text-sm font-semibold hover:shadow-[0_0_40px_-5px_hsl(45_100%_60%/0.4)] transition-all duration-300"
+            className="group inline-flex items-center gap-3 px-8 py-4 bg-primary text-primary-foreground rounded-full text-sm font-semibold hover:shadow-[0_0_40px_-5px_hsl(215_50%_45%/0.3)] transition-all duration-300"
           >
             <Mail size={18} />
             eunchanh325@gmail.com
