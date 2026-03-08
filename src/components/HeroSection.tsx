@@ -18,7 +18,7 @@ const HeroSection = () => {
           className="absolute bottom-20 left-20 w-[400px] h-[400px] bg-primary/5 rounded-full blur-[100px]"
         />
         {/* Grid overlay */}
-        <div className="absolute inset-0 bg-[linear-gradient(hsl(220_12%_14%/0.3)_1px,transparent_1px),linear-gradient(90deg,hsl(220_12%_14%/0.3)_1px,transparent_1px)] bg-[size:60px_60px]" />
+        <div className="absolute inset-0 bg-[linear-gradient(hsl(220_13%_91%/0.5)_1px,transparent_1px),linear-gradient(90deg,hsl(220_13%_91%/0.5)_1px,transparent_1px)] bg-[size:60px_60px]" />
       </div>
 
       <div className="max-w-6xl mx-auto px-6 w-full relative z-10">
