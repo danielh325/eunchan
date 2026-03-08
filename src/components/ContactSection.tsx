@@ -18,7 +18,7 @@ const ContactSection = () => {
           className="text-center"
         >
           <div className="flex items-center justify-center gap-4 mb-4">
-            <span className="text-xs font-semibold text-primary tracking-[0.3em] uppercase">04</span>
+            <span className="text-xs font-semibold text-primary tracking-[0.3em] uppercase">05</span>
             <div className="h-px w-[60px] bg-primary/30" />
           </div>
            <h2 className="text-5xl md:text-7xl font-bold text-foreground mb-6">

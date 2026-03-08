@@ -6,6 +6,7 @@ const navLinks = [
   { label: "About", href: "#about" },
   { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
+  { label: "Awards", href: "#awards" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -47,11 +48,22 @@ const Navbar = () => {
             </motion.a>
           ))}
           <motion.a
-            href="mailto:eunchanh325@gmail.com"
+            href="/Eunchan_Hwang_Resume_CV.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.8, duration: 0.5 }}
-            className="ml-4 px-5 py-2 text-sm font-medium bg-primary text-primary-foreground rounded-full hover:opacity-90 transition-opacity"
+            className="ml-2 px-5 py-2 text-sm font-medium border border-border text-foreground rounded-full hover:border-primary/50 hover:text-primary transition-all"
+          >
+            Resume
+          </motion.a>
+          <motion.a
+            href="mailto:eunchanh325@gmail.com"
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.9, duration: 0.5 }}
+            className="ml-2 px-5 py-2 text-sm font-medium bg-primary text-primary-foreground rounded-full hover:opacity-90 transition-opacity"
           >
             Say Hello
           </motion.a>

@@ -2,8 +2,15 @@ import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
 
-const skills = ["Bibliometrics", "Data Analysis", "CAD", "3D Printing", "AI/ML", "Computer Vision", "Wolfram Language"];
-const languages = ["Korean (Native)", "English (Native)", "Amharic", "Spanish"];
+const skills = [
+  "Python (NumPy, TensorFlow, PyTorch)",
+  "Java", "JavaScript/React", "PHP", "SQL", "HTML/CSS",
+  "3D CAD (Fusion 360, Meshmixer, Tinkercad)",
+  "Additive Manufacturing (UltiMaker Cura, MakerBot, Bambu Lab)",
+  "Bibliometrics", "Data Analysis", "AI/ML", "Computer Vision",
+  "Wolfram Language", "DICOM Imaging"
+];
+const languages = ["Korean (Native)", "English (Native)", "Amharic (Elementary)", "Spanish (Elementary)"];
 
 const FadeInWhenVisible = ({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) => {
   const ref = useRef(null);
@@ -33,8 +40,8 @@ const AboutSection = () => {
             <span className="text-xs font-semibold text-primary tracking-[0.3em] uppercase">01</span>
             <div className="h-px flex-1 max-w-[60px] bg-primary/30" />
           </div>
-           <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-16">
-             About <span className="text-gradient">Me</span>
+          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-16">
+            About <span className="text-gradient">Me</span>
           </h2>
         </FadeInWhenVisible>
 
@@ -43,21 +50,27 @@ const AboutSection = () => {
             <FadeInWhenVisible delay={0.1}>
               <p className="text-lg text-muted-foreground leading-relaxed mb-6">
                 I'm a student at the International Community School of Addis Ababa pursuing an IB Diploma (Class of 2026).
-                My work spans biomedical engineering, AI/ML research, and social entrepreneurship.
+                SAT: 1540 | IB HL: Math AA, Physics, Computer Science, Economics | AP Calculus AB/BC (5).
               </p>
             </FadeInWhenVisible>
             <FadeInWhenVisible delay={0.2}>
               <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-                As the founder of <span className="text-primary font-medium">3D CURE</span>, I've designed and manufactured 150+
-                3D-printed prosthetics and medical devices for patients and refugees in Ethiopia — partnering with
-                5 hospitals and 2 medical companies.
+                As the founder of <span className="text-primary font-medium">3D CURE</span>, I've designed and manufactured 70+
+                3D-printed prosthetics, braces, casts, and surgical devices for patients and refugees in Ethiopia — executing MOUs with
+                5 hospitals & 2 med-tech firms, and partnering with NGO Dumari to raise $2,000+.
               </p>
             </FadeInWhenVisible>
             <FadeInWhenVisible delay={0.3}>
+              <p className="text-lg text-muted-foreground leading-relaxed mb-6">
+                I've completed research fellowships at Stanford's SCi3 center (Best Presentation awardee), the Armauer Hansen Research Institute,
+                and the Wolfram Summer Research Program (&lt;8% acceptance). I'm currently publishing 3 research papers on AI-based malaria forecasting,
+                TB diagnosis domain generalization, and 3D-printing in healthcare.
+              </p>
+            </FadeInWhenVisible>
+            <FadeInWhenVisible delay={0.35}>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                I've completed research fellowships at Stanford's SCi3 center, the Armauer Hansen Research Institute,
-                and the Wolfram Summer Research Program. I'm passionate about using technology to create tangible impact
-                in underserved communities.
+                Beyond research, I co-founded <span className="text-primary font-medium">Developers Ethiopia Inc.</span>, collaborating with
+                Camara Education to develop AI-integrated smart textbooks impacting 200+ schools and 6,000+ students.
               </p>
             </FadeInWhenVisible>
           </div>
@@ -65,15 +78,15 @@ const AboutSection = () => {
           <div className="md:col-span-2 space-y-10">
             <FadeInWhenVisible delay={0.2}>
               <div>
-                <h3 className="text-xs font-semibold text-primary uppercase tracking-[0.2em] mb-5">Skills</h3>
+                <h3 className="text-xs font-semibold text-primary uppercase tracking-[0.2em] mb-5">Technical Skills</h3>
                 <div className="flex flex-wrap gap-2">
                   {skills.map((s, i) => (
                     <motion.span
                       key={s}
                       initial={{ opacity: 0, scale: 0.8 }}
                       animate={isInView ? { opacity: 1, scale: 1 } : {}}
-                      transition={{ delay: 0.4 + i * 0.05, duration: 0.4 }}
-                      className="px-4 py-2 bg-secondary text-secondary-foreground text-xs font-medium rounded-full border border-border/50 hover:border-primary/30 hover:text-primary transition-all duration-300"
+                      transition={{ delay: 0.4 + i * 0.03, duration: 0.4 }}
+                      className="px-3 py-1.5 bg-secondary text-secondary-foreground text-xs font-medium rounded-full border border-border/50 hover:border-primary/30 hover:text-primary transition-all duration-300"
                     >
                       {s}
                     </motion.span>
@@ -87,7 +100,7 @@ const AboutSection = () => {
                 <h3 className="text-xs font-semibold text-primary uppercase tracking-[0.2em] mb-5">Languages</h3>
                 <div className="flex flex-wrap gap-2">
                   {languages.map((l) => (
-                    <span key={l} className="px-4 py-2 bg-secondary text-secondary-foreground text-xs font-medium rounded-full border border-border/50">
+                    <span key={l} className="px-3 py-1.5 bg-secondary text-secondary-foreground text-xs font-medium rounded-full border border-border/50">
                       {l}
                     </span>
                   ))}
@@ -103,6 +116,9 @@ const AboutSection = () => {
                     "ICS Addis Ababa — IB Diploma (2023–2026)",
                     "ASU Dual Enrollment — CHM114",
                     "Oxford Saïd — AI & Digital Transformation",
+                    "Stanford Code in Place",
+                    "Harvard CS50",
+                    "MIT BWSI Online",
                   ].map((ed) => (
                     <p key={ed} className="text-sm text-muted-foreground pl-4 border-l-2 border-border hover:border-primary/50 transition-colors">
                       {ed}

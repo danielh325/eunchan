@@ -66,10 +66,18 @@ const HeroSection = () => {
             >
               <a
                 href="mailto:eunchanh325@gmail.com"
-                className="group inline-flex items-center gap-2 px-7 py-3.5 bg-primary text-primary-foreground rounded-full text-sm font-semibold hover:shadow-[0_0_30px_-5px_hsl(45_100%_60215_50%_45215_50%_45%/0.3ration-300"
+                className="group inline-flex items-center gap-2 px-7 py-3.5 bg-primary text-primary-foreground rounded-full text-sm font-semibold hover:shadow-[0_0_30px_-5px_hsl(215_50%_45%/0.3)] transition-all duration-300"
               >
                 <Mail size={16} /> Get in Touch
                 <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
+              </a>
+              <a
+                href="/Eunchan_Hwang_Resume_CV.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-7 py-3.5 border border-border text-foreground rounded-full text-sm font-medium hover:border-primary/50 hover:text-primary transition-all duration-300"
+              >
+                📄 View CV
               </a>
               <a
                 href="https://www.linkedin.com/in/eunchan-hwang"
