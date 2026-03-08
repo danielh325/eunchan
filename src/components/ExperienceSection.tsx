@@ -15,17 +15,7 @@ const experiences = [
     org: "3D CURE",
     role: "Founder & 3D CAD Designer / Prosthetist",
     period: "Mar 2024 – Present",
-    desc: "Designed 70+ prosthetics and surgical devices. MOUs with 5 hospitals & 2 med-tech firms. AwardX 3rd place in East Africa image segmentation and DICOM pipelines under Prof. Frezghi Habte. Best Presentation awardee
-  {
-    org: "Armauer Hansen Research Institute",
-    role: "Visiting Assistant Researcher",
-    period: "Feb 2026 – PresenCT/PET image segmentation and DICOM pipelines under Prof. Frezghi Habte. Best Presentation awardee on robotic/prosthetic hand manipulation. Produced full-closure grasp-map analysis with friction-cone and minimum-wrench validation. Built forward and inverse kinematics models in Wolfram Language.",
-    logo: wolframLogo,
-    featured: true,
-  },
-  {
-    org: "GM3D Tech Institute / MCM Hospital",
-    role: "Bioengineer Technician /Graduate-level research on robotic hand manipulation (<8% acceptance). Builtecks. Developed proficiency in 3D scanning/CAD software.",
+    desc: "Designed 70+ prosthetics and surgical devices. MOUs with 5 hospitals & 2 med-tech firms. AwardX 3rd place in East Africa image segmentation and DICOM pipelines under Prof. Frezghi Habte. Best Presentation awardee on robotic/prosthetic hand manipulation. Produced full-closure grasp-map analysis with friction-cone and minimum-wrench validCT/PET image segmentation and DICOM pipelines under Prof. Frezghi Habte. Best Presentation awardeeped proficiency in 3D scanning/CAD software.",
     featured: true,
   },
   {
@@ -33,12 +23,7 @@ const experiences = [
     role: "3D CAD Designer / Prosthetist",
     period: "Feb 2025 – Present",
     location: "Vancouver, Canada (Remote)",
-    desc: "Designed modular, parametric prosthetics in SolidWorks/Fusion 360, reducing fabrication time by 30%. Engineered novel 3D-printable elastomer and PLA composite materials, cutting per-unit cost by 20%. Led cross-functional engineering team on open-source models from e-NABLE.",
-    featured: true,
-  },
-  {
-    org: "Developers Ethiopia Inc.",
-    role: "Co-President / Co-Founder, Lead Software Engineer",
+    desc: "Designed modular, parametric prosthetics in SolidWorks/Fusion 360, reducing fabrication time by Graduate-level research on robotic hand manipulation (<8% acceptance). Built    role: "Co-President / Co-Founder, Lead Software Engineer",
     period: "Aug 2023 – Present",
     desc: "Collaborating with Camara Education to develop AI-integrated smart textbooks (Ollama 3:2) impacting 200+ schools and 6,000+ students. Built website software for schools, hospitals, and NGOs. Taught 30 students programming (HTML, Python, Java).",
     featured: true,
