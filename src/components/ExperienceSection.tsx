@@ -13,18 +13,18 @@ import ycrgLogo from "@/assets/logos/ycrg.png";
 const experiences = [
   {
     org: "3D CURE",
-    role: "Founder & President",
-    period: "Feb 2024 – Present",
-    desc: "Designed 150+ 3D-printed prosthetics/medical devices for patients & refugees. Partnered with 5 hospitals and 2 medical companies.",
+    role: "Founder & 3D CAD Designer / Prosthetist",
+    period: "Mar 2024 – Present",
+    desc: "Founded and established 3D CURE. Designed 70+ prosthetics/braces/casts/medical & surgical devices. Executed MOUs with 5 hospitals & 2 med-tech firms. Developed colostomy devices, stethoscopes, tongue depressors, mesh-lattice orthopedic implants, and socket molds. AwardX 2025 3rd place in East Africa; partnered with NGO Dumari to raise $2,000+.",
     highlight: true,
     logo: cureLogo,
     featured: true,
   },
   {
     org: "Stanford SCi3",
-    role: "Researcher — CT/PET Segmentation, BiRAT Project",
-    period: "Aug 2025 – Present",
-    desc: "Research segmentation of CT/PET images using Computer Vision, develop 3D mouse beds, and contribute to DICOM compression & server backup pipelines.",
+    role: "Research Assistant — CT/PET Segmentation, BiRAT Project",
+    period: "May 2025 – Present",
+    desc: "Research segmentation of CT/PET images using Computer Vision and Imalytics under Prof. Frezghi Habte. 3D-designing novel mice beds for MRI scans. Programming DICOM decompression pipelines for the BiRAT project. Best Presentation awardee at the Medical Imaging Techniques symposium (250 attendees).",
     logo: stanfordLogo,
     featured: true,
   },
@@ -47,15 +47,37 @@ const experiences = [
     org: "Wolfram Summer Research Program",
     role: "Research Fellow",
     period: "Jun – Jul 2025",
-    desc: "Selected for intensive 3-week program (<10%). Developed prosthetic hand kinematics study under Dr. Stephen Wolfram's mentorship.",
+    desc: "Admitted to intensive 3-week program (<8% acceptance). Conducted graduate-level research on robotic/prosthetic hand manipulation. Produced full-closure grasp-map analysis with friction-cone and minimum-wrench validation. Built forward and inverse kinematics models in Wolfram Language.",
     logo: wolframLogo,
     featured: true,
   },
   {
-    org: "Teen Research Association",
-    role: "COO & Research Mentor",
+    org: "GM3D Tech Institute / MCM Hospital",
+    role: "Bioengineer Technician / Intern",
+    period: "Nov 2023 – Present",
+    desc: "Designed 10+ 3D-printed prosthetics at Myung Sung Christian Medical Center. Collaborated with doctors and prosthetists on functional/aesthetic requirements. Conducted testing and quality checks. Developed proficiency in 3D scanning/CAD software.",
+    featured: true,
+  },
+  {
+    org: "Universal Limbs",
+    role: "3D CAD Designer / Prosthetist",
+    period: "Feb 2025 – Present",
+    location: "Vancouver, Canada (Remote)",
+    desc: "Designed modular, parametric prosthetics in SolidWorks/Fusion 360, reducing fabrication time by 30%. Engineered novel 3D-printable elastomer and PLA composite materials, cutting per-unit cost by 20%. Led cross-functional engineering team on open-source models from e-NABLE.",
+    featured: true,
+  },
+  {
+    org: "Developers Ethiopia Inc.",
+    role: "Co-President / Co-Founder, Lead Software Engineer",
     period: "Aug 2023 – Present",
-    desc: "Taught 40 students research methods. Oversaw 20+ published papers. Built platform reaching 500+ students.",
+    desc: "Collaborating with Camara Education to develop AI-integrated smart textbooks (Ollama 3:2) impacting 200+ schools and 6,000+ students. Built website software for schools, hospitals, and NGOs. Taught 30 students programming (HTML, Python, Java).",
+    featured: true,
+  },
+  {
+    org: "Teen Research Association",
+    role: "COO/CTO & Co-founder",
+    period: "Feb 2024 – Present",
+    desc: "Guided 25 high school researchers from 250+ applicants. Established community of 300+ student researchers. Working with CHS Advisory and Addis Ababa University for mentorship and publication. Hosted 10+ workshops.",
     logo: traLogo,
     featured: true,
   },
@@ -66,17 +88,16 @@ const experiences = [
     logo: stanfordLogo,
   },
   {
-    org: "Stanford School of Medicine",
-    role: "Fellowship — Molecular Imaging Techniques",
-    period: "Jun – Aug 2025",
-    desc: "Completed mini-fellowship with Stanford faculty. Delivered symposium on AI-driven medical imaging.",
-    logo: stanfordLogo,
+    org: "CHi — Corner for Healthcare Innovation Lab",
+    role: "Student Researcher",
+    period: "Mar 2024 – Present",
+    desc: "Conducted research on utilizing 3D-printing for medical equipment and academic simulations. Produced anatomical and surgical models: vertebral/spinal components, oral-maxillofacial models, and femoral/orthopedic fixation guides.",
   },
   {
     org: "Future Impact Initiative (NX3)",
     role: "ML/AI Researcher",
     period: "Jun – Sep 2025",
-    desc: "Selected as 1 of 50 globally for the Nexus AI Fellowship. Developed 8 AI projects and co-authored research.",
+    desc: "Selected as 1 of 50 globally for the Nexus AI Fellowship. Developed 8 AI projects spanning CV, NLP, and RL. Co-authored research.",
     logo: fiiLogo,
   },
   {
@@ -149,9 +170,9 @@ const ExperienceSection = () => {
             <span className="text-xs font-semibold text-primary tracking-[0.3em] uppercase">02</span>
             <div className="h-px flex-1 max-w-[60px] bg-primary/30" />
           </div>
-           <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-16">
-             Experi<span className="text-gradient">ence</span>
-           </h2>
+          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-16">
+            Experi<span className="text-gradient">ence</span>
+          </h2>
         </motion.div>
 
         <div className="space-y-0">
