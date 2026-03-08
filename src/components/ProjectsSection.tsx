@@ -1,4 +1,4 @@
-import heroImg from "@/assets/hero-3dcure.jpg";
+import { ExternalLink } from "lucide-react";
 
 const projects = [
   {
@@ -6,19 +6,22 @@ const projects = [
     tag: "Social Impact",
     description:
       "Designing and manufacturing 3D-printed prosthetics, braces, and surgical tools for patients and refugees across Ethiopia. Partnered with 5 hospitals and 2 medical companies.",
-    image: heroImg,
+    image: "https://www.dumari.nl/news/wp-content/uploads/2025/05/WhatsApp-Image-2025-05-25-at-15.00.26.jpeg",
+    link: "https://3d-cure.vercel.app/",
   },
   {
     title: "BiRAT Research — Stanford SCi3",
     tag: "Research",
     description:
       "Developing DICOM compression programs and server backup pipelines. Research segmentation of CT/PET images using Computer Vision and Imalytics.",
+    link: "https://med.stanford.edu/sci3.html",
   },
   {
     title: "Prosthetic Hand Kinematics",
     tag: "Wolfram",
     description:
       "Modeled wrist-driven kinematics and performed force-closure grasp analysis for prosthetic hands designed for underserved communities, using Wolfram Language.",
+    link: "https://www.wolfram.com/summer-research-program/",
   },
   {
     title: "Spring-Mass Running Model",
@@ -48,10 +51,11 @@ const ProjectsSection = () => {
               }`}
             >
               {p.image && (
-                <div className="h-56 overflow-hidden">
+                <div className="h-56 md:h-72 overflow-hidden">
                   <img
                     src={p.image}
                     alt={p.title}
+                    loading="lazy"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
@@ -59,7 +63,17 @@ const ProjectsSection = () => {
               <div className="p-6">
                 <span className="text-xs font-medium text-accent uppercase tracking-wider">{p.tag}</span>
                 <h3 className="text-xl font-display text-foreground mt-1 mb-2">{p.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{p.description}</p>
+                <p className="text-sm text-muted-foreground leading-relaxed mb-3">{p.description}</p>
+                {p.link && (
+                  <a
+                    href={p.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-accent hover:underline"
+                  >
+                    View Project <ExternalLink size={12} />
+                  </a>
+                )}
               </div>
             </div>
           ))}
