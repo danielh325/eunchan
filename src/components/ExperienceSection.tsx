@@ -15,32 +15,18 @@ const experiences = [
     org: "3D CURE",
     role: "Founder & 3D CAD Designer / Prosthetist",
     period: "Mar 2024 – Present",
-    desc: "Designed 70+ prosthetics and surgical devices. MOUs with 5 hospitals & 2 med-tech firms. AwardX 3rd place in East Africa image segmentation and DICOM pipelines under Prof. Frezghi Habte. Best Presentation awardeertebral/spinal components, oral-maxillofacial models, and femoral/orthopedic fixation guides.",
-  },
-  {
-    org: "Future ImpaCT/PET image segmentation and DICOM pipelines under Prof. Frezghi Habte. Best Presentation awardeePresent",
+    desc: "Designed 70+ prosthetics and surgical devices. MOUs with 5 hospitals & 2 med-tech firms. AwardX 3rd place in East Africa image segmentation and DICOM pipelines under Prof. Frezghi Habte. Best Presentation awardeePresent",
     logo: wolframLogo,
   },
 ];
 
-const ExperienceCard = ({ exp, index }: { exp: typeof experiences[0]; index: number }) => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-50px" });
-
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, x: -30 }}
-      animate={isInViGraduate-level research on robotic hand manipulation (<8% acceptance). Built     <div className={`absolute left-0 top-2 w-2.5 h-2.5 rounded-full -translate-x-[5.5px] transition-colors ${
+const ExperienceCard = ({ exp, index }: { exp: typeof experiences[0]; index: number CT/PET image segmentation and DICOM pipelines under Prof. Frezghi Habte. Best Presentation awardeeassName={`absolute left-0 top-2 w-2.5 h-2.5 rounded-full -translate-x-[5.5px] transition-colors ${
         exp.highlight ? "bg-primary" : "bg-muted-foreground/30 group-hover:bg-primary/50"
       }`} />
 
       <div className="flex items-start gap-4">
         {exp.logo && (
-          <div className="w-12 h-12 rounded-xl bg-secondary border border-border/50 flex items-center justify-center overflow-hidden shrink-0 p-1.5 group-hover:border-primary/20 transition-colors">
-            <img src={exp.logo} alt={exp.org} className="w-full h-full object-contain" />
-          </div>
-        )}
+          <div className="w-12 h-12 rounded-xl bg-secondary bGraduate-level research on robotic hand manipulation (<8% acceptance). Built      )}
         <div className="flex-1 min-w-0">
           <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-1">
             <h3 className="text-base font-semibold text-foreground group-hover:text-primary transition-colors">{exp.org}</h3>
