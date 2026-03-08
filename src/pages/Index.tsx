@@ -369,11 +369,11 @@ const Index = () => {
                       </div>
                     </div>
                     <div className="sm:col-span-6">
-                      <h3 className="text-base font-semibold text-foreground group-hover:text-primary transition-colors leading-snug inline-flex items-center gap-1">
+                      <h3 className="text-lg font-semibold text-foreground group-hover:text-primary transition-colors leading-snug inline-flex items-center gap-1">
                         {p.title}
-                        {p.link && <ArrowUpRight size={14} className="opacity-0 group-hover:opacity-100 transition-all group-hover:-translate-y-0.5" />}
+                        {p.link && <ArrowUpRight size={16} className="opacity-0 group-hover:opacity-100 transition-all group-hover:-translate-y-0.5" />}
                       </h3>
-                      <p className="mt-1.5 text-sm text-muted-foreground leading-relaxed">
+                      <p className="mt-2 text-base text-muted-foreground leading-relaxed">
                         {p.description}
                       </p>
                       <div className="mt-3 flex flex-wrap gap-1.5">
