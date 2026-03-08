@@ -21,9 +21,9 @@ const ContactSection = () => {
             <span className="text-xs font-semibold text-primary tracking-[0.3em] uppercase">04</span>
             <div className="h-px w-[60px] bg-primary/30" />
           </div>
-          <h2 className="text-5xl md:text-7xl font-display text-foreground mb-6">
-            Let's <span className="text-gradient italic">Connect</span>
-          </h2>
+           <h2 className="text-5xl md:text-7xl font-bold text-foreground mb-6">
+             Let's <span className="text-gradient">Connect</span>
+           </h2>
           <p className="text-muted-foreground max-w-md mx-auto mb-14 text-lg">
             I'm always open to research collaborations, social impact initiatives,
             and conversations about biomedical engineering & AI.
