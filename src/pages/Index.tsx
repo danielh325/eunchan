@@ -299,7 +299,12 @@ const Index = () => {
                   transition={{ duration: 0.4, delay: i * 0.05 }}
                   className="group relative grid sm:grid-cols-8 gap-2 rounded-lg p-4 hover:bg-card hover:shadow-sm transition-all duration-200 -mx-4"
                 >
-                  <div className="sm:col-span-2 pt-1">
+                  <div className="sm:col-span-2 pt-1 flex flex-col items-start gap-2">
+                    {exp.logo && (
+                      <div className="w-10 h-10 rounded-lg bg-secondary border border-border/50 flex items-center justify-center overflow-hidden p-1.5">
+                        <img src={exp.logo} alt={exp.org} className="w-full h-full object-contain" />
+                      </div>
+                    )}
                     <p className="text-xs font-medium text-muted-foreground/70 uppercase tracking-wide">
                       {exp.period}
                     </p>
