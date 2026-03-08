@@ -318,7 +318,7 @@ const Index = () => {
                         {exp.tags.map((tag) => (
                           <span
                             key={tag}
-                            className="rounded-full bg-primary/10 px-2.5 py-0.5 text-[11px] font-medium text-primary"
+                            className="rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary"
                           >
                             {tag}
                           </span>
