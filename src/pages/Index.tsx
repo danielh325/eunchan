@@ -257,8 +257,8 @@ const Index = () => {
             <SectionLabel className="lg:hidden">ABOUT</SectionLabel>
             <div className="space-y-5">
               <p className="text-xl leading-relaxed text-muted-foreground">
-                I'm an IB Diploma student (Class of 2026) at ICS Addis Ababa with a <span className="text-foreground font-medium">1540 SAT</span>. I founded{" "}
-                <Highlight>3D CURE</Highlight> to design and manufacture prosthetics and medical devices for patients across Ethiopia.
+                I'm a bioengineer and researcher building accessible healthcare technology from Addis Ababa. I founded{" "}
+                <Highlight>3D CURE</Highlight> to design and manufacture prosthetics and medical devices for patients across Ethiopia who otherwise couldn't afford care.
               </p>
               <p className="text-xl leading-relaxed text-muted-foreground">
                 Currently a research fellow at <Highlight>Stanford SCi3</Highlight>,{" "}
