@@ -264,9 +264,6 @@ const Index = () => {
                 Currently a research fellow at <Highlight>Stanford SCi3</Highlight>,{" "}
                 <Highlight>AHRI</Highlight>, and the <Highlight>Wolfram Summer Research Program</Highlight>. Publishing 3 papers on AI-driven healthcare and 3D-printing.
               </p>
-              <p className="text-xl leading-relaxed text-muted-foreground">
-                Co-founded <Highlight>Developers Ethiopia Inc.</Highlight> to build AI-integrated textbooks for 6,000+ students across 200+ schools.
-              </p>
             </div>
 
             {/* Skills */}
