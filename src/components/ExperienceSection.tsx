@@ -143,7 +143,7 @@ const ExperienceCard = ({ exp, index }: { exp: Experience; index: number }) => {
 
       <div className="flex items-start gap-4">
         {exp.logo && (
-          <div className="w-12 h-12 rounded-xl bg-secondary border border-border/50 flex items-center justify-center overflow-hidden shrink-0 p-1.5 group-hover:border-primary/20 transition-colors">
+          <div className="w-16 h-16 rounded-xl bg-card/40 backdrop-blur-md border border-border/40 shadow-sm flex items-center justify-center overflow-hidden shrink-0 p-0.5 group-hover:border-primary/30 group-hover:bg-card/60 transition-all">
             <img src={exp.logo} alt={exp.org} className="w-full h-full object-contain" />
           </div>
         )}
