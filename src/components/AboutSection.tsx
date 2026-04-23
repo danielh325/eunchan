@@ -49,12 +49,12 @@ const AboutSection = () => {
           <div className="md:col-span-3">
             <FadeInWhenVisible delay={0.1}>
               <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-                IB Diploma student (Class of 2026) at ICS Addis Ababa. SAT: 1540. Founder of <span className="text-primary font-medium">3D CURE</span> — designing 70+ prosthetics and medical devices for patients across Ethiopia.
+                I'm a bioengineer and researcher building accessible healthcare technology from Addis Ababa. As founder of <span className="text-primary font-medium">3D CURE</span>, I've designed and delivered 70+ custom 3D-printed prosthetics and assistive devices to patients across Ethiopia who otherwise couldn't afford care.
               </p>
             </FadeInWhenVisible>
             <FadeInWhenVisible delay={0.2}>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                Research fellow at Stanford SCi3, AHRI, and the Wolfram Summer Research Program. Publishing 3 papers on AI-driven healthcare and 3D-printing. Co-founded <span className="text-primary font-medium">Developers Ethiopia Inc.</span> to build AI-integrated textbooks for 6,000+ students.
+                My research spans Stanford SCi3, the Armauer Hansen Research Institute, and the Wolfram Summer Research Program — with three papers in progress on AI-driven diagnostics and additive manufacturing in low-resource settings. I also co-founded <span className="text-primary font-medium">Developers Ethiopia Inc.</span>, building AI-integrated textbooks now reaching 6,000+ students. I work at the intersection of medicine, machine learning, and equity — turning research into tools that reach the people who need them most.
               </p>
             </FadeInWhenVisible>
           </div>
