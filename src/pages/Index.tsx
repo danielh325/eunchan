@@ -17,7 +17,6 @@ import projectWolfram from "@/assets/project-wolfram.png";
 import projectSpringmass from "@/assets/project-springmass.jpg";
 import projectEataway from "@/assets/project-eataway.jpg";
 import GallerySection from "@/components/GallerySection";
-import ImpactCounters from "@/components/ImpactCounters";
 
 const navItems = [
   { label: "ABOUT", href: "#about" },
@@ -285,11 +284,6 @@ const Index = () => {
                 Currently a freshman at <Highlight>Duke University</Highlight> and a research fellow at <Highlight>Stanford SCi3</Highlight>,{" "}
                 <Highlight>AHRI</Highlight>, and the <Highlight>Wolfram Summer Research Program</Highlight>. Publishing 3 papers on AI-driven healthcare and 3D-printing.
               </p>
-            </div>
-
-            {/* Impact counters */}
-            <div className="mt-10">
-              <ImpactCounters />
             </div>
 
             {/* Skills */}
