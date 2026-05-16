@@ -174,10 +174,10 @@ const Index = () => {
                 </div>
                 <h1 className="text-6xl lg:text-7xl font-bold tracking-tight text-foreground">
                   Eunchan Hwang
+                  <span className="block mt-4 text-2xl font-medium text-foreground/80">
+                    Researcher · Founder · Bioengineer
+                  </span>
                 </h1>
-                <h2 className="mt-4 text-2xl font-medium text-foreground/80">
-                  Researcher · Founder · Bioengineer
-                </h2>
                 <p className="mt-5 max-w-sm text-lg leading-relaxed text-muted-foreground">
                   Building 3D-printed prosthetics for underserved communities. Biomedical AI research at Stanford, AHRI & Wolfram.
                 </p>
@@ -299,7 +299,7 @@ const Index = () => {
                   <div className="sm:col-span-2 pt-1 flex flex-col items-start gap-2">
                     {exp.logo && (
                       <div className="w-14 h-14 rounded-lg bg-secondary border border-border/50 flex items-center justify-center overflow-hidden p-2">
-                        <img src={exp.logo} alt={exp.org} className="w-full h-full object-contain" />
+                        <img src={exp.logo} alt={`${exp.org} logo`} className="w-full h-full object-contain" />
                       </div>
                     )}
                     <p className="text-xs font-medium text-muted-foreground/70 uppercase tracking-wide">
@@ -364,7 +364,7 @@ const Index = () => {
                       <div className="rounded-md overflow-hidden border border-border/50 aspect-video">
                         <img
                           src={p.image}
-                          alt={p.title}
+                          alt={`${p.title} project preview`}
                           loading="lazy"
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         />
