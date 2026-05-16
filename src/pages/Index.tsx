@@ -181,7 +181,7 @@ const Index = () => {
       />
       <div className="mx-auto max-w-screen-xl px-6 md:px-12 lg:px-24 lg:flex lg:justify-between lg:gap-4">
         {/* Left sticky sidebar */}
-        <header className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[480px] lg:flex-col lg:justify-between lg:py-24">
+        <header className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[480px] lg:flex-col lg:justify-start lg:py-16 lg:gap-8">
           <div>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
