@@ -16,11 +16,14 @@ import projectStanford from "@/assets/project-stanford.png";
 import projectWolfram from "@/assets/project-wolfram.png";
 import projectSpringmass from "@/assets/project-springmass.jpg";
 import projectEataway from "@/assets/project-eataway.jpg";
+import GallerySection from "@/components/GallerySection";
+import ImpactCounters from "@/components/ImpactCounters";
 
 const navItems = [
   { label: "ABOUT", href: "#about" },
   { label: "EXPERIENCE", href: "#experience" },
   { label: "PROJECTS", href: "#projects" },
+  { label: "GALLERY", href: "#gallery" },
   { label: "AWARDS", href: "#awards" },
 ];
 
@@ -158,7 +161,25 @@ const Index = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background relative">
+      {/* Subtle background texture */}
+      <div
+        aria-hidden
+        className="pointer-events-none fixed inset-0 -z-10 opacity-[0.35]"
+        style={{
+          backgroundImage:
+            "radial-gradient(hsl(var(--foreground) / 0.06) 1px, transparent 1px)",
+          backgroundSize: "22px 22px",
+        }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none fixed inset-0 -z-10"
+        style={{
+          background:
+            "radial-gradient(60% 50% at 20% 0%, hsl(var(--primary) / 0.07), transparent 60%), radial-gradient(50% 40% at 90% 10%, hsl(var(--accent) / 0.05), transparent 60%)",
+        }}
+      />
       <div className="mx-auto max-w-screen-xl px-6 md:px-12 lg:px-24 lg:flex lg:justify-between lg:gap-4">
         {/* Left sticky sidebar */}
         <header className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[480px] lg:flex-col lg:justify-between lg:py-24">
@@ -261,9 +282,14 @@ const Index = () => {
                 <Highlight>3D CURE</Highlight> to design and manufacture prosthetics and medical devices for patients across Ethiopia who otherwise couldn't afford care.
               </p>
               <p className="text-xl leading-relaxed text-muted-foreground">
-                Currently a research fellow at <Highlight>Stanford SCi3</Highlight>,{" "}
+                Currently a freshman at <Highlight>Duke University</Highlight> and a research fellow at <Highlight>Stanford SCi3</Highlight>,{" "}
                 <Highlight>AHRI</Highlight>, and the <Highlight>Wolfram Summer Research Program</Highlight>. Publishing 3 papers on AI-driven healthcare and 3D-printing.
               </p>
+            </div>
+
+            {/* Impact counters */}
+            <div className="mt-10">
+              <ImpactCounters />
             </div>
 
             {/* Skills */}
@@ -393,6 +419,15 @@ const Index = () => {
                 </motion.div>
               ))}
             </div>
+          </section>
+
+          {/* Gallery */}
+          <section id="gallery" className="mb-24 scroll-mt-24">
+            <SectionLabel className="lg:hidden">GALLERY</SectionLabel>
+            <p className="text-base text-muted-foreground mb-6 leading-relaxed">
+              A visual log of fittings, prints, performances, and outreach trips.
+            </p>
+            <GallerySection />
           </section>
 
           {/* Awards */}
