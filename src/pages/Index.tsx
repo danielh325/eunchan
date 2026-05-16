@@ -201,11 +201,44 @@ const Index = () => {
                 <p className="mt-5 max-w-sm text-lg leading-relaxed text-muted-foreground">
                   Building 3D-printed prosthetics for underserved communities. Biomedical AI research at Stanford, AHRI & Wolfram.
                 </p>
+
+                {/* Social links */}
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.5 }}
+                  className="mt-6 flex items-center gap-5"
+                >
+                  <a
+                    href="mailto:eunchanh325@gmail.com"
+                    className="text-muted-foreground hover:text-foreground transition-colors"
+                    aria-label="Email"
+                  >
+                    <Mail size={20} />
+                  </a>
+                  <a
+                    href="https://www.linkedin.com/in/eunchan-hwang"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-muted-foreground hover:text-foreground transition-colors"
+                    aria-label="LinkedIn"
+                  >
+                    <Linkedin size={20} />
+                  </a>
+                  <a
+                    href="/Eunchan_Hwang_Resume_CV.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors underline underline-offset-4"
+                  >
+                    View Resume
+                  </a>
+                </motion.div>
               </div>
             </motion.div>
 
             {/* Navigation */}
-            <nav className="hidden lg:block mt-16">
+            <nav className="hidden lg:block mt-10">
               <ul className="space-y-1">
                 {navItems.map((item) => (
                   <li key={item.href}>
@@ -236,38 +269,6 @@ const Index = () => {
             </nav>
           </div>
 
-          {/* Social links */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.5 }}
-            className="mt-8 flex items-center gap-5"
-          >
-            <a
-              href="mailto:eunchanh325@gmail.com"
-              className="text-muted-foreground hover:text-foreground transition-colors"
-              aria-label="Email"
-            >
-              <Mail size={20} />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/eunchan-hwang"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-foreground transition-colors"
-              aria-label="LinkedIn"
-            >
-              <Linkedin size={20} />
-            </a>
-            <a
-              href="/Eunchan_Hwang_Resume_CV.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors underline underline-offset-4"
-            >
-              View Resume
-            </a>
-          </motion.div>
         </header>
 
         {/* Right scrollable content */}
