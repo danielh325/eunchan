@@ -371,4 +371,5 @@ export const ui = {
   commandPlaceholder: "Jump to a page or run an action…", noResults: "No results.", pages: "Pages",
   story: "Story", actions: "Actions", openResume: "Open résumé (PDF)", openScholar: "Open Google Scholar",
   copyEmail: "Copy email", liteOn: "Turn lite mode on", liteOff: "Turn lite mode off", textVersion: "Text version (/cv)",
+  exploreKicker: "EXPLORE", exploreTitle: "Where to go next",
 };

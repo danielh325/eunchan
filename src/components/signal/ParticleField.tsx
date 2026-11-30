@@ -242,7 +242,8 @@ export default function ParticleField({ onFail }: { onFail: () => void }) {
           camera={{ position: [0, 0, 6], fov: 45 }}
           gl={{ antialias: false, alpha: true, powerPreference: "high-performance" }}
           onCreated={({ gl }) => {
-            gl.setClearColor(0x000000, 0);
+            const clearColor = getComputedStyle(document.documentElement).getPropertyValue("--particle-clear").trim();
+            gl.setClearColor(clearColor, 1);
             gl.domElement.addEventListener("webglcontextlost", (e) => { e.preventDefault(); onFail(); });
           }}
         >

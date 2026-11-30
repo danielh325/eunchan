@@ -25,6 +25,7 @@ export default {
         "button-primary": "hsl(var(--button-primary))",
         "button-primary-hover": "hsl(var(--button-primary-hover))",
         "button-primary-foreground": "hsl(var(--button-primary-foreground))",
+        "button-primary-border": "hsl(var(--button-primary-border))",
         signal: "hsl(var(--signal))",
         amber: "hsl(var(--amber))",
         flag: "hsl(var(--flag))",

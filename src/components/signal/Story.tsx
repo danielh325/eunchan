@@ -37,7 +37,7 @@ function ChapterPanel({ c, k }: { c: Chapter; k: number }) {
   const isLast = k === chapters.length - 1;
   if (isHero) return <section aria-labelledby="ch-noise" className="relative h-[200svh]">
     <Hero />
-    <ul className="relative grid gap-6 border-y border-border bg-band px-6 py-8 md:grid-cols-3 md:px-12 lg:px-20">{hero.stats.map((stat) => <li key={stat} className="font-mono text-base text-foreground">{stat}</li>)}</ul>
+    <ul className="relative grid gap-6 border-y border-border bg-background px-6 py-8 md:grid-cols-3 md:px-12 lg:px-20">{hero.stats.map((stat) => <li key={stat} className="font-mono text-base text-foreground">{stat}</li>)}</ul>
   </section>;
   return (
     <section aria-labelledby={`ch-${c.id}`} className="relative h-[200svh]">

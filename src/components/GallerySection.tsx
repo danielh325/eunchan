@@ -95,7 +95,7 @@ const GallerySection = () => {
             onClick={() => setFilter(c)}
             className={`rounded-md px-3 py-1 font-mono text-sm transition-colors ${
               filter === c
-                ? "bg-signal text-background"
+                ? "border border-button-primary-border bg-button-primary text-button-primary-foreground hover:bg-button-primary-hover hover:text-button-primary-foreground"
                 : "border border-border text-muted-foreground hover:text-foreground"
             }`}
           >

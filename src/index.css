@@ -5,52 +5,54 @@
 
 @layer base {
   :root {
-    /* Signal from Noise — dark only */
-    --background: 221.538462 86.666667% 5.882353%;
+    /* Signal from Noise — neutral near-black with Duke blue actions */
+    --background: 222.352941 73.913043% 4.509804%;
     --foreground: 215.294118 51.515152% 93.529412%;
-    --card: 221.538462 81.250000% 12.549020%;
+    --card: 221.250000 50.000000% 6.274510%;
     --card-foreground: 215.294118 51.515152% 93.529412%;
-    --popover: 220.869565 75.824176% 17.843137%;
+    --popover: 220.000000 44.680851% 9.215686%;
     --popover-foreground: 215.294118 51.515152% 93.529412%;
-    --primary: 207.870968 100.000000% 30.392157%;
+    --primary: 221.538462 98.113208% 20.784314%;
     --primary-foreground: 0.000000 0.000000% 100.000000%;
-    --secondary: 220.869565 75.824176% 17.843137%;
+    --secondary: 220.000000 44.680851% 9.215686%;
     --secondary-foreground: 215.294118 51.515152% 93.529412%;
-    --muted: 220.869565 75.824176% 17.843137%;
+    --muted: 220.000000 44.680851% 9.215686%;
     --muted-foreground: 217.358491 30.994152% 66.470588%;
     --accent: 213.134328 81.707317% 67.843137%;
-    --accent-foreground: 221.538462 86.666667% 5.882353%;
+    --accent-foreground: 222.352941 73.913043% 4.509804%;
     --destructive: 6 100% 68%;
     --destructive-foreground: 216 33% 3%;
-    --border: 220.000000 64.615385% 25.490196%;
-    --input: 220.000000 64.615385% 25.490196%;
+    --border: 220.800000 32.467532% 15.098039%;
+    --input: 222.631579 31.147541% 23.921569%;
     --ring: 213.134328 81.707317% 67.843137%;
-    --button-primary: 207.870968 100.000000% 30.392157%;
-    --button-primary-hover: 208.421053 89.528796% 37.450980%;
+    --button-primary: 221.538462 98.113208% 20.784314%;
+    --button-primary-hover: 222.656250 86.486486% 29.019608%;
     --button-primary-foreground: 0.000000 0.000000% 100.000000%;
+    --button-primary-border: 222.380952 60.000000% 41.176471%;
+    --particle-clear: #030814;
     --particle-signal: 106 166 240;
     --particle-light: 232 240 250;
     --particle-highlight: 106 166 240;
-    --particle-emphasis: 0 83 155;
-    --surface: 221.538462 81.250000% 12.549020%;
---elevated: 220.869565 75.824176% 17.843137%;
---band: 221.538462 98.113208% 20.784314%;
---kicker: 213.333333 56.643357% 71.960784%;
---supporting: 216.363636 44.000000% 85.294118%;
---heading: 0.000000 0.000000% 100.000000%;
---cta-border: 213.050847 50.427350% 45.882353%;
---scrim: 218.571429 95.454545% 8.627451%;
+    --particle-emphasis: 1 33 105;
+    --surface: 221.250000 50.000000% 6.274510%;
+    --elevated: 220.000000 44.680851% 9.215686%;
+    --band: 222.352941 73.913043% 4.509804%;
+    --kicker: 213.333333 56.643357% 71.960784%;
+    --supporting: 216.363636 44.000000% 85.294118%;
+    --heading: 0.000000 0.000000% 100.000000%;
+    --cta-border: 222.631579 31.147541% 23.921569%;
+    --scrim: 222.352941 73.913043% 4.509804%;
     --radius: 0.5rem;
     --signal: 213.134328 81.707317% 67.843137%;
     --amber: 216.363636 44.000000% 85.294118%;
     --flag: 6 100% 68%;
-    --sidebar-background: 221.538462 81.250000% 12.549020%;
+    --sidebar-background: 221.250000 50.000000% 6.274510%;
     --sidebar-foreground: 215.294118 51.515152% 93.529412%;
-    --sidebar-primary: 207.870968 100.000000% 30.392157%;
+    --sidebar-primary: 221.538462 98.113208% 20.784314%;
     --sidebar-primary-foreground: 0.000000 0.000000% 100.000000%;
-    --sidebar-accent: 220.869565 75.824176% 17.843137%;
+    --sidebar-accent: 220.000000 44.680851% 9.215686%;
     --sidebar-accent-foreground: 215.294118 51.515152% 93.529412%;
-    --sidebar-border: 220.000000 64.615385% 25.490196%;
+    --sidebar-border: 220.800000 32.467532% 15.098039%;
     --sidebar-ring: 213.134328 81.707317% 67.843137%;
   }
 }
@@ -105,7 +107,7 @@
     background-image: radial-gradient(circle, hsl(var(--signal) / 0.09) 0.75px, transparent 0.75px);
     background-size: 24px 24px;
   }
-  .top-navigation { background: hsl(var(--band) / 0.85); }
+  .top-navigation { background: hsl(var(--background) / 0.85); }
   .primary-navigation[aria-current="page"] {
     color: hsl(var(--foreground));
     text-decoration-line: underline;

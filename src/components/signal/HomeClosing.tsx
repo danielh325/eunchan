@@ -1,8 +1,12 @@
+import { ArrowUpRight, Award, Boxes, Briefcase, Images, Microscope } from "lucide-react";
 import { Link } from "react-router-dom";
 import { about, pages, site, ui } from "@/data/content";
+import ExploreArt from "./ExploreArt";
 import { RecordHeading, Toolkit } from "./RecordSections";
 import { ContactRow } from "./Story";
 import SiteFooter from "./SiteFooter";
+
+const exploreIcons = { work: Briefcase, research: Microscope, projects: Boxes, awards: Award, gallery: Images };
 
 export default function HomeClosing() {
   return (
@@ -15,13 +19,38 @@ export default function HomeClosing() {
             <p className="max-w-3xl text-lg leading-relaxed text-muted-foreground">{about}</p>
           </div>
           <div className="mt-7"><ContactRow /></div>
-          <div className="mt-10 grid gap-3 md:grid-cols-2">
-            {pages.filter((p) => p.id !== "story").map((p) => (
-              <Link key={p.id} to={p.path} className="group flex items-start justify-between gap-4 rounded-md border border-border bg-card px-4 py-4 transition-colors hover:border-signal">
-                <span className="text-base leading-relaxed"><strong className="font-semibold text-foreground">{p.title}: </strong><span className="text-muted-foreground">{p.preview}</span></span>
-                <span aria-hidden className="text-signal">→</span>
-              </Link>
-            ))}
+        </section>
+        <section aria-labelledby="explore-title" className="py-24">
+          <div className="mb-10">
+            <p className="mb-3 font-mono text-sm uppercase text-kicker">{ui.exploreKicker}</p>
+            <h2 id="explore-title" className="font-serif text-3xl md:text-4xl">{ui.exploreTitle}</h2>
+          </div>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-6">
+            {pages.map((page) => {
+              if (page.id === "story") return null;
+              const Icon = exploreIcons[page.id];
+              const firstRow = page.id === "work" || page.id === "research";
+              const span = page.id === "work" ? "md:col-span-2 lg:col-span-3" : firstRow ? "lg:col-span-3" : "lg:col-span-2";
+              return (
+                <Link
+                  key={page.id}
+                  to={page.path}
+                  className={`group relative flex flex-col justify-between overflow-hidden rounded-xl border border-border bg-card p-6 transition-[background-color,border-color] duration-150 hover:border-button-primary-border hover:bg-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none ${span} ${firstRow ? "min-h-[200px]" : "min-h-[180px]"}`}
+                >
+                  <ExploreArt page={page.id} />
+                  <div className="relative z-10 flex items-start justify-between">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-lg border border-border bg-elevated">
+                      <Icon size={22} strokeWidth={1.5} className="text-signal" aria-hidden="true" />
+                    </span>
+                    <ArrowUpRight size={18} className="text-muted-foreground transition-[color,transform] duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground motion-reduce:transition-none" aria-hidden="true" />
+                  </div>
+                  <div className="relative z-10 mt-10 max-w-[90%]">
+                    <h3 className="font-serif text-2xl leading-tight text-foreground">{page.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{page.preview}</p>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </section>
         <Toolkit />

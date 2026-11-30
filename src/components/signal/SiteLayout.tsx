@@ -41,14 +41,14 @@ export default function SiteLayout() {
           <Wordmark />
           <nav aria-label={ui.navigation} className="hidden items-center gap-6 min-[769px]:flex">{links()}</nav>
           <div className="flex items-center">
-            <Button asChild variant="outline" size="sm" className="hidden border-border bg-transparent text-sm text-foreground hover:bg-secondary hover:text-foreground min-[769px]:inline-flex">{resumeLink}</Button>
+            <Button asChild variant="outline" size="sm" className="hidden border-cta-border bg-transparent text-sm text-foreground hover:bg-elevated hover:text-foreground min-[769px]:inline-flex">{resumeLink}</Button>
             <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
               <SheetTrigger asChild><Button variant="ghost" size="icon" aria-label={ui.menu} className="min-[769px]:hidden"><Menu /></Button></SheetTrigger>
               <SheetContent side="top" className="w-full gap-0 border-border bg-background px-5 pb-7 pt-5" aria-describedby={undefined}>
                 <SheetTitle className="sr-only">{ui.navigation}</SheetTitle>
                 <Wordmark />
                 <nav aria-label={ui.navigation} className="my-6 flex flex-col items-start gap-3">{links(true)}</nav>
-                <Button asChild variant="outline" className="w-full border-border bg-transparent text-foreground hover:bg-secondary hover:text-foreground">{resumeLink}</Button>
+                <Button asChild variant="outline" className="w-full border-cta-border bg-transparent text-foreground hover:bg-elevated hover:text-foreground">{resumeLink}</Button>
               </SheetContent>
             </Sheet>
           </div>

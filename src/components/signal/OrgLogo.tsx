@@ -14,7 +14,7 @@ export default function OrgLogo({ name, src }: OrgLogoProps) {
 
   if (!src) {
     return (
-      <span role="img" aria-label={name} className={`${tile} bg-secondary font-mono text-[10px] font-semibold text-supporting md:text-xs`}>
+      <span role="img" aria-label={name} className={`${tile} bg-elevated font-mono text-[10px] font-semibold text-supporting md:text-xs`}>
         <span aria-hidden="true">{monogram(name)}</span>
       </span>
     );

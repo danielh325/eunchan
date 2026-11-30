@@ -9,7 +9,7 @@ export default function SiteFooter({ next }: SiteFooterProps) {
   const { pathname } = useLocation();
 
   return (
-    <footer className="bg-band px-5 py-10 md:px-10 print:hidden">
+    <footer className="border-t border-border bg-background/85 px-5 py-10 backdrop-blur-xl md:px-10 print:hidden">
       <div className="mx-auto flex max-w-[1100px] flex-wrap items-center justify-between gap-5 font-mono text-sm">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
           {next && <Link to={next.path} className="text-signal hover:underline">{ui.next} {next.title} →</Link>}
