@@ -1,3 +1,4 @@
+import { GraduationCap } from "lucide-react";
 import { chapters, site, type Chapter } from "@/data/content";
 import { scrollToId } from "./store";
 import { useCopyEmail } from "./useCopyEmail";
@@ -17,6 +18,7 @@ export function ContactRow({ primaryWork = false }: { primaryWork?: boolean }) {
       <a href={site.resume} target="_blank" rel="noopener noreferrer" className={primaryWork ? btnGhost : btnPrimary}>Résumé PDF ↗</a>
       <a href={site.github} target="_blank" rel="noopener noreferrer" className={btnGhost}>GitHub</a>
       <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className={btnGhost}>LinkedIn</a>
+      <a href={site.scholar} target="_blank" rel="noopener noreferrer" className={btnGhost}><GraduationCap size={14} aria-hidden /> Scholar</a>
       <button onClick={copy} className={btnGhost} aria-live="polite">{copied ? "Copied ✓" : `Email · ${site.email}`}</button>
     </div>
   );
@@ -49,21 +51,22 @@ function ChapterPanel({ c, k }: { c: Chapter; k: number }) {
               <h1 id={`ch-${c.id}`} className="mt-3 font-display text-5xl font-bold leading-[0.95] tracking-tight md:text-7xl lg:text-8xl">
                 {site.name}
               </h1>
-              <p className="mt-5 max-w-md text-lg text-foreground md:text-xl">{site.positioning}</p>
+              <p className="mt-5 max-w-md font-display text-2xl text-foreground md:text-3xl">{site.positioning}</p>
+              <p className="mt-2 max-w-md text-base text-muted-foreground md:text-lg">{site.tagline}</p>
               <p className="mt-3 font-mono text-xs text-muted-foreground">{site.credentials}</p>
               <div className="mt-7"><ContactRow primaryWork /></div>
               <p className="mt-8 hidden font-mono text-[11px] text-muted-foreground md:block">scroll to denoise ↓</p>
             </>
           ) : (
             <>
-              <h2 id={`ch-${c.id}`} className="mt-3 font-display text-3xl font-bold leading-tight tracking-tight md:text-5xl">{c.heading}</h2>
-              <div className="mt-4 max-w-md space-y-3 text-sm leading-relaxed text-muted-foreground md:text-base">
+              <h2 id={`ch-${c.id}`} className={`mt-3 font-display font-bold leading-tight tracking-tight ${isLast ? "text-4xl md:text-6xl lg:text-7xl" : "text-3xl md:text-5xl"}`}>{c.heading}</h2>
+              <div className={`mt-4 max-w-md space-y-3 leading-relaxed ${isLast ? "text-lg text-foreground/85 md:text-xl" : "text-sm text-muted-foreground md:text-base"}`}>
                 {c.body.map((b) => <p key={b}>{b}</p>)}
               </div>
               {c.thumbs && (
                 <div className="mt-5 flex gap-2">
-                  {c.thumbs.map((t) => (
-                    <img key={t.alt} src={t.src} alt={t.alt} loading="lazy" className="h-16 w-20 rounded-md border border-border/60 object-cover md:h-20 md:w-28" />
+                  {c.thumbs.map((t, i) => (
+                    <img key={t.alt} src={t.src} alt={t.alt} loading="lazy" className={`rounded-md border border-border/60 object-cover ${i === 0 ? "h-20 w-28 md:h-28 md:w-40" : "h-20 w-16 md:h-28 md:w-24"}`} />
                   ))}
                 </div>
               )}
@@ -74,6 +77,7 @@ function ChapterPanel({ c, k }: { c: Chapter; k: number }) {
                   ))}
                 </div>
               )}
+              {c.narrative && <p className="mt-5 max-w-md text-[15px] italic leading-relaxed text-foreground/75 md:text-[17px]">{c.narrative}</p>}
               {isLast && <div className="mt-6"><ContactRow /></div>}
               <div className="hidden md:block"><Metrics c={c} /></div>
             </>

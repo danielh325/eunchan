@@ -18,11 +18,13 @@ const chip = "rounded-sm border border-border/80 px-2 py-0.5 font-mono text-[11p
 
 function WorkRow({ w }: { w: WorkItem }) {
   const [open, setOpen] = useState(false);
+  const expandable = w.bullets.length > 0 || w.tags.length > 0;
   return (
     <li className="border-b border-border/60">
       <button
-        onClick={() => setOpen(!open)}
-        aria-expanded={open}
+        onClick={() => expandable && setOpen(!open)}
+        aria-expanded={expandable ? open : undefined}
+        disabled={!expandable}
         className="grid w-full grid-cols-[44px_1fr_auto] items-center gap-4 py-4 text-left focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-signal md:grid-cols-[52px_1.2fr_1.6fr_auto]"
       >
         <span className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-md bg-foreground/95 p-1 md:h-12 md:w-12">
@@ -32,14 +34,14 @@ function WorkRow({ w }: { w: WorkItem }) {
           <span className="block font-medium text-foreground">{w.org}</span>
           <span className="block text-sm text-muted-foreground">{w.role}</span>
         </span>
-        <span className="hidden text-sm text-muted-foreground md:block">{w.impact}</span>
+        <span className="hidden text-sm text-muted-foreground md:block">{w.impact}{w.location && <span className="block font-mono text-[11px]">{w.location}</span>}</span>
         <span className="text-right font-mono text-[11px] text-muted-foreground">
-          {w.dates}<span className={`ml-2 inline-block transition-transform ${open ? "rotate-45" : ""}`}>+</span>
+          {w.dates}{expandable && <span className={`ml-2 inline-block transition-transform ${open ? "rotate-45" : ""}`}>+</span>}
         </span>
       </button>
-      {open && (
+      {open && expandable && (
         <div className="pb-5 pl-[60px] md:pl-[68px]">
-          <p className="mb-2 text-sm text-foreground md:hidden">{w.impact}</p>
+          {w.impact && <p className="mb-2 text-sm text-foreground md:hidden">{w.impact}</p>}
           <ul className="list-disc space-y-1 pl-4 text-sm text-muted-foreground marker:text-signal">
             {w.bullets.map((b) => <li key={b}>{b}</li>)}
           </ul>
@@ -80,12 +82,24 @@ function Research() {
               {p.chip && <span className="rounded-sm border border-signal/40 px-2 py-0.5 font-mono text-[11px] text-foreground">{p.chip}</span>}
             </div>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              <span className="text-foreground">{p.authors}</span> “<span className="font-medium text-foreground">{p.title}</span>.” {p.venue}
-              {p.series ? `, ${p.series}` : ""}{p.publisher ? `, ${p.publisher}` : ""}{p.status === "published" ? `, ${p.year}` : ""}.
+              {p.authors.length > 0 && (
+                <>
+                  {p.authors.map((a, i) => (
+                    <span key={a}>{i > 0 && ", "}{a === "Hwang, E." ? <strong className="font-semibold text-foreground">{a}</strong> : a}</span>
+                  ))}{" "}
+                </>
+              )}
+              “<span className="font-medium text-foreground">{p.title}</span>.” {p.venue}
+              {p.publisher ? `, ${p.publisher}` : ""}{p.series ? ` ${p.series}` : ""}{p.year && !p.venue.includes(String(p.year)) ? `, ${p.year}` : ""}.
             </p>
-            <div className="mt-3 flex gap-4 font-mono text-xs">
-              {p.pdf && <a href={p.pdf} target="_blank" rel="noopener noreferrer" className="text-signal hover:underline">[PDF]</a>}
-              {p.code && <a href={p.code} target="_blank" rel="noopener noreferrer" className="text-signal hover:underline">[Code]</a>}
+            {p.summary && <p className="mt-2 text-sm text-muted-foreground/90">{p.summary}</p>}
+            {(p.note || p.citedBy) && (
+              <p className="mt-2 font-mono text-[11px] text-muted-foreground">
+                {p.note}{p.note && p.citedBy ? " · " : ""}{p.citedBy ? `Cited by ${p.citedBy}` : ""}
+              </p>
+            )}
+            <div className="mt-3 flex flex-wrap gap-4 font-mono text-xs">
+              {p.links.map((l) => <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="text-signal hover:underline">[{l.label} ↗]</a>)}
               {p.status === "published" && (
                 <button className="text-muted-foreground hover:text-signal" onClick={async () => { if (await copyText(toBibtex(p))) toast.success("BibTeX copied"); }}>
                   [BibTeX]
@@ -111,15 +125,16 @@ function Projects() {
             <div className="p-5">
               <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-amber">{p.tag}</p>
               <h3 className="mt-1 font-display text-2xl font-bold">{p.title}</h3>
+              {p.summary && <p className="mt-3 text-sm text-muted-foreground">{p.summary}</p>}
               <dl className="mt-3 space-y-1.5 text-sm">
-                {([["problem", p.problem], ["approach", p.approach], ["result", p.result]] as const).map(([k, v]) => (
+                {([["problem", p.problem], ["approach", p.approach], ["result", p.result]] as const).filter(([, v]) => v).map(([k, v]) => (
                   <div key={k} className="grid grid-cols-[72px_1fr] gap-2">
                     <dt className="font-mono text-[11px] leading-5 text-muted-foreground">{k}</dt>
                     <dd className={k === "result" ? "text-signal" : "text-muted-foreground"}>{v}</dd>
                   </div>
                 ))}
               </dl>
-              <div className="mt-4 flex flex-wrap gap-1.5">{p.tags.map((t) => <span key={t} className={chip}>{t}</span>)}</div>
+              {p.tags.length > 0 && <div className="mt-4 flex flex-wrap gap-1.5">{p.tags.map((t) => <span key={t} className={chip}>{t}</span>)}</div>}
               {p.links.length > 0 && (
                 <div className="mt-4 flex gap-4">
                   {p.links.map((l) => <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="font-mono text-xs text-signal hover:underline">{l.label}</a>)}

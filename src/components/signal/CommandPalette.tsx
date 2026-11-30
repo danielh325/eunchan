@@ -40,6 +40,7 @@ export default function CommandPalette({ open, setOpen }: { open: boolean; setOp
         </CommandGroup>
         <CommandGroup heading="Actions">
           <CommandItem onSelect={run(() => window.open(site.resume, "_blank", "noopener"))}>Open résumé (PDF)</CommandItem>
+          <CommandItem onSelect={run(() => window.open(site.scholar, "_blank", "noopener"))}>Open Google Scholar</CommandItem>
           <CommandItem onSelect={run(copy)}>Copy email</CommandItem>
           <CommandItem onSelect={run(toggle)}>Turn lite mode {lite ? "off" : "on"}</CommandItem>
           <CommandItem onSelect={run(() => navigate("/cv"))}>Text version (/cv)</CommandItem>
