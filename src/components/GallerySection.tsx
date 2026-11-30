@@ -104,7 +104,7 @@ const GallerySection = () => {
         ))}
       </div>
 
-      <div className="columns-2 md:columns-3 gap-3 [column-fill:_balance]">
+      <div className="columns-1 gap-4 [column-fill:_balance] sm:columns-2 lg:columns-3">
         {filtered.map((p, i) => (
           <motion.button
             key={p.src}
@@ -114,7 +114,7 @@ const GallerySection = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
             transition={{ duration: 0.35, delay: (i % 6) * 0.04 }}
-            className="group relative mb-3 block w-full overflow-hidden rounded-md border border-border/50 break-inside-avoid"
+            className="group relative mb-4 block w-full overflow-hidden rounded-md border border-border/50 break-inside-avoid"
           >
             <img
               src={p.src}
@@ -140,7 +140,10 @@ const GallerySection = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-background/95 backdrop-blur-sm p-4"
+            role="dialog"
+            aria-modal="true"
+            aria-label={filtered[open].caption}
+            className="fixed inset-0 z-[60] flex items-center justify-center bg-background/95 backdrop-blur-sm p-4"
             onClick={() => setOpen(null)}
           >
             <button

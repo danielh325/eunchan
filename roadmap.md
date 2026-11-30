@@ -1,6 +1,6 @@
-# Portfolio record and design update
-- [x] Remove the excluded research organization and its unused assets.
-- [x] Simplify hero, add below-fold stats and toolkit, deepen Duke palette and verify contrast.
-- [x] Add supplied grouped experience and education to Work and printable CV.
-- [x] Add supplied awards and certifications with sticky section navigation.
-- [x] Preserve story, essays, routes and existing behavior; test and verify desktop/mobile flows.
+# Official logos, gallery route, and navigation
+- [x] Save all four batch-three logos under their exact supplied filenames.
+- [x] Map every work and education organization to its official logo or monogram and remove obsolete logo files.
+- [x] Move the photo gallery to /gallery and link it in navigation and footers.
+- [x] Add the EH wordmark and favicon, simplify desktop/mobile navigation, and preserve content clearance.
+- [x] Run tests, check the production build, and verify routes, logos, gallery controls, and mobile navigation.

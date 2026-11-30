@@ -1,8 +1,27 @@
 import logo3dcure from "@/assets/logos/3dcure.png";
 import logoAhri from "@/assets/logos/ahri.png";
-import logoStanford from "@/assets/logos/stanford.png";
-import logoWolfram from "@/assets/logos/wolfram.svg";
+import logoAsan from "@/assets/logos/asan.png";
+import logoAsu from "@/assets/logos/asu.png";
+import logoChi from "@/assets/logos/chi.png";
+import logoCompassion from "@/assets/logos/compassion.png";
+import logoCureInternational from "@/assets/logos/cure-international.png";
+import logoDevelopersEthiopia from "@/assets/logos/developers-ethiopia.png";
+import logoDuke from "@/assets/logos/duke.png";
+import logoDukeCvit from "@/assets/logos/duke-cvit.png";
+import logoDukeMems from "@/assets/logos/duke-mems.png";
+import logoEffectiveAltruism from "@/assets/logos/effective-altruism.png";
+import logoIcsAddis from "@/assets/logos/ics-addis.png";
+import logoIllumina from "@/assets/logos/illumina-health-lab.png";
+import logoIstTanganyika from "@/assets/logos/ist-tanganyika.png";
+import logoMcn from "@/assets/logos/mcn.png";
+import logoMitCriticalData from "@/assets/logos/mit-critical-data.png";
+import logoMoonshot from "@/assets/logos/moonshot.png";
+import logoStanfordMedicine from "@/assets/logos/stanford-medicine.png";
+import logoTed from "@/assets/logos/ted.png";
 import logoTra from "@/assets/logos/tra.png";
+import logoUniversalLimbs from "@/assets/logos/universal-limbs.png";
+import logoWolfram from "@/assets/logos/wolfram.png";
+import logoWolframSummer from "@/assets/logos/wolfram-summer.png";
 import imgHand from "@/assets/gallery/hand-prosthetic.jpeg";
 import imgFitting from "@/assets/gallery/fitting-patient.jpeg";
 import imgVoronoi from "@/assets/gallery/yellow-voronoi-brace.jpeg";
@@ -134,42 +153,42 @@ export const chapters: Chapter[] = [
 export type ExperienceGroup = { id: string; title: string; kicker: string; compact?: boolean; items: WorkItem[] };
 export const experienceGroups: ExperienceGroup[] = [
   { id: "research-experience", title: "Research", kicker: "01 · Clinical & computational", items: [
-    { org: "Illumina Health Lab", role: "Researcher", dates: "Nov 2026–Present", location: "Remote", employment: "Part-time", bullets: [], tags: [] },
-    { org: "Zalvanos Lab, Duke MEMS", role: "Research Assistant", dates: "Oct 2026–Present", location: "Durham, NC", pi: "Michael Zalvanos", bullets: [], tags: [] },
-    { org: "Center for Virtual Imaging Trials (CVIT), Duke School of Medicine", role: "Undergraduate Researcher", dates: "Sep 2026–Present", pi: "Joseph Lo", impact: "Domain generalization for CT AI with conformal prediction.", bullets: ["GAN/diffusion counterfactuals testing race signal in Merlin CT embeddings."], tags: [] },
-    { org: "MI2RL, Asan Medical Center", role: "AI Engineering Research Intern", dates: "Jun 2026–Present", location: "Seoul", pi: "Namkug Kim", impact: "Thyroid ultrasound pipeline over ~240,000 images.", bullets: ["Foundation-model embeddings, Attentional CNN + FiLM, and active learning.", "Two sole-author MICCAI 2026 workshop papers; top 1% in RSNA 2026 Knee."], tags: [] },
-    { org: "MIT Critical Data", role: "Student Researcher", dates: "May 2026–Present", employment: "Part-time", impact: "Bias in HIV therapy guidelines.", bullets: ["Reducing large clinical datasets via coreset selection."], tags: [] },
+    { org: "Illumina Health Lab", role: "Researcher", dates: "Nov 2026–Present", location: "Remote", employment: "Part-time", logo: logoIllumina, bullets: [], tags: [] },
+    { org: "Zalvanos Lab, Duke MEMS", role: "Research Assistant", dates: "Oct 2026–Present", location: "Durham, NC", pi: "Michael Zalvanos", logo: logoDukeMems, bullets: [], tags: [] },
+    { org: "Center for Virtual Imaging Trials (CVIT), Duke School of Medicine", role: "Undergraduate Researcher", dates: "Sep 2026–Present", pi: "Joseph Lo", logo: logoDukeCvit, impact: "Domain generalization for CT AI with conformal prediction.", bullets: ["GAN/diffusion counterfactuals testing race signal in Merlin CT embeddings."], tags: [] },
+    { org: "MI2RL, Asan Medical Center", role: "AI Engineering Research Intern", dates: "Jun 2026–Present", location: "Seoul", pi: "Namkug Kim", logo: logoAsan, impact: "Thyroid ultrasound pipeline over ~240,000 images.", bullets: ["Foundation-model embeddings, Attentional CNN + FiLM, and active learning.", "Two sole-author MICCAI 2026 workshop papers; top 1% in RSNA 2026 Knee."], tags: [] },
+    { org: "MIT Critical Data", role: "Student Researcher", dates: "May 2026–Present", employment: "Part-time", logo: logoMitCriticalData, impact: "Bias in HIV therapy guidelines.", bullets: ["Reducing large clinical datasets via coreset selection."], tags: [] },
     { org: "Bioinformatics Dept., Armauer Hansen Research Institute", role: "Visiting Researcher", dates: "Feb 2026–Present", location: "Addis Ababa", logo: logoAhri, impact: "Pipeline on ~100 M. tuberculosis isolates using WHO catalogue + Jaccard K-Modes.", bullets: ["Three novel resistance candidates: Rv3785, Rv0750, ppsA; manuscript in preparation."], tags: [] },
-    { org: "Stanford Center for Innovation in In-Vivo Imaging (SCi3), Stanford School of Medicine", role: "Research Assistant", dates: "Aug 2024–Oct 2026", location: "Remote", pi: "Frezghi Habte", logo: logoStanford, impact: "CT/PET segmentation in Imalytics and a novel MRI mouse bed.", bullets: ["DICOM compression/PACS pipelines for BiRAT; poster at WMIC 2026."], tags: [] },
-    { org: "Molecular Imaging Techniques, Stanford School of Medicine", role: "Summer Fellow", dates: "Jun–Aug 2025", logo: logoStanford, impact: "Symposium talk on AI-driven medical image analysis.", bullets: [], tags: [] },
-    { org: "Wolfram", role: "Wolfram High School Summer Research Fellow", dates: "Jun–Jul 2025", location: "Boston", logo: logoWolfram, impact: "Prosthetic-hand grasp maps and inverse kinematics.", bullets: ["Acceptance <8%; below-knee prosthetic FEM + gait simulation; presented at WTC 2025."], tags: [] },
+    { org: "Stanford Center for Innovation in In-Vivo Imaging (SCi3), Stanford School of Medicine", role: "Research Assistant", dates: "Aug 2024–Oct 2026", location: "Remote", pi: "Frezghi Habte", logo: logoStanfordMedicine, impact: "CT/PET segmentation in Imalytics and a novel MRI mouse bed.", bullets: ["DICOM compression/PACS pipelines for BiRAT; poster at WMIC 2026."], tags: [] },
+    { org: "Molecular Imaging Techniques, Stanford School of Medicine", role: "Summer Fellow", dates: "Jun–Aug 2025", logo: logoStanfordMedicine, impact: "Symposium talk on AI-driven medical image analysis.", bullets: [], tags: [] },
+    { org: "Wolfram", role: "Wolfram High School Summer Research Fellow", dates: "Jun–Jul 2025", location: "Boston", logo: logoWolframSummer, impact: "Prosthetic-hand grasp maps and inverse kinematics.", bullets: ["Acceptance <8%; below-knee prosthetic FEM + gait simulation; presented at WTC 2025."], tags: [] },
     { org: "ThinkNeuro", role: "Student Researcher", dates: "Jun–Aug 2025", impact: "Bibliometric study of neural-interface technology for neuroprosthetics.", bullets: [], tags: [] },
   ] },
   { id: "leadership", title: "Founder & leadership", kicker: "02 · Building & leading", items: [
     { org: "3D CURE", role: "Founder & Bioengineer", dates: "Mar 2024–Present", location: "Addis Ababa", logo: logo3dcure, impact: "Prosthetics, braces and casts for 150+ patients at ~60% lower cost.", bullets: ["MOUs with 5 hospitals and 2 med-tech firms; raised $5,000 with NGO Dumari; NVIDIA Inception support."], tags: [] },
-    { org: "Millennium Campus Network", role: "UN Millennium Fellow", dates: "Aug 2026–Present", location: "Duke + U.S. & MENA virtual exchange", bullets: [], tags: [] },
-    { org: "Moonshot Platform", role: "Moonshot Leader", dates: "Jun 2026–Present", location: "Prague", bullets: [], tags: [] },
+    { org: "Millennium Campus Network", role: "UN Millennium Fellow", dates: "Aug 2026–Present", location: "Duke + U.S. & MENA virtual exchange", logo: logoMcn, bullets: [], tags: [] },
+    { org: "Moonshot Platform", role: "Moonshot Leader", dates: "Jun 2026–Present", location: "Prague", logo: logoMoonshot, bullets: [], tags: [] },
     { org: "Wolfram", role: "Wolfram|Alpha Student Ambassador", dates: "Aug 2025–Present", logo: logoWolfram, impact: "Mentor and judge at hackathons.", bullets: [], tags: [] },
   ] },
   { id: "service", title: "Service & volunteering", kicker: "03 · Community", compact: true, items: [
-    { org: "Corner for Healthcare Innovation (CHi)", role: "3D Printing Engineer", dates: "Dec 2024–Present", impact: "Custom 3D-printed colostomy appliances with surgeons.", bullets: [], tags: [] },
-    { org: "Burn Care", role: "3D Printing Technician", dates: "Feb 2025–Apr 2026", bullets: [], tags: [] },
-    { org: "Universal Limbs", role: "3D CAD Designer", dates: "Feb 2025–Jan 2026", impact: "Upper-limb prosthetics for patients in Egypt, Tunisia and Gaza (Fusion 360).", bullets: [], tags: [] },
+    { org: "Corner for Healthcare Innovation (CHi)", role: "3D Printing Engineer", dates: "Dec 2024–Present", logo: logoChi, impact: "Custom 3D-printed colostomy appliances with surgeons.", bullets: [], tags: [] },
+    { org: "Burn Care", role: "3D Printing Technician", dates: "Feb 2025–Apr 2026", logo: logoCureInternational, bullets: [], tags: [] },
+    { org: "Universal Limbs", role: "3D CAD Designer", dates: "Feb 2025–Jan 2026", logo: logoUniversalLimbs, impact: "Upper-limb prosthetics for patients in Egypt, Tunisia and Gaza (Fusion 360).", bullets: [], tags: [] },
     { org: "Teen Research Association", role: "COO & Research Mentor", dates: "Aug 2023–Feb 2026", logo: logoTra, impact: "Taught 40 students, oversaw 20+ papers, reached 2,000+ students.", bullets: [], tags: [] },
-    { org: "Developers Ethiopia", role: "President & Lead Developer", dates: "Aug 2023–May 2025", impact: "Refurbished and donated 40+ computers to under-resourced schools.", bullets: [], tags: [] },
-    { org: "TEDx ICS Youth Addis", role: "Operations Lead", dates: "Oct 2025–Mar 2026", impact: "A Thousand Stories.", bullets: [], tags: [] },
-    { org: "Compassion International", role: "Letter Translator", dates: "Aug 2023–Jun 2025", impact: "200+ letters.", bullets: [], tags: [] },
-    { org: "Duke Effective Altruism", role: "Member", dates: "Aug 2026–Present", bullets: [], tags: [] },
+    { org: "Developers Ethiopia", role: "President & Lead Developer", dates: "Aug 2023–May 2025", logo: logoDevelopersEthiopia, impact: "Refurbished and donated 40+ computers to under-resourced schools.", bullets: [], tags: [] },
+    { org: "TEDx ICS Youth Addis", role: "Operations Lead", dates: "Oct 2025–Mar 2026", logo: logoTed, impact: "A Thousand Stories.", bullets: [], tags: [] },
+    { org: "Compassion International", role: "Letter Translator", dates: "Aug 2023–Jun 2025", logo: logoCompassion, impact: "200+ letters.", bullets: [], tags: [] },
+    { org: "Duke Effective Altruism", role: "Member", dates: "Aug 2026–Present", logo: logoEffectiveAltruism, bullets: [], tags: [] },
   ] },
 ];
 export const work: WorkItem[] = experienceGroups.flatMap((g) => g.items);
 
-export type EducationItem = { institution: string; degree: string; dates: string; detail?: string; activities?: string[] };
+export type EducationItem = { institution: string; degree: string; dates: string; detail?: string; activities?: string[]; logo?: string };
 export const education: EducationItem[] = [
-  { institution: "Duke University, Pratt School of Engineering", degree: "B.S.E. Biomedical Engineering & Computer Science", dates: "2026–2030", detail: "Karsh International Scholar", activities: ["Karsh Student Advisory Board", "Character Forward Fellowship", "BMES", "e-NABLE", "MEDesign", "Duke IEEE", "DAML", "Duke Business Behind Health", "REMEDY", "Effective Altruism"] },
-  { institution: "International Community School of Addis Ababa", degree: "IB Diploma 44/45", dates: "2023–2026", detail: "Math AA HL, Physics HL, CS HL, Economics HL; SAT 1550" },
-  { institution: "International School of Tanganyika, Dar es Salaam, Tanzania", degree: "IB MYP", dates: "2022–2023" },
-  { institution: "Arizona State University", degree: "Dual enrollment", dates: "2026", detail: "CHM 114 Chemistry for Engineers (A)" },
+  { institution: "Duke University, Pratt School of Engineering", degree: "B.S.E. Biomedical Engineering & Computer Science", dates: "2026–2030", detail: "Karsh International Scholar", logo: logoDuke, activities: ["Karsh Student Advisory Board", "Character Forward Fellowship", "BMES", "e-NABLE", "MEDesign", "Duke IEEE", "DAML", "Duke Business Behind Health", "REMEDY", "Effective Altruism"] },
+  { institution: "International Community School of Addis Ababa", degree: "IB Diploma 44/45", dates: "2023–2026", detail: "Math AA HL, Physics HL, CS HL, Economics HL; SAT 1550", logo: logoIcsAddis },
+  { institution: "International School of Tanganyika, Dar es Salaam, Tanzania", degree: "IB MYP", dates: "2022–2023", logo: logoIstTanganyika },
+  { institution: "Arizona State University", degree: "Dual enrollment", dates: "2026", detail: "CHM 114 Chemistry for Engineers (A)", logo: logoAsu },
 ];
 
 export const publications: Publication[] = [
@@ -330,13 +349,14 @@ export const socialLinks: (LinkItem & { icon: "github" | "linkedin" | "scholar" 
   { label: "Email", href: `mailto:${site.email}`, icon: "email" },
 ];
 
-export type PageId = "story" | "work" | "research" | "projects" | "awards";
+export type PageId = "story" | "work" | "research" | "projects" | "awards" | "gallery";
 export const pages: { id: PageId; path: string; title: string; intro: string; preview: string }[] = [
   { id: "story", path: "/", title: "Story", intro: "Signal from Noise", preview: "Hands, scans and the work of earning trust." },
   { id: "work", path: "/work", title: "Work", intro: "Research and engineering, from clinical imaging to accessible prosthetics.", preview: "Duke CVIT, Asan MI2RL, AHRI, Stanford SCI³" },
   { id: "research", path: "/research", title: "Research", intro: "Medical-imaging AI, domain generalization and computational biomechanics.", preview: "MICCAI papers, TB screening, prosthetic biomechanics" },
   { id: "projects", path: "/projects", title: "Projects", intro: "From an early prototype to something people can rely on.", preview: "3D CURE, hand kinematics, BiRAT, EatAway" },
   { id: "awards", path: "/awards", title: "Awards", intro: "Recognition for research, engineering and social impact.", preview: "Karsh Scholar, Diana Award, RSNA, Conrad Challenge" },
+  { id: "gallery", path: "/gallery", title: "Gallery", intro: "Prosthetics, research, outreach, music and the people behind the work.", preview: "Photos from 3D CURE, research, outreach and performances" },
 ];
 export const workSubnav = experienceGroups.map((g) => ({ href: `#${g.id}`, label: g.id === "service" ? "Service" : g.title }));
 export const awardsSubnav = [{ href: "#honors", label: "Honors" }, { href: "#certifications", label: "Certifications" }];

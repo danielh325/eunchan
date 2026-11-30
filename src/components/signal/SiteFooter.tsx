@@ -1,0 +1,22 @@
+import { Link, useLocation } from "react-router-dom";
+import { site, ui, type PageId } from "@/data/content";
+
+type SiteFooterProps = {
+  next?: { id: PageId; path: string; title: string };
+};
+
+export default function SiteFooter({ next }: SiteFooterProps) {
+  const { pathname } = useLocation();
+
+  return (
+    <footer className="bg-band px-5 py-10 md:px-10 print:hidden">
+      <div className="mx-auto flex max-w-[1100px] flex-wrap items-center justify-between gap-5 font-mono text-sm">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          {next && <Link to={next.path} className="text-signal hover:underline">{ui.next} {next.title} →</Link>}
+          {pathname !== "/gallery" && <Link to="/gallery" className="text-signal hover:underline">{ui.gallery}</Link>}
+        </div>
+        <a href={`mailto:${site.email}`} className="text-muted-foreground hover:text-foreground">{site.email}</a>
+      </div>
+    </footer>
+  );
+}

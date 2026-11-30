@@ -105,8 +105,14 @@
     background-image: radial-gradient(circle, hsl(var(--signal) / 0.09) 0.75px, transparent 0.75px);
     background-size: 24px 24px;
   }
-  .top-navigation { background: hsl(var(--band) / 0.9); }
-  .primary-navigation[aria-current="page"] { color: hsl(var(--foreground)); border-bottom-color: hsl(var(--signal)); }
+  .top-navigation { background: hsl(var(--band) / 0.85); }
+  .primary-navigation[aria-current="page"] {
+    color: hsl(var(--foreground));
+    text-decoration-line: underline;
+    text-decoration-color: hsl(var(--signal));
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
 }
 
 .radiograph-lite { left: 44%; right: 36px; top: 112px; width: calc(56% - 36px); height: calc(100% - 136px); }

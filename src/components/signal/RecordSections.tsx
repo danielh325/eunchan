@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { awards, education, experienceGroups, programs, skills, ui, type WorkItem } from "@/data/content";
+import OrgLogo from "./OrgLogo";
 
 export function RecordHeading({ kicker, title }: { kicker: string; title: string }) {
   return <div className="mb-8"><p className="mb-3 font-mono text-sm uppercase text-kicker">{kicker}</p><h2 className="font-serif text-3xl md:text-4xl">{title}</h2></div>;
@@ -10,8 +11,8 @@ export function RecordHeading({ kicker, title }: { kicker: string; title: string
 export function Education() {
   return <section id="education" className="record-section"><RecordHeading kicker={ui.educationKicker} title={ui.education} />
     <div className="divide-y divide-border bg-card px-5 md:px-8">{education.map((e) => <article key={e.institution} className="grid gap-3 py-6 md:grid-cols-[170px_minmax(0,1fr)]">
-      <p className="font-mono text-sm text-muted-foreground">{e.dates}</p><div><h3 className="text-lg font-semibold">{e.institution}</h3><p className="mt-1">{e.degree}</p>{e.detail && <p className="mt-2 text-muted-foreground">{e.detail}</p>}
-        {e.activities && <p className="mt-3 text-muted-foreground"><span className="text-foreground">{ui.activities}: </span>{e.activities.join(" · ")}</p>}</div>
+      <p className="font-mono text-sm text-muted-foreground">{e.dates}</p><div className="flex items-start gap-4"><OrgLogo name={e.institution} src={e.logo} /><div className="min-w-0"><h3 className="text-lg font-semibold">{e.institution}</h3><p className="mt-1">{e.degree}</p>{e.detail && <p className="mt-2 text-muted-foreground">{e.detail}</p>}
+        {e.activities && <p className="mt-3 text-muted-foreground"><span className="text-foreground">{ui.activities}: </span>{e.activities.join(" · ")}</p>}</div></div>
     </article>)}</div></section>;
 }
 
@@ -22,7 +23,7 @@ function TimelineRow({ item, compact }: { item: WorkItem; compact?: boolean }) {
     <div className="font-mono text-sm text-muted-foreground"><p>{item.dates}</p>{current && <span className="mt-2 inline-flex items-center gap-2 text-signal"><span className="h-1.5 w-1.5 rounded-full bg-signal" aria-hidden />{ui.current}</span>}</div>
     <div className="min-w-0">
       <div className="flex items-start gap-4">
-        {!compact && item.logo && <img src={item.logo} alt={item.org} className="h-12 w-12 shrink-0 rounded-sm bg-foreground object-contain p-1" />}
+        <OrgLogo name={item.org} src={item.logo} />
         <div className="min-w-0"><h3 className="font-sans text-lg font-semibold">{item.role}<span className="font-normal text-muted-foreground"> · {item.org}</span></h3>
           {(item.location || item.employment || item.pi) && <p className="mt-1 text-muted-foreground">{[item.location, item.employment, item.pi ? `${ui.pi} ${item.pi}` : undefined].filter(Boolean).join(" · ")}</p>}</div>
       </div>

@@ -8,7 +8,7 @@ describe("résumé-backed chapter metrics", () => {
     expect(forbidden.test(JSON.stringify(content))).toBe(false);
   });
   it("includes the supplied Tanganyika education record", () => {
-    expect(content.education.find((e) => e.institution.includes("Tanganyika"))).toEqual({
+    expect(content.education.find((e) => e.institution.includes("Tanganyika"))).toMatchObject({
       institution: "International School of Tanganyika, Dar es Salaam, Tanzania", degree: "IB MYP", dates: "2022–2023",
     });
   });
@@ -30,8 +30,13 @@ describe("résumé-backed chapter metrics", () => {
   it("reports five places in the origins chapter", () => {
     expect(chapters.find((c) => c.id === "origins")?.metrics.find((m) => m.label === "places")?.value).toBe("5");
   });
-  it("has five distinct primary page destinations", () => {
-    expect(pages.map((p) => p.path)).toEqual(["/", "/work", "/research", "/projects", "/awards"]);
+  it("has six distinct page destinations including the gallery", () => {
+    expect(pages.map((p) => p.path)).toEqual(["/", "/work", "/research", "/projects", "/awards", "/gallery"]);
+  });
+  it("assigns an official logo to every organization except the ThinkNeuro monogram", () => {
+    expect(content.work.filter((item) => !item.logo).map((item) => item.org)).toEqual(["ThinkNeuro"]);
+    expect(content.education.every((item) => Boolean(item.logo))).toBe(true);
+    expect(content.work.find((item) => item.role === "Wolfram High School Summer Research Fellow")?.logo).not.toBe(content.work.find((item) => item.role === "Wolfram|Alpha Student Ambassador")?.logo);
   });
   it("keeps awards unique including the four existing 3D CURE awards", () => {
     expect(new Set(honors).size).toBe(honors.length);
