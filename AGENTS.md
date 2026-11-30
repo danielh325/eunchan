@@ -1,9 +1,6 @@
 # Project rules
-
-- All site copy lives in typed `src/data/content.ts`; components never hardcode text — so content edits never touch components.
-- Particle story: one `THREE.Points` in `src/components/signal/ParticleField.tsx`; chapter targets from `shapes.ts`; interpolation + noise in the vertex shader driven by `schedule.ts` — no per-frame JS loops over particles (performance).
-- Scroll state is a mutable `signal` object in `signal/store.ts` read inside rAF/useFrame; React only re-renders on chapter change — avoids 60fps re-renders.
-- `schedule.ts` is pure and unit-tested; keep σ/t mapping changes there.
-- Lite mode (static SVG, no WebGL) defaults on for reduced motion, no WebGL, or ≤2 cores; user override persisted in localStorage — content must never depend on the canvas.
-- `/cv` renders the same content data as plain printable HTML for ATS/slow devices.
-- Native scrolling only: chapters are sticky sections; never scroll-jack.
+- All visible copy is typed in `src/data/content.ts`, keeping editorial changes independent of rendering.
+- Imaging figures use plain Three.js and OrbitControls in `src/lib/dots.ts`; React components pass refs and own cleanup to prevent leaked contexts/listeners.
+- Preserve the CT atlas byte-for-byte in public: voxel sampling depends on its original tile dimensions and pixel values.
+- Native desktop scroll scrubs the CT slice; mobile uses a range input instead of a tall sticky section for accessible touch interaction.
+- WebGL figures never gate DOM content; retain a radiograph image and 2D slice fallback when rendering is unavailable.
