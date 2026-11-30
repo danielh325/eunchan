@@ -1,8 +1,6 @@
-# Requested update
-- [x] Add Tanzania and five-place metrics.
-- [x] Split story, work, research, projects and awards with shared navigation; preserve gallery and CV.
-- [x] Apply exact narration and remove wrapping quotations.
-- [x] Fit the chest X-ray within desktop and mobile canvas.
-- [x] Run tests and verify routes, navigation, narration, Tanzania and X-ray framing.
-- [x] Include Tanzania as a place lived in origins, retaining the existing narrative.
-- [x] Move sampler to bottom-left with a compact mobile chip; verify placement and run tests.
+# Portfolio record and design update
+- [x] Remove the excluded research organization and its unused assets.
+- [x] Simplify hero, add below-fold stats and toolkit, deepen Duke palette and verify contrast.
+- [x] Add supplied grouped experience and education to Work and printable CV.
+- [x] Add supplied awards and certifications with sticky section navigation.
+- [x] Preserve story, essays, routes and existing behavior; test and verify desktop/mobile flows.

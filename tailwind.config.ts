@@ -13,12 +13,15 @@ export default {
       },
     },
     extend: {
+      screens: { md: "769px" },
       fontFamily: {
-        display: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
+        display: ["Georgia", "Times New Roman", "serif"],
+        serif: ["Georgia", "Times New Roman", "serif"],
         sans: ['Geist', 'system-ui', 'sans-serif'],
         mono: ['"Geist Mono"', 'ui-monospace', 'monospace'],
       },
       colors: {
+        surface: "hsl(var(--surface))", elevated: "hsl(var(--elevated))", band: "hsl(var(--band))", kicker: "hsl(var(--kicker))", supporting: "hsl(var(--supporting))", heading: "hsl(var(--heading))", "cta-border": "hsl(var(--cta-border))",
         "button-primary": "hsl(var(--button-primary))",
         "button-primary-hover": "hsl(var(--button-primary-hover))",
         "button-primary-foreground": "hsl(var(--button-primary-foreground))",

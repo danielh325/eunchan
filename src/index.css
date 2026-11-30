@@ -6,44 +6,52 @@
 @layer base {
   :root {
     /* Signal from Noise — dark only */
-    --background: 222.3529 73.9130% 4.5098%;
-    --foreground: 210 27% 93%;
-    --card: 218.4000 64.1026% 7.6471%;
-    --card-foreground: 210 27% 93%;
-    --popover: 217.2414 61.7021% 9.2157%;
-    --popover-foreground: 210 27% 93%;
-    --primary: 213.1343 81.7073% 67.8431%;
-    --primary-foreground: 0.0000 0.0000% 100.0000%;
-    --secondary: 217.5000 50.0000% 12.5490%;
-    --secondary-foreground: 210 27% 93%;
-    --muted: 217.5000 50.0000% 12.5490%;
-    --muted-foreground: 211 11% 59%;
-    --accent: 217.8947 48.7179% 15.2941%;
-    --accent-foreground: 210 27% 93%;
+    --background: 221.538462 86.666667% 5.882353%;
+    --foreground: 215.294118 51.515152% 93.529412%;
+    --card: 221.538462 81.250000% 12.549020%;
+    --card-foreground: 215.294118 51.515152% 93.529412%;
+    --popover: 220.869565 75.824176% 17.843137%;
+    --popover-foreground: 215.294118 51.515152% 93.529412%;
+    --primary: 207.870968 100.000000% 30.392157%;
+    --primary-foreground: 0.000000 0.000000% 100.000000%;
+    --secondary: 220.869565 75.824176% 17.843137%;
+    --secondary-foreground: 215.294118 51.515152% 93.529412%;
+    --muted: 220.869565 75.824176% 17.843137%;
+    --muted-foreground: 217.358491 30.994152% 66.470588%;
+    --accent: 213.134328 81.707317% 67.843137%;
+    --accent-foreground: 221.538462 86.666667% 5.882353%;
     --destructive: 6 100% 68%;
     --destructive-foreground: 216 33% 3%;
-    --border: 214 16% 16%;
-    --input: 214 16% 16%;
-    --ring: 213.1343 81.7073% 67.8431%;
+    --border: 220.000000 64.615385% 25.490196%;
+    --input: 220.000000 64.615385% 25.490196%;
+    --ring: 213.134328 81.707317% 67.843137%;
     --button-primary: 207.870968 100.000000% 30.392157%;
-    --button-primary-hover: 208.275862 89.690722% 38.039216%;
-    --button-primary-foreground: 0 0% 100%;
+    --button-primary-hover: 208.421053 89.528796% 37.450980%;
+    --button-primary-foreground: 0.000000 0.000000% 100.000000%;
     --particle-signal: 106 166 240;
     --particle-light: 232 240 250;
-    --particle-highlight: 201 214 234;
+    --particle-highlight: 106 166 240;
     --particle-emphasis: 0 83 155;
+    --surface: 221.538462 81.250000% 12.549020%;
+--elevated: 220.869565 75.824176% 17.843137%;
+--band: 221.538462 98.113208% 20.784314%;
+--kicker: 213.333333 56.643357% 71.960784%;
+--supporting: 216.363636 44.000000% 85.294118%;
+--heading: 0.000000 0.000000% 100.000000%;
+--cta-border: 213.050847 50.427350% 45.882353%;
+--scrim: 218.571429 95.454545% 8.627451%;
     --radius: 0.5rem;
-    --signal: 213.1343 81.7073% 67.8431%;
-    --amber: 216.3636 44.0000% 85.2941%;
+    --signal: 213.134328 81.707317% 67.843137%;
+    --amber: 216.363636 44.000000% 85.294118%;
     --flag: 6 100% 68%;
-    --sidebar-background: 218.4000 64.1026% 7.6471%;
-    --sidebar-foreground: 210 27% 93%;
-    --sidebar-primary: 213.1343 81.7073% 67.8431%;
-    --sidebar-primary-foreground: 0.0000 0.0000% 100.0000%;
-    --sidebar-accent: 216 18% 12%;
-    --sidebar-accent-foreground: 210 27% 93%;
-    --sidebar-border: 214 16% 16%;
-    --sidebar-ring: 213.1343 81.7073% 67.8431%;
+    --sidebar-background: 221.538462 81.250000% 12.549020%;
+    --sidebar-foreground: 215.294118 51.515152% 93.529412%;
+    --sidebar-primary: 207.870968 100.000000% 30.392157%;
+    --sidebar-primary-foreground: 0.000000 0.000000% 100.000000%;
+    --sidebar-accent: 220.869565 75.824176% 17.843137%;
+    --sidebar-accent-foreground: 215.294118 51.515152% 93.529412%;
+    --sidebar-border: 220.000000 64.615385% 25.490196%;
+    --sidebar-ring: 213.134328 81.707317% 67.843137%;
   }
 }
 
@@ -56,11 +64,14 @@
     @apply bg-background text-foreground;
     font-family: "Geist", system-ui, sans-serif;
     color-scheme: dark;
+    font-size: 16px;
+    line-height: 1.6;
+    letter-spacing: 0;
   }
   :focus-visible { outline: 2px solid hsl(var(--signal)); outline-offset: 2px; }
 
   h1, h2, h3, h4 {
-    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    font-family: "Georgia", "Times New Roman", serif;
   }
 
   ::selection {
@@ -94,11 +105,23 @@
     background-image: radial-gradient(circle, hsl(var(--signal) / 0.09) 0.75px, transparent 0.75px);
     background-size: 24px 24px;
   }
-  .top-navigation { background: hsl(var(--background) / 0.8); }
+  .top-navigation { background: hsl(var(--band) / 0.9); }
   .primary-navigation[aria-current="page"] { color: hsl(var(--foreground)); border-bottom-color: hsl(var(--signal)); }
 }
 
 .radiograph-lite { left: 44%; right: 36px; top: 112px; width: calc(56% - 36px); height: calc(100% - 136px); }
 @media (max-width: 767px) {
   .radiograph-lite { left: 0; right: 0; width: 100%; height: calc(46svh - 112px); }
+}
+
+@layer components {
+  .hero-scrim { background: radial-gradient(ellipse at 12% 48%, hsl(var(--scrim) / 0.85) 0%, hsl(var(--scrim) / 0.65) 38%, transparent 78%); }
+  .record-section { padding-block: 32px; }
+  .record-section:first-child { padding-top: 64px; }
+  .record-section:last-child { padding-bottom: 64px; }
+  @media (min-width: 769px) {
+    .record-section { padding-block: 48px; }
+    .record-section:first-child { padding-top: 96px; }
+    .record-section:last-child { padding-bottom: 96px; }
+  }
 }

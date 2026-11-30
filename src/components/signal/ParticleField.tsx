@@ -255,7 +255,7 @@ export default function ParticleField({ onFail }: { onFail: () => void }) {
             key={i}
             ref={(el) => (labels.current[i] = el)}
             className={`absolute left-0 top-0 whitespace-nowrap pl-3 font-mono text-[11px] tracking-wide opacity-0 ${
-              a.tone === "amber" ? "text-amber" : a.tone === "blue" ? "text-button-primary" : "text-signal"
+              a.tone === "amber" ? "text-amber" : "text-signal"
             }`}
           >
             <span className={`block ${a.align === "left" ? "-translate-x-full pr-6" : ""}`}>{a.text}</span>

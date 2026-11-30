@@ -84,7 +84,7 @@ export default function Hud({ onOpenPalette }: { onOpenPalette: () => void }) {
             <DialogTitle className="font-display text-2xl">How this works</DialogTitle>
             <DialogDescription className="sr-only">Explanation of the particle animation</DialogDescription>
           </DialogHeader>
-          <div className="space-y-3 text-sm leading-relaxed text-muted-foreground">
+          <div className="space-y-3 text-base leading-relaxed text-muted-foreground">
             <p>
               There is one particle cloud: a single <code className="font-mono text-foreground">THREE.Points</code> with 12,000 points (5,000 on phones).
               Each chapter has a precomputed target point cloud — globe, hand, X-ray, helix, abdominal CT, mouse micro-CT, name — built once on load.

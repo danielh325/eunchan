@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 import img1 from "@/assets/gallery/chi-poster.jpeg";
 import img2 from "@/assets/gallery/chi-booth.jpeg";
@@ -89,17 +90,17 @@ const GallerySection = () => {
     <>
       <div className="mb-6 flex flex-wrap gap-2">
         {categories.map((c) => (
-          <button
+          <Button variant="ghost"
             key={c}
             onClick={() => setFilter(c)}
-            className={`rounded-full px-3 py-1 font-mono text-[11px] tracking-wide transition-colors ${
+            className={`rounded-md px-3 py-1 font-mono text-sm transition-colors ${
               filter === c
                 ? "bg-signal text-background"
                 : "border border-border text-muted-foreground hover:text-foreground"
             }`}
           >
             {c}
-          </button>
+          </Button>
         ))}
       </div>
 
@@ -123,10 +124,10 @@ const GallerySection = () => {
             />
             <div className="pointer-events-none absolute inset-0 flex items-end bg-gradient-to-t from-background/85 via-background/0 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100">
               <div className="p-3 text-left">
-                <p className="text-xs font-semibold uppercase tracking-wider text-amber font-mono">
+                <p className="text-sm font-semibold uppercase text-amber font-mono">
                   {p.category}
                 </p>
-                <p className="text-sm text-foreground">{p.caption}</p>
+                <p className="text-base text-foreground">{p.caption}</p>
               </div>
             </div>
           </motion.button>
@@ -183,7 +184,7 @@ const GallerySection = () => {
                 alt={filtered[open].caption}
                 className="max-h-[78vh] w-auto rounded-md object-contain"
               />
-              <figcaption className="text-sm text-muted-foreground text-center">
+              <figcaption className="text-base text-muted-foreground text-center">
                 <span className="font-semibold uppercase tracking-wider text-amber font-mono mr-2">
                   {filtered[open].category}
                 </span>

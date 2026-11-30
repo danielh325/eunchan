@@ -12,3 +12,5 @@
 - Particle colors come from global CSS palette tokens; scan luminance drives shader brightness and point size, avoiding per-frame CPU particle loops.
 - Shared route layout owns navigation, route titles and scroll reset; only the home route mounts story canvases, so content pages stay canvas-free.
 - Normalize radiograph framing once after target generation/scan decoding and use a shared pure viewport fit, so depth cannot clip flat scans in either rendering mode.
+- Experience, education, awards and programs use typed grouped records in the central content file; the interactive pages and printable CV share these records to prevent divergent facts.
+- Keep hero CTAs in a typed two-action list and render social links separately, so contact additions cannot crowd the primary actions.

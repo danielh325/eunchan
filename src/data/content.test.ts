@@ -1,7 +1,32 @@
 import { describe, expect, it } from "vitest";
 import { chapters, publications, honors, pages } from "./content";
+import * as content from "./content";
 
 describe("résumé-backed chapter metrics", () => {
+  it("excludes the removed research organization from all content", () => {
+    const forbidden = new RegExp(["Yee" + " Collins", "Y" + "CRG"].join("|"), "i");
+    expect(forbidden.test(JSON.stringify(content))).toBe(false);
+  });
+  it("includes the supplied Tanganyika education record", () => {
+    expect(content.education.find((e) => e.institution.includes("Tanganyika"))).toEqual({
+      institution: "International School of Tanganyika, Dar es Salaam, Tanzania", degree: "IB MYP", dates: "2022–2023",
+    });
+  });
+  it("contains no phone number in public content", () => {
+    const phone = /(?<!\d)(?:\+\d{1,3}[\s.-]?)?(?:\(\d{3}\)|\d{3})[\s.-]?\d{3}[\s.-]?\d{4}(?!\d)/;
+    expect(phone.test(JSON.stringify(content))).toBe(false);
+  });
+  it("uses the supplied counts for each experience group", () => {
+    expect(content.experienceGroups.map((g) => g.items.length)).toEqual([10, 4, 8]);
+  });
+  it.each([
+    ["Illumina Health Lab", "Nov 2026–Present"],
+    ["MI2RL, Asan Medical Center", "Jun 2026–Present"],
+    ["Universal Limbs", "Feb 2025–Jan 2026"],
+    ["Developers Ethiopia", "Aug 2023–May 2025"],
+  ])("uses the supplied dates for %s", (org, dates) => {
+    expect(content.work.find((w) => w.org === org)?.dates).toBe(dates);
+  });
   it("reports five places in the origins chapter", () => {
     expect(chapters.find((c) => c.id === "origins")?.metrics.find((m) => m.label === "places")?.value).toBe("5");
   });

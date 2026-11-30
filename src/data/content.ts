@@ -1,10 +1,8 @@
 import logo3dcure from "@/assets/logos/3dcure.png";
 import logoAhri from "@/assets/logos/ahri.png";
-import logoYcrg from "@/assets/logos/ycrg.png";
 import logoStanford from "@/assets/logos/stanford.png";
 import logoWolfram from "@/assets/logos/wolfram.svg";
 import logoTra from "@/assets/logos/tra.png";
-import logoFii from "@/assets/logos/fii-new.png";
 import imgHand from "@/assets/gallery/hand-prosthetic.jpeg";
 import imgFitting from "@/assets/gallery/fitting-patient.jpeg";
 import imgVoronoi from "@/assets/gallery/yellow-voronoi-brace.jpeg";
@@ -23,7 +21,7 @@ export type Chapter = {
   /** short italic line carrying the "trust" through-line */ narrative?: string; links?: LinkItem[]; thumbs?: { src: string; alt: string }[];
 };
 export type WorkItem = {
-  org: string; role: string; dates?: string; location?: string; impact?: string; logo?: string;
+  org: string; role: string; dates: string; location?: string; employment?: string; pi?: string; impact?: string; logo?: string;
   bullets: string[]; tags: string[];
 };
 export type Publication = {
@@ -39,8 +37,8 @@ export type Project = {
 export const site = {
   name: "Eunchan Hwang",
   positioning: "I almost didn't knock.",
-  tagline: "I build medical-imaging AI — and prosthetics — that people can trust.",
-  credentials: "BME + CS @ Duke · Karsh International Scholar · 2× MICCAI 2026 papers",
+  tagline: "I build medical-imaging AI and prosthetics that people can trust.",
+  credentials: "BME + CS @ Duke · Karsh International Scholar",
   email: "eunchan.hwang@duke.edu",
   github: "https://github.com/danielh325",
   linkedin: "https://www.linkedin.com/in/eunchan-hwang",
@@ -71,6 +69,7 @@ export const chapters: Chapter[] = [
     id: "hands", name: "Hands", t: 715, kicker: "t = 715 · 3D CURE",
     heading: "Prosthetics, printed for people who couldn't afford them.",
     body: [
+      site.positioning,
       "Founded 3D CURE in March 2024: 150+ war amputees and patients fitted at ~60% lower cost, MOUs with 5 hospitals and 2 med-tech firms, $5,000 raised with the NGO Dumari.",
       "Diana Award · Conrad Challenge Finalist · UNESCO BeChangeMaker Top 30 · MIT LaunchX AwardX 3rd.",
     ],
@@ -132,76 +131,45 @@ export const chapters: Chapter[] = [
   },
 ];
 
-export const work: WorkItem[] = [
-  {
-    org: "Duke CVIT", role: "Undergraduate Researcher", dates: "Sep 2026 – Present",
-    impact: "Conformal prediction to flag unreliable CT AI predictions across domains.",
-    bullets: [
-      "Domain generalization for CT classification under Prof. Joseph Lo.",
-      "Conformal prediction sets that flag uncertain cases for human review.",
-      "GAN/diffusion counterfactuals probing race signal and shortcut learning in Merlin CT embeddings.",
-    ],
-    tags: ["PyTorch", "Conformal prediction", "Diffusion", "CT"],
-  },
-  {
-    org: "MI2RL, Asan Medical Center (Seoul)", role: "AI Engineering Research Intern · Prof. Namkug Kim", dates: "Jun – Jul 2026",
-    impact: "Thyroid ultrasound pipeline over ~240k unlabeled images.",
-    bullets: [
-      "Foundation-model embeddings to organize ~240k unlabeled ultrasound images.",
-      "Attentional CNN with FiLM conditioning for nodule classification.",
-      "Active-learning loop to prioritize which images to label.",
-    ],
-    tags: ["PyTorch", "Foundation models", "Active learning", "Ultrasound"],
-  },
-  {
-    org: "Armauer Hansen Research Institute", role: "Visiting Researcher", dates: "Feb 2026 – Present", logo: logoAhri,
-    impact: "3 novel TB drug-resistance candidates from ~100 isolates.",
-    bullets: [
-      "WHO mutation catalogue matching across ~100 M. tuberculosis isolates.",
-      "Jaccard K-Modes clustering of resistance profiles.",
-      "Candidates Rv3785, Rv0750, ppsA — manuscript in preparation.",
-    ],
-    tags: ["Python", "Genomics", "Clustering"],
-  },
-  {
-    org: "Yee Collins Research Group", role: "Machine Learning Researcher", dates: "Mar 2026 – Present", logo: logoYcrg,
-    bullets: [], tags: [],
-  },
-  {
-    org: "Stanford SCI3", role: "Student Researcher & Lab Assistant · Dr. Frezghi Habte", dates: "Mar 2025 – Present", logo: logoStanford,
-    impact: "CT/PET segmentation — WMIC 2026 poster.",
-    bullets: [
-      "CT/PET segmentation research presented as a WMIC 2026 poster.",
-      "DICOM compression and PACS backup pipelines for BiRAT.",
-      "Designed 3D-printed mouse beds for imaging.",
-    ],
-    tags: ["Python", "pydicom", "DICOM/PACS", "Segmentation", "Fusion 360"],
-  },
-  {
-    org: "Wolfram Summer Research", role: "Fellow (<8% acceptance)", dates: "Jun – Jul 2025", logo: logoWolfram,
-    impact: "Grasp maps & inverse kinematics for prosthetic hands.",
-    bullets: [
-      "Prosthetic hand grasp maps and inverse kinematics in Wolfram Language.",
-      "Below-knee prosthetic FEA and gait analysis.",
-    ],
-    tags: ["Wolfram Language", "Kinematics", "FEA"],
-  },
-  {
-    org: "3D CURE", role: "Founder & Bioengineer", dates: "Mar 2024 – Present", logo: logo3dcure,
-    impact: "150+ patients fitted at ~60% lower cost; 5 hospital MOUs.",
-    bullets: [
-      "Designed and printed prosthetics, braces and surgical tools for patients and war amputees in Ethiopia.",
-      "MOUs with 5 hospitals and 2 med-tech firms; $5,000 raised with NGO Dumari.",
-    ],
-    tags: ["Fusion 360", "3D printing", "Product"],
-  },
+export type ExperienceGroup = { id: string; title: string; kicker: string; compact?: boolean; items: WorkItem[] };
+export const experienceGroups: ExperienceGroup[] = [
+  { id: "research-experience", title: "Research", kicker: "01 · Clinical & computational", items: [
+    { org: "Illumina Health Lab", role: "Researcher", dates: "Nov 2026–Present", location: "Remote", employment: "Part-time", bullets: [], tags: [] },
+    { org: "Zalvanos Lab, Duke MEMS", role: "Research Assistant", dates: "Oct 2026–Present", location: "Durham, NC", pi: "Michael Zalvanos", bullets: [], tags: [] },
+    { org: "Center for Virtual Imaging Trials (CVIT), Duke School of Medicine", role: "Undergraduate Researcher", dates: "Sep 2026–Present", pi: "Joseph Lo", impact: "Domain generalization for CT AI with conformal prediction.", bullets: ["GAN/diffusion counterfactuals testing race signal in Merlin CT embeddings."], tags: [] },
+    { org: "MI2RL, Asan Medical Center", role: "AI Engineering Research Intern", dates: "Jun 2026–Present", location: "Seoul", pi: "Namkug Kim", impact: "Thyroid ultrasound pipeline over ~240,000 images.", bullets: ["Foundation-model embeddings, Attentional CNN + FiLM, and active learning.", "Two sole-author MICCAI 2026 workshop papers; top 1% in RSNA 2026 Knee."], tags: [] },
+    { org: "MIT Critical Data", role: "Student Researcher", dates: "May 2026–Present", employment: "Part-time", impact: "Bias in HIV therapy guidelines.", bullets: ["Reducing large clinical datasets via coreset selection."], tags: [] },
+    { org: "Bioinformatics Dept., Armauer Hansen Research Institute", role: "Visiting Researcher", dates: "Feb 2026–Present", location: "Addis Ababa", logo: logoAhri, impact: "Pipeline on ~100 M. tuberculosis isolates using WHO catalogue + Jaccard K-Modes.", bullets: ["Three novel resistance candidates: Rv3785, Rv0750, ppsA; manuscript in preparation."], tags: [] },
+    { org: "Stanford Center for Innovation in In-Vivo Imaging (SCi3), Stanford School of Medicine", role: "Research Assistant", dates: "Aug 2024–Oct 2026", location: "Remote", pi: "Frezghi Habte", logo: logoStanford, impact: "CT/PET segmentation in Imalytics and a novel MRI mouse bed.", bullets: ["DICOM compression/PACS pipelines for BiRAT; poster at WMIC 2026."], tags: [] },
+    { org: "Molecular Imaging Techniques, Stanford School of Medicine", role: "Summer Fellow", dates: "Jun–Aug 2025", logo: logoStanford, impact: "Symposium talk on AI-driven medical image analysis.", bullets: [], tags: [] },
+    { org: "Wolfram", role: "Wolfram High School Summer Research Fellow", dates: "Jun–Jul 2025", location: "Boston", logo: logoWolfram, impact: "Prosthetic-hand grasp maps and inverse kinematics.", bullets: ["Acceptance <8%; below-knee prosthetic FEM + gait simulation; presented at WTC 2025."], tags: [] },
+    { org: "ThinkNeuro", role: "Student Researcher", dates: "Jun–Aug 2025", impact: "Bibliometric study of neural-interface technology for neuroprosthetics.", bullets: [], tags: [] },
+  ] },
+  { id: "leadership", title: "Founder & leadership", kicker: "02 · Building & leading", items: [
+    { org: "3D CURE", role: "Founder & Bioengineer", dates: "Mar 2024–Present", location: "Addis Ababa", logo: logo3dcure, impact: "Prosthetics, braces and casts for 150+ patients at ~60% lower cost.", bullets: ["MOUs with 5 hospitals and 2 med-tech firms; raised $5,000 with NGO Dumari; NVIDIA Inception support."], tags: [] },
+    { org: "Millennium Campus Network", role: "UN Millennium Fellow", dates: "Aug 2026–Present", location: "Duke + U.S. & MENA virtual exchange", bullets: [], tags: [] },
+    { org: "Moonshot Platform", role: "Moonshot Leader", dates: "Jun 2026–Present", location: "Prague", bullets: [], tags: [] },
+    { org: "Wolfram", role: "Wolfram|Alpha Student Ambassador", dates: "Aug 2025–Present", logo: logoWolfram, impact: "Mentor and judge at hackathons.", bullets: [], tags: [] },
+  ] },
+  { id: "service", title: "Service & volunteering", kicker: "03 · Community", compact: true, items: [
+    { org: "Corner for Healthcare Innovation (CHi)", role: "3D Printing Engineer", dates: "Dec 2024–Present", impact: "Custom 3D-printed colostomy appliances with surgeons.", bullets: [], tags: [] },
+    { org: "Burn Care", role: "3D Printing Technician", dates: "Feb 2025–Apr 2026", bullets: [], tags: [] },
+    { org: "Universal Limbs", role: "3D CAD Designer", dates: "Feb 2025–Jan 2026", impact: "Upper-limb prosthetics for patients in Egypt, Tunisia and Gaza (Fusion 360).", bullets: [], tags: [] },
+    { org: "Teen Research Association", role: "COO & Research Mentor", dates: "Aug 2023–Feb 2026", logo: logoTra, impact: "Taught 40 students, oversaw 20+ papers, reached 2,000+ students.", bullets: [], tags: [] },
+    { org: "Developers Ethiopia", role: "President & Lead Developer", dates: "Aug 2023–May 2025", impact: "Refurbished and donated 40+ computers to under-resourced schools.", bullets: [], tags: [] },
+    { org: "TEDx ICS Youth Addis", role: "Operations Lead", dates: "Oct 2025–Mar 2026", impact: "A Thousand Stories.", bullets: [], tags: [] },
+    { org: "Compassion International", role: "Letter Translator", dates: "Aug 2023–Jun 2025", impact: "200+ letters.", bullets: [], tags: [] },
+    { org: "Duke Effective Altruism", role: "Member", dates: "Aug 2026–Present", bullets: [], tags: [] },
+  ] },
 ];
+export const work: WorkItem[] = experienceGroups.flatMap((g) => g.items);
 
-export const workMore: WorkItem[] = [
-  { org: "Universal Limbs", role: "3D CAD Designer / Prosthetist", dates: "Feb 2025 – Present", location: "Vancouver, Canada (remote)", impact: "Modular prosthetics in SolidWorks / Fusion 360: 30% faster fabrication, 20% lower cost.", bullets: [], tags: ["SolidWorks", "Fusion 360"] },
-  { org: "Developers Ethiopia", role: "Co-founder", impact: "AI smart textbooks — 200+ schools / 6,000+ students.", bullets: [], tags: [] },
-  { org: "Teen Research Association", role: "COO / CTO", logo: logoTra, bullets: [], tags: [] },
-  { org: "NX3 Future Impact Initiative", role: "Fellow (1 of 50)", logo: logoFii, impact: "8 AI projects.", bullets: [], tags: [] },
+export type EducationItem = { institution: string; degree: string; dates: string; detail?: string; activities?: string[] };
+export const education: EducationItem[] = [
+  { institution: "Duke University, Pratt School of Engineering", degree: "B.S.E. Biomedical Engineering & Computer Science", dates: "2026–2030", detail: "Karsh International Scholar", activities: ["Karsh Student Advisory Board", "Character Forward Fellowship", "BMES", "e-NABLE", "MEDesign", "Duke IEEE", "DAML", "Duke Business Behind Health", "REMEDY", "Effective Altruism"] },
+  { institution: "International Community School of Addis Ababa", degree: "IB Diploma 44/45", dates: "2023–2026", detail: "Math AA HL, Physics HL, CS HL, Economics HL; SAT 1550" },
+  { institution: "International School of Tanganyika, Dar es Salaam, Tanzania", degree: "IB MYP", dates: "2022–2023" },
+  { institution: "Arizona State University", degree: "Dual enrollment", dates: "2026", detail: "CHM 114 Chemistry for Engineers (A)" },
 ];
 
 export const publications: Publication[] = [
@@ -303,27 +271,63 @@ export const projects: Project[] = [
   },
 ];
 
-export const skills: { group: string; items: string[] }[] = [
-  { group: "ML", items: ["PyTorch", "JAX", "TensorFlow", "Hugging Face", "MONAI", "nnU-Net", "scikit-learn"] },
-  { group: "Infra", items: ["CUDA", "DDP/FSDP", "Slurm", "Docker", "GCP", "AWS", "BigQuery", "W&B"] },
-  { group: "Imaging", items: ["OpenCV", "SimpleITK", "pydicom", "nibabel", "3D Slicer", "DICOM/PACS"] },
-  { group: "Languages", items: ["Python", "C++", "Java", "TypeScript/React", "SQL", "R", "MATLAB"] },
-  { group: "AI tooling", items: ["Claude Code", "MCP", "RAG", "LLM APIs"] },
-  { group: "CAD", items: ["Fusion 360"] },
+export type SkillGroup = { group: string; items: string[] };
+export const skills: SkillGroup[] = [
+  { group: "ML & AI", items: ["PyTorch", "JAX", "TensorFlow", "Hugging Face", "scikit-learn", "MONAI", "nnU-Net", "LoRA / foundation models", "conformal prediction", "diffusion & GANs", "RAG", "LLM APIs", "MCP", "Claude Code"] },
+  { group: "Languages", items: ["Python", "C++", "Java", "JavaScript", "React", "SQL", "PHP", "R", "MATLAB", "Bash", "LaTeX", "Wolfram Language"] },
+  { group: "Infrastructure", items: ["CUDA", "PyTorch DDP/FSDP", "Slurm", "Docker", "Git", "AWS", "GCP", "BigQuery", "FastAPI", "Weights & Biases"] },
+  { group: "Medical imaging", items: ["OpenCV", "SimpleITK", "pydicom", "nibabel", "3D Slicer", "Imalytics", "DICOM/PACS"] },
+  { group: "Hardware & CAD", items: ["Fusion 360", "3D printing (FDM)", "FEM simulation", "prosthetics & orthotics design"] },
+  { group: "Spoken", items: ["English and Korean (fluent)", "Spanish and Amharic (elementary)"] },
 ];
 
 export const about =
   "I'm Korean, grew up partly in Addis Ababa, and now study biomedical engineering and computer science at Duke as a Karsh International Scholar. Most Wednesdays I'm thinking about one patient's hand; the rest of the week, about how a model behaves on a hospital it has never seen. Off the keyboard I play violin and piano.";
 
-export const honors = [
-  "Karsh International Scholar — Duke full-merit",
-  "RSNA 2026 Knee Abnormality AI Challenge — top 1%",
-  "Diana Award",
-  "IRIS NextGen — Top 10",
-  "UNESCO BeChangeMaker — Top 30",
-  "MIT LaunchX — Finalist · AwardX 3rd",
-  "Conrad Challenge — Finalist",
-  "Stanford SCI3 — Best Presentation",
+export type Honor = { year: string; title: string; issuer?: string; note?: string };
+export const awards: Honor[] = [
+  { year: "2026", title: "RSNA Knee Abnormality Detection AI Challenge", issuer: "RSNA", note: "Top 1% of 6000+ teams" },
+  { year: "2026", title: "Karsh International Scholarship", issuer: "Duke", note: "Full-merit" },
+  { year: "2026", title: "Diana Award" },
+  { year: "2026", title: "AISA Award of Excellence", issuer: "Association of International Schools in Africa" },
+  { year: "2026", title: "Young Planet Leader", note: "April · for 3D CURE" },
+  { year: "2026", title: "Connie Buford Community Engagement Student Leader Award", issuer: "AISA", note: "$1,500 grant" },
+  { year: "2026", title: "Conrad Challenge Innovator & Finalist; Diamond Challenge Semi-Finalist", note: "Health & Nutrition (Conrad)" },
+  { year: "2026", title: "UNESCO BeChangeMaker Top 30; MIT LaunchX AwardX 3rd Place" },
+  { year: "2025", title: "International Engineering Olympiad Gold Distinction", note: "Represented Ethiopia" },
+  { year: "2025", title: "IRIS NextGen Scholar", note: "1 of 10 global full-scholarship recipients" },
+  { year: "2025", title: "Presenter, Innovation for Healthcare Access", issuer: "Rice 360" },
+  { year: "2024–25", title: "ISSEA STEAM Tournament Silver Medal", note: "MVP 2024 & 2025 · team captain" },
+];
+export const honors: string[] = awards.map((a) => [a.year, a.title, a.issuer, a.note].filter(Boolean).join(" · "));
+export type Program = { title: string; issuer?: string; year: number };
+export const programs: Program[] = [
+  { title: "RISE-MICCAI Publication Accelerator", issuer: "MICCAI Society", year: 2026 },
+  { title: "Probability for AI", issuer: "Stanford", year: 2026 },
+  { title: "VC Foundations Workshop", issuer: "Duke I&E", year: 2026 },
+  { title: "Neuromatch Deep Learning", year: 2026 },
+  { title: "Stanford AIMI Symposium Participant", year: 2026 },
+  { title: "JHU Global Health Leaders Conference Delegate", year: 2026 },
+  { title: "GCI World", issuer: "Matsuo-Iwasawa Lab, U-Tokyo", year: 2026 },
+  { title: "Awareness 360 Fellowship", year: 2026 },
+  { title: "Roote RF9 Fellowship", year: 2026 },
+  { title: "Revision Village Advisory Panel", year: 2026 },
+  { title: "Wolfram Technology Conference Presenter", year: 2025 },
+];
+export type HeroAction = LinkItem & { primary: boolean };
+export const hero = {
+  kicker: "BME + CS @ Duke · Karsh International Scholar",
+  actions: [
+    { label: "View work", href: "/work", primary: true },
+    { label: "Résumé", href: site.resume, primary: false },
+  ] satisfies HeroAction[],
+  stats: ["2 MICCAI 2026 papers", "Top 1% RSNA 2026 (6000+ teams)", "150+ patients served by 3D CURE"],
+};
+export const socialLinks: (LinkItem & { icon: "github" | "linkedin" | "scholar" | "email" })[] = [
+  { label: "GitHub", href: site.github, icon: "github" },
+  { label: "LinkedIn", href: site.linkedin, icon: "linkedin" },
+  { label: "Google Scholar", href: site.scholar, icon: "scholar" },
+  { label: "Email", href: `mailto:${site.email}`, icon: "email" },
 ];
 
 export type PageId = "story" | "work" | "research" | "projects" | "awards";
@@ -334,9 +338,13 @@ export const pages: { id: PageId; path: string; title: string; intro: string; pr
   { id: "projects", path: "/projects", title: "Projects", intro: "From an early prototype to something people can rely on.", preview: "3D CURE, hand kinematics, BiRAT, EatAway" },
   { id: "awards", path: "/awards", title: "Awards", intro: "Recognition for research, engineering and social impact.", preview: "Karsh Scholar, Diana Award, RSNA, Conrad Challenge" },
 ];
+export const workSubnav = experienceGroups.map((g) => ({ href: `#${g.id}`, label: g.id === "service" ? "Service" : g.title }));
+export const awardsSubnav = [{ href: "#honors", label: "Honors" }, { href: "#certifications", label: "Certifications" }];
 export const ui = {
   skipStory: "Skip story →", cv: "CV", notFound: "Not found", resume: "Résumé", resumePdf: "Résumé PDF ↗", menu: "Open menu", navigation: "Navigation",
-  next: "Next:", about: "About", skills: "Skills", gallery: "Gallery", viewWork: "View work →",
+  education: "Education", educationKicker: "Academic path", activities: "Activities", experience: "Experience", current: "Current", pi: "PI:", more: "More", less: "Less",
+  honors: "Honors & awards", honorsKicker: "Recognition", certifications: "Certifications & programs", programsKicker: "Learning & exchange", toolkit: "Toolkit", toolkitKicker: "Methods & tools",
+  interactive: "← interactive version", print: "Print", publications: "Publications", projects: "Projects", next: "Next:", about: "About", skills: "Skills", gallery: "Gallery", viewWork: "View work →",
   email: "Email", copied: "Copied ✓", github: "GitHub", linkedin: "LinkedIn", scholar: "Scholar",
   showLess: "Show less ↑", showMore: "Show more ↓", inPreparation: "In preparation",
   bibtex: "BibTeX", bibtexCopied: "BibTeX copied", presentations: "presentations ·", citedBy: "Cited by",
