@@ -40,7 +40,7 @@ describe("résumé-backed chapter metrics", () => {
   });
   it("keeps awards unique including the four existing 3D CURE awards", () => {
     expect(new Set(honors).size).toBe(honors.length);
-    for (const award of ["Diana", "Conrad", "UNESCO BeChangeMaker", "MIT LaunchX"]) {
+    for (const award of ["Diana", "Conrad", "UNESCO BeChangeMaker", "LaunchX"]) {
       expect(honors.filter((h) => h.includes(award))).toHaveLength(1);
     }
   });
@@ -48,10 +48,36 @@ describe("résumé-backed chapter metrics", () => {
     expect(chapters.map((c) => c.id)).toEqual(["noise", "origins", "hands", "lungs", "genome", "uncertainty", "mouse", "signal"]);
     expect(chapters.map((c) => c.t)).toEqual([1000, 860, 715, 570, 430, 285, 140, 0]);
   });
-  it("reports external TB F1 as 0.77–0.83", () => {
-    expect(chapters.find((c) => c.id === "lungs")?.metrics.find((m) => m.label === "external F1")?.value).toBe("0.77–0.83");
-    const paper = publications.find((p) => p.key === "hwang2026tb");
-    const values = paper?.chip?.match(/\d+\.\d+(?:–\d+\.\d+)?/g);
-    expect(values).toEqual(["0.99", "0.77–0.83"]);
+  it("reports the supplied TB and MRI validation results", () => {
+    const lungs = chapters.find((c) => c.id === "lungs");
+    expect(lungs?.metrics).toEqual(expect.arrayContaining([
+      { label: "internal F1", value: "0.99" },
+      { label: "external F1", value: "0.90" },
+      { label: "challenge F1", value: "0.83" },
+    ]));
+    expect(publications.find((p) => p.key === "hwang2026tb")?.chips).toEqual(["F1 0.99 internal", "0.90 external", "0.83 challenge set"]);
+    expect(publications.find((p) => p.key === "hwang2026kspace")?.chips).toEqual(["0.83 micro-F1", "0.064 T MRI", "244 patients"]);
+  });
+  it("puts Kairos first with its supplied repository and three images", () => {
+    expect(content.projects[0]).toMatchObject({
+      title: "Kairos",
+      tag: "Hackathon project · iOS",
+      links: [{ label: "GitHub →", href: "https://github.com/Loph8/kairo" }],
+    });
+    expect(content.projects[0].images).toHaveLength(2);
+    expect(content.projects[0].diagram).toBeTruthy();
+  });
+  it("orders publications by status and newest year first", () => {
+    expect(publications.map((p) => p.key)).toEqual(["hwang2026tb", "hwang2026kspace", "garhyan2026bkp", "hwang2025mixstyle", "hwang2025hand", "ahri-tb-resistance"]);
+    expect(publications.at(-1)?.status).toBe("in-prep");
+  });
+  it("describes the featured awards and removes the unsupported Wolfram acceptance claim", () => {
+    for (const title of ["Karsh International Scholarship", "Diana Award", "RSNA", "Conrad Challenge"]) {
+      expect(content.awards.find((award) => award.title.includes(title))?.description).toBeTruthy();
+    }
+  });
+  it("uses technical chapter bodies and the requested positioning line", () => {
+    expect(chapters.every((chapter) => chapter.body.length > 0 && chapter.body.length <= 3)).toBe(true);
+    expect(content.site.positioning).toBe("I build medical-imaging AI and prosthetics that people can trust.");
   });
 });

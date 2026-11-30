@@ -15,8 +15,6 @@ export default {
     extend: {
       screens: { md: "769px" },
       fontFamily: {
-        display: ["Georgia", "Times New Roman", "serif"],
-        serif: ["Georgia", "Times New Roman", "serif"],
         sans: ['Geist', 'system-ui', 'sans-serif'],
         mono: ['"Geist Mono"', 'ui-monospace', 'monospace'],
       },

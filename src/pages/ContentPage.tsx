@@ -15,7 +15,7 @@ export default function ContentPage({ pageId }: { pageId: Exclude<PageId, "story
     <div className="page-dots min-h-screen bg-background">
       <div className="bg-background px-5 pb-12 pt-28 md:px-10 md:pb-16 md:pt-36"><div className="mx-auto max-w-[1100px]">
         <p className="mb-3 font-mono text-sm uppercase text-kicker">{site.name}</p>
-        <h1 className="font-serif text-5xl md:text-7xl">{page.title}</h1>
+        <h1 className="text-5xl md:text-7xl">{page.title}</h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">{page.intro}</p>
       </div></div>
       {subnav.length > 0 && <nav aria-label={page.title} className="sticky top-[60px] z-30 border-b border-border bg-background/85 px-5 backdrop-blur-xl md:px-10"><div className="mx-auto flex max-w-[1100px] flex-wrap gap-x-6 gap-y-2 py-4">{subnav.map((link) => <a key={link.href} href={link.href} className="text-sm text-signal hover:underline">{link.label}</a>)}</div></nav>}

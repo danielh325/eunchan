@@ -1,4 +1,9 @@
-# Near-black palette and Explore bento grid
-- [x] Move all page, surface, navigation, footer, button, logo-tile, and particle colors to the requested tokens.
-- [x] Replace HomeClosing's link rows with the five-card responsive Explore bento grid and decorative artwork.
-- [x] Verify tests, production build, route backgrounds, contrast, card interactions, and 390px overflow.
+# Technical story, publication gallery, awards and Kairos
+- [x] Save the six supplied images in `src/assets/` with their exact filenames and intended visual content.
+- [x] Replace essay narratives with the supplied technical chapter, about and preview copy.
+- [x] Fix same-page wordmark scrolling and story reset; simplify the wordmark and favicon.
+- [x] Replace all serif typography with Geist and retain Geist Mono readouts.
+- [x] Add award and program descriptions with featured award cards.
+- [x] Build the publication sheet gallery, accessible lightbox, results and ordering.
+- [x] Add Kairos first in Projects with phone screenshots and architecture diagram.
+- [x] Run 40 tests, confirm a clean build, audit removed content and verify all routes at 390px.

@@ -5,7 +5,7 @@ import { awards, education, experienceGroups, programs, skills, ui, type WorkIte
 import OrgLogo from "./OrgLogo";
 
 export function RecordHeading({ kicker, title }: { kicker: string; title: string }) {
-  return <div className="mb-8"><p className="mb-3 font-mono text-sm uppercase text-kicker">{kicker}</p><h2 className="font-serif text-3xl md:text-4xl">{title}</h2></div>;
+  return <div className="mb-8"><p className="mb-3 font-mono text-sm uppercase text-kicker">{kicker}</p><h2 className="text-3xl md:text-4xl">{title}</h2></div>;
 }
 
 export function Education() {
@@ -41,10 +41,49 @@ export function Experience() {
 }
 
 export function Toolkit() {
-  return <section id="skills" className="record-section"><RecordHeading kicker={ui.toolkitKicker} title={ui.toolkit} /><div className="space-y-7">{skills.map((g) => <div key={g.group} className="grid gap-3 md:grid-cols-[170px_minmax(0,1fr)]"><h3 className="font-sans text-base font-semibold">{g.group}</h3><div className="flex flex-wrap gap-2">{g.items.map((s) => <span key={s} className="rounded-sm border border-border bg-card px-3 py-1 text-base text-muted-foreground">{s}</span>)}</div></div>)}</div></section>;
+  return <section id="skills" className="record-section"><RecordHeading kicker={ui.toolkitKicker} title={ui.toolkit} /><div className="space-y-7">{skills.map((g) => <div key={g.group} className="grid gap-3 md:grid-cols-[170px_minmax(0,1fr)]"><h3 className="font-sans text-base font-semibold">{g.group}</h3><div className="flex flex-wrap gap-2">{g.items.map((s) => <span key={s} className="rounded-sm border border-border bg-card px-3 py-1 font-mono text-sm text-muted-foreground">{s}</span>)}</div></div>)}</div></section>;
+}
+
+const numberPattern = /^(?:US\$|\$)?\d[\d,]*(?:\.\d+)?(?:%|\+)?$/;
+function NumberedText({ text }: { text: string }) {
+  const parts = text.split(/((?:US\$|\$)?\d[\d,]*(?:\.\d+)?(?:%|\+)?)/g);
+  return <>{parts.map((part, index) => numberPattern.test(part)
+    ? <span key={index} className="text-foreground">{part}</span>
+    : part)}</>;
+}
+
+const featuredAwards = ["Karsh International Scholarship", "Diana Award", "RSNA", "Conrad Challenge", "Millennium Fellowship"];
+
+function AwardCard({ award }: { award: (typeof awards)[number] }) {
+  const featured = featuredAwards.some((title) => award.title.includes(title));
+  return (
+    <li className={`rounded-xl border border-border bg-card p-5 md:p-6 ${featured ? "md:col-span-2 lg:col-span-3" : "lg:col-span-2"}`}>
+      <div className="flex items-start justify-between gap-4">
+        <OrgLogo name={award.issuer ?? award.title} src={award.logo} />
+        <p className="font-mono text-sm text-muted-foreground">{award.year}</p>
+      </div>
+      <h3 className={`mt-6 leading-tight ${featured ? "text-2xl" : "text-xl"}`}>{award.title}</h3>
+      {award.issuer && <p className="mt-2 text-signal">{award.issuer}</p>}
+      {award.description && <p className="mt-3 leading-relaxed text-muted-foreground"><NumberedText text={award.description} /></p>}
+      {award.note && <p className="mt-3 font-mono text-sm text-muted-foreground"><NumberedText text={award.note} /></p>}
+    </li>
+  );
 }
 
 export function AwardSections() {
-  return <><section id="honors" className="record-section scroll-mt-36"><RecordHeading kicker={ui.honorsKicker} title={ui.honors} /><ol className="divide-y divide-border bg-card px-5 md:px-8">{awards.map((a) => <li key={a.title} className="grid gap-3 py-6 md:grid-cols-[100px_minmax(0,1fr)]"><p className="font-mono text-sm text-muted-foreground">{a.year}</p><div><h3 className="font-sans text-lg font-semibold">{a.title}</h3>{a.issuer && <p className="mt-1 text-signal">{a.issuer}</p>}{a.note && <p className="mt-2 text-muted-foreground">{a.note}</p>}</div></li>)}</ol></section>
-    <section id="certifications" className="record-section scroll-mt-36"><RecordHeading kicker={ui.programsKicker} title={ui.certifications} /><ul className="grid gap-x-8 bg-card px-5 md:grid-cols-2 md:px-8">{programs.map((p) => <li key={p.title} className="border-b border-border py-5"><h3 className="font-sans text-base font-medium">{p.title}</h3><p className="mt-2 text-muted-foreground">{[p.issuer, p.year].filter(Boolean).join(" · ")}</p></li>)}</ul></section></>;
+  return <>
+    <section id="honors" className="record-section scroll-mt-36">
+      <RecordHeading kicker={ui.honorsKicker} title={ui.honors} />
+      <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-6">{awards.map((award) => <AwardCard key={award.title} award={award} />)}</ol>
+    </section>
+    <section id="certifications" className="record-section scroll-mt-36">
+      <RecordHeading kicker={ui.programsKicker} title={ui.certifications} />
+      <ul className="grid gap-4 md:grid-cols-2">{programs.map((program) => <li key={program.title} className="rounded-xl border border-border bg-card p-5">
+        <p className="font-mono text-sm text-muted-foreground">{program.year}</p>
+        <h3 className="mt-3 text-lg font-semibold">{program.title}</h3>
+        {program.issuer && <p className="mt-1 text-signal">{program.issuer}</p>}
+        {program.description && <p className="mt-3 leading-relaxed text-muted-foreground"><NumberedText text={program.description} /></p>}
+      </li>)}</ul>
+    </section>
+  </>;
 }

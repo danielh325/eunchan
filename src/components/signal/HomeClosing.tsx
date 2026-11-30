@@ -23,7 +23,7 @@ export default function HomeClosing() {
         <section aria-labelledby="explore-title" className="py-24">
           <div className="mb-10">
             <p className="mb-3 font-mono text-sm uppercase text-kicker">{ui.exploreKicker}</p>
-            <h2 id="explore-title" className="font-serif text-3xl md:text-4xl">{ui.exploreTitle}</h2>
+            <h2 id="explore-title" className="font-sans text-3xl md:text-4xl">{ui.exploreTitle}</h2>
           </div>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-6">
             {pages.map((page) => {
@@ -45,7 +45,7 @@ export default function HomeClosing() {
                     <ArrowUpRight size={18} className="text-muted-foreground transition-[color,transform] duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground motion-reduce:transition-none" aria-hidden="true" />
                   </div>
                   <div className="relative z-10 mt-10 max-w-[90%]">
-                    <h3 className="font-serif text-2xl leading-tight text-foreground">{page.title}</h3>
+                    <h3 className="font-sans text-2xl leading-tight text-foreground">{page.title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{page.preview}</p>
                   </div>
                 </Link>

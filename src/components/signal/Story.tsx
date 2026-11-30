@@ -46,7 +46,7 @@ function ChapterPanel({ c, k }: { c: Chapter; k: number }) {
         <div className="relative z-10 mx-3 mb-10 w-full rounded-lg border border-border/60 bg-background/80 p-5 backdrop-blur-md md:mx-0 md:mb-0 md:w-[44%] md:rounded-none md:border-0 md:bg-transparent md:py-6 md:pl-12 md:pr-0 md:backdrop-blur-none lg:pl-20">
           <p className="font-mono text-sm uppercase tracking-[0.12em] text-kicker">{c.kicker}</p>
           <>
-              <h2 id={`ch-${c.id}`} className={`mt-3 font-serif leading-tight ${isLast ? "text-4xl md:text-6xl lg:text-7xl" : "text-3xl md:text-5xl"}`}>{c.heading}</h2>
+              <h2 id={`ch-${c.id}`} className={`mt-3 leading-tight ${isLast ? "text-4xl md:text-6xl lg:text-7xl" : "text-3xl md:text-5xl"}`}>{c.heading}</h2>
               <div className={`mt-4 max-w-md space-y-3 leading-relaxed ${isLast ? "text-lg text-foreground md:text-xl" : "text-base text-muted-foreground"}`}>
                 {c.body.map((b) => <p key={b}>{b}</p>)}
               </div>
@@ -64,8 +64,6 @@ function ChapterPanel({ c, k }: { c: Chapter; k: number }) {
                   ))}
                 </div>
               )}
-              {c.narrative && <p className="mt-5 max-w-md text-base italic leading-relaxed text-supporting md:text-lg">{c.narrative}</p>}
-              
               <div className="hidden md:block"><Metrics c={c} /></div>
           </>
         </div>

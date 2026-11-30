@@ -1,50 +1,125 @@
 import { toast } from "sonner";
-import { presentations, projects, publications, ui, toBibtex } from "@/data/content";
+import { presentations, projects, publications, ui, toBibtex, type Publication } from "@/data/content";
 import { copyText } from "./useCopyEmail";
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 
-const chip = "rounded-sm border border-border px-2 py-1 text-sm text-muted-foreground";
+const chip = "rounded-sm border border-border px-2 py-1 font-mono text-sm text-muted-foreground";
+
+function displayAuthor(author: string) {
+  return author === "Hwang, E." ? "Eunchan Hwang" : author;
+}
+
+function Authors({ authors, placeholder = false }: { authors: string[]; placeholder?: boolean }) {
+  return (
+    <p className={`leading-relaxed ${placeholder ? "text-xs text-background/70" : "text-base text-muted-foreground"}`}>
+      {authors.map((author, index) => (
+        <span key={author}>
+          {index > 0 && ", "}
+          {author === "Hwang, E." ? <strong className={`font-semibold ${placeholder ? "text-background" : "text-foreground"}`}>{displayAuthor(author)}</strong> : displayAuthor(author)}
+        </span>
+      ))}
+    </p>
+  );
+}
+
+function PublicationSheet({ publication }: { publication: Publication }) {
+  const sheet = (
+    <div className="aspect-[3/4] w-full overflow-hidden rounded-sm border border-border bg-primary-foreground shadow-lg transition-transform duration-150 group-hover:-translate-y-1 motion-reduce:transition-none motion-reduce:group-hover:transform-none">
+      {publication.image ? (
+        <img
+          src={publication.image}
+          alt={`${ui.firstPage} ${publication.title}`}
+          loading="lazy"
+          className="h-full w-full object-cover object-top"
+        />
+      ) : (
+        <div className="flex h-full flex-col bg-primary-foreground p-5 text-left text-background">
+          <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-background/60">{publication.venue}</p>
+          <p className="mt-8 text-lg font-semibold leading-snug tracking-[-0.02em]">{publication.title}</p>
+          <div className="mt-4"><Authors authors={publication.authors} placeholder /></div>
+          <p className="mt-auto font-mono text-[10px] text-background/60">{publication.year ?? ui.inPreparation}</p>
+        </div>
+      )}
+    </div>
+  );
+
+  if (!publication.image) return sheet;
+
+  return (
+    <Dialog>
+      <DialogTrigger asChild>
+        <button type="button" className="group block w-full rounded-sm text-left" aria-label={`${ui.viewFirstPage} ${publication.title}`}>
+          {sheet}
+        </button>
+      </DialogTrigger>
+      <DialogContent className="max-h-[94svh] w-[calc(100vw-2rem)] max-w-4xl overflow-y-auto border-border bg-elevated p-4 md:p-6">
+        <DialogTitle className="pr-8 text-lg leading-snug">{publication.title}</DialogTitle>
+        <DialogDescription className="sr-only">{`${ui.firstPage} ${publication.title}`}</DialogDescription>
+        <img
+          src={publication.image}
+          alt={`${ui.firstPage} ${publication.title}`}
+          className="mx-auto max-h-[78svh] w-auto max-w-full object-contain"
+        />
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function PublicationCard({ publication }: { publication: Publication }) {
+  const venueLabel = publication.venue.split(" (")[0];
+  const resultChips = publication.chips ?? (publication.chip ? [publication.chip] : []);
+
+  return (
+    <article className="grid gap-6 rounded-xl border border-border bg-card p-5 md:grid-cols-[240px_minmax(0,1fr)] md:p-6">
+      <div className="mx-auto w-full max-w-[300px] md:max-w-none"><PublicationSheet publication={publication} /></div>
+      <div className="min-w-0">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-sm text-kicker">
+          {publication.status === "published" && <span>{venueLabel}</span>}
+          {publication.year && !venueLabel.includes(String(publication.year)) && <span className="text-muted-foreground">{publication.year}</span>}
+          {publication.status === "in-prep" && <span className="rounded-sm border border-border px-2 py-0.5 text-xs uppercase text-foreground">{ui.inPreparation}</span>}
+        </div>
+        <h2 className="mt-3 text-2xl leading-tight">{publication.title}</h2>
+        <p className="mt-2 font-mono text-xs leading-relaxed text-muted-foreground">
+          {[publication.venue, publication.series, publication.publisher].filter(Boolean).join(" · ")}
+        </p>
+        {publication.authors.length > 0 && <div className="mt-4"><Authors authors={publication.authors} /></div>}
+        {publication.summary && <p className="mt-3 text-base leading-relaxed text-muted-foreground">{publication.summary}</p>}
+        {resultChips.length > 0 && (
+          <div className="mt-4 flex flex-wrap gap-2">
+            {resultChips.map((result) => <span key={result} className="rounded-sm border border-signal/40 px-2.5 py-1 font-mono text-sm text-foreground">{result}</span>)}
+          </div>
+        )}
+        {(publication.note || publication.citedBy) && (
+          <p className="mt-3 font-mono text-sm text-muted-foreground">
+            {publication.note}{publication.note && publication.citedBy ? " · " : ""}{publication.citedBy ? `${ui.citedBy} ${publication.citedBy}` : ""}
+          </p>
+        )}
+        <div className="mt-5 flex flex-wrap gap-2">
+          {publication.links.map((link) => (
+            <Button key={link.href} asChild variant="outline" size="sm" className="border-cta-border bg-transparent font-mono text-xs text-foreground hover:bg-elevated hover:text-foreground">
+              <a href={link.href} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>
+            </Button>
+          ))}
+          <Button
+            variant="outline"
+            size="sm"
+            className="border-cta-border bg-transparent font-mono text-xs text-foreground hover:bg-elevated hover:text-foreground"
+            onClick={async () => { if (await copyText(toBibtex(publication))) toast.success(ui.bibtexCopied); }}
+          >
+            {ui.bibtex}
+          </Button>
+        </div>
+      </div>
+    </article>
+  );
+}
 
 export function Research() {
   return (
     <section id="research" className="record-section">
-      
-      <div className="space-y-4">
-        {publications.map((p) => (
-          <article key={p.key} className="rounded-lg border border-border bg-card p-5 md:p-6">
-            <div className="mb-3 flex flex-wrap items-center gap-2">
-              <span className={`rounded-sm px-2 py-0.5 font-mono text-sm ${p.status === "published" ? "bg-signal/15 text-signal" : "bg-amber/15 text-amber"}`}>
-                {p.status === "published" ? p.venue.split(" (")[0] : ui.inPreparation}
-              </span>
-              {p.chip && <span className="rounded-sm border border-signal/40 px-2 py-0.5 font-mono text-sm text-foreground">{p.chip}</span>}
-            </div>
-            <p className="text-base leading-relaxed text-muted-foreground">
-              {p.authors.length > 0 && (
-                <>
-                  {p.authors.map((a, i) => (
-                    <span key={a}>{i > 0 && ", "}{a === "Hwang, E." ? <strong className="font-semibold text-foreground">{a}</strong> : a}</span>
-                  ))}{" "}
-                </>
-              )}
-              <span className="font-medium text-foreground">{p.title}</span>. {p.venue}
-              {p.publisher ? `, ${p.publisher}` : ""}{p.series ? ` ${p.series}` : ""}{p.year && !p.venue.includes(String(p.year)) ? `, ${p.year}` : ""}.
-            </p>
-            {p.summary && <p className="mt-2 text-base text-muted-foreground">{p.summary}</p>}
-            {(p.note || p.citedBy) && (
-              <p className="mt-2 font-mono text-sm text-muted-foreground">
-                {p.note}{p.note && p.citedBy ? " · " : ""}{p.citedBy ? `${ui.citedBy} ${p.citedBy}` : ""}
-              </p>
-            )}
-            <div className="mt-3 flex flex-wrap gap-4 font-mono text-sm">
-              {p.links.map((l) => <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="text-signal hover:underline">[{l.label} ↗]</a>)}
-              {(
-                <Button variant="ghost" className="text-muted-foreground hover:text-signal" onClick={async () => { if (await copyText(toBibtex(p))) toast.success(ui.bibtexCopied); }}>
-                  {ui.bibtex}
-                </Button>
-              )}
-            </div>
-          </article>
-        ))}
+      <div className="space-y-5">
+        {publications.map((publication) => <PublicationCard key={publication.key} publication={publication} />)}
       </div>
       <p className="mt-6 font-mono text-sm text-muted-foreground"><span className="text-amber">{ui.presentations}</span> {presentations}</p>
     </section>
@@ -54,27 +129,45 @@ export function Research() {
 export function Projects() {
   return (
     <section id="projects" className="record-section">
-      
-      <div className="grid gap-5 md:grid-cols-2">
-        {projects.map((p) => (
-          <article key={p.title} className="overflow-hidden rounded-lg border border-border bg-card">
-            <img src={p.image} alt={`${p.title} project image`} loading="lazy" className="h-48 w-full object-cover" />
-            <div className="p-5">
-              <p className="font-mono text-sm uppercase tracking-[0.15em] text-amber">{p.tag}</p>
-              <h3 className="mt-1 font-serif text-3xl">{p.title}</h3>
-              {p.summary && <p className="mt-3 text-base text-muted-foreground">{p.summary}</p>}
-              <dl className="mt-3 space-y-1.5 text-base">
-                {([["problem", p.problem], ["approach", p.approach], ["result", p.result]] as const).filter(([, v]) => v).map(([k, v]) => (
-                  <div key={k} className="grid grid-cols-[85px_minmax(0,1fr)] gap-2">
-                    <dt className="font-mono text-sm leading-5 text-muted-foreground">{k}</dt>
-                    <dd className={k === "result" ? "text-signal" : "text-muted-foreground"}>{v}</dd>
+      <div className="grid items-start gap-5 md:grid-cols-2">
+        {projects.map((project) => (
+          <article key={project.title} className={`overflow-hidden rounded-xl border border-border bg-card ${project.images ? "md:col-span-2" : ""}`}>
+            {project.image && <img src={project.image} alt={project.imageAlt ?? `${project.title} project image`} loading="lazy" className="h-48 w-full object-cover" />}
+            <div className="p-5 md:p-6">
+              <p className="font-mono text-sm uppercase tracking-[0.15em] text-amber">{project.tag}</p>
+              <h3 className="mt-2 text-3xl">{project.title}</h3>
+              {project.summary && <p className="mt-3 max-w-4xl text-base leading-relaxed text-muted-foreground">{project.summary}</p>}
+              <dl className="mt-4 space-y-3 text-base">
+                {([["problem", project.problem], ["approach", project.approach], ["result", project.result]] as const).filter(([, value]) => value).map(([key, value]) => (
+                  <div key={key} className="grid gap-1 sm:grid-cols-[85px_minmax(0,1fr)] sm:gap-3">
+                    <dt className="font-mono text-sm leading-6 text-muted-foreground">{key}</dt>
+                    <dd className={`leading-relaxed ${key === "result" ? "text-foreground" : "text-muted-foreground"}`}>{value}</dd>
                   </div>
                 ))}
               </dl>
-              {p.tags.length > 0 && <div className="mt-4 flex flex-wrap gap-1.5">{p.tags.map((t) => <span key={t} className={chip}>{t}</span>)}</div>}
-              {p.links.length > 0 && (
-                <div className="mt-4 flex gap-4">
-                  {p.links.map((l) => <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="font-mono text-sm text-signal hover:underline">{l.label}</a>)}
+              {project.images && (
+                <div className="mx-auto mt-7 grid max-w-3xl grid-cols-2 gap-3 md:gap-6">
+                  {project.images.map((image, index) => (
+                    <div key={image} className="rounded-[24px] border border-border bg-elevated p-1.5 shadow-lg md:rounded-[32px] md:p-2">
+                      <img
+                        src={image}
+                        alt={project.imageAlts?.[index] ?? `${project.title} project image ${index + 1}`}
+                        loading="lazy"
+                        className="aspect-[414/900] w-full rounded-[18px] object-contain md:rounded-[24px]"
+                      />
+                    </div>
+                  ))}
+                </div>
+              )}
+              {project.diagram && (
+                <div className="mt-5 overflow-hidden rounded-lg bg-primary-foreground p-3 md:p-5">
+                  <img src={project.diagram} alt={project.diagramAlt ?? `${project.title} architecture`} loading="lazy" className="h-auto w-full object-contain" />
+                </div>
+              )}
+              {project.tags.length > 0 && <div className="mt-5 flex flex-wrap gap-1.5">{project.tags.map((tag) => <span key={tag} className={chip}>{tag}</span>)}</div>}
+              {project.links.length > 0 && (
+                <div className="mt-5 flex flex-wrap gap-4">
+                  {project.links.map((link) => <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className="font-mono text-sm text-signal hover:underline">{link.label}</a>)}
                 </div>
               )}
             </div>
@@ -84,4 +177,3 @@ export function Projects() {
     </section>
   );
 }
-

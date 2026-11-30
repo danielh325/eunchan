@@ -81,7 +81,7 @@ export default function Hud({ onOpenPalette }: { onOpenPalette: () => void }) {
       <Dialog open={howOpen} onOpenChange={setHowOpen}>
         <DialogContent className="max-w-lg border-border bg-card">
           <DialogHeader>
-            <DialogTitle className="font-display text-2xl">How this works</DialogTitle>
+            <DialogTitle className="font-sans text-2xl">How this works</DialogTitle>
             <DialogDescription className="sr-only">Explanation of the particle animation</DialogDescription>
           </DialogHeader>
           <div className="space-y-3 text-base leading-relaxed text-muted-foreground">
