@@ -6,37 +6,44 @@
 @layer base {
   :root {
     /* Signal from Noise — dark only */
-    --background: 216 33% 3%;
+    --background: 222.3529 73.9130% 4.5098%;
     --foreground: 210 27% 93%;
-    --card: 216 25% 6%;
+    --card: 218.4000 64.1026% 7.6471%;
     --card-foreground: 210 27% 93%;
-    --popover: 216 25% 7%;
+    --popover: 217.2414 61.7021% 9.2157%;
     --popover-foreground: 210 27% 93%;
-    --primary: 163 85% 66%;
-    --primary-foreground: 216 33% 3%;
-    --secondary: 216 18% 12%;
+    --primary: 213.1343 81.7073% 67.8431%;
+    --primary-foreground: 0.0000 0.0000% 100.0000%;
+    --secondary: 217.5000 50.0000% 12.5490%;
     --secondary-foreground: 210 27% 93%;
-    --muted: 216 18% 12%;
+    --muted: 217.5000 50.0000% 12.5490%;
     --muted-foreground: 211 11% 59%;
-    --accent: 216 18% 14%;
+    --accent: 217.8947 48.7179% 15.2941%;
     --accent-foreground: 210 27% 93%;
     --destructive: 6 100% 68%;
     --destructive-foreground: 216 33% 3%;
     --border: 214 16% 16%;
     --input: 214 16% 16%;
-    --ring: 163 85% 66%;
+    --ring: 213.1343 81.7073% 67.8431%;
+    --button-primary: 207.870968 100.000000% 30.392157%;
+    --button-primary-hover: 208.275862 89.690722% 38.039216%;
+    --button-primary-foreground: 0 0% 100%;
+    --particle-signal: 106 166 240;
+    --particle-light: 232 240 250;
+    --particle-highlight: 201 214 234;
+    --particle-emphasis: 0 83 155;
     --radius: 0.5rem;
-    --signal: 163 85% 66%;
-    --amber: 33 100% 68%;
+    --signal: 213.1343 81.7073% 67.8431%;
+    --amber: 216.3636 44.0000% 85.2941%;
     --flag: 6 100% 68%;
-    --sidebar-background: 216 25% 6%;
+    --sidebar-background: 218.4000 64.1026% 7.6471%;
     --sidebar-foreground: 210 27% 93%;
-    --sidebar-primary: 163 85% 66%;
-    --sidebar-primary-foreground: 216 33% 3%;
+    --sidebar-primary: 213.1343 81.7073% 67.8431%;
+    --sidebar-primary-foreground: 0.0000 0.0000% 100.0000%;
     --sidebar-accent: 216 18% 12%;
     --sidebar-accent-foreground: 210 27% 93%;
     --sidebar-border: 214 16% 16%;
-    --sidebar-ring: 163 85% 66%;
+    --sidebar-ring: 213.1343 81.7073% 67.8431%;
   }
 }
 

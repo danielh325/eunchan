@@ -1,5 +1,6 @@
-import { useMemo } from "react";
+import { useEffect, useState } from "react";
 import { buildShapes } from "./shapes";
+import { loadSpeckleShapes, SCAN_CHAPTERS } from "./speckle";
 import { CHAPTER_COUNT } from "./schedule";
 import { useActiveChapter, useInStory } from "./store";
 
@@ -10,7 +11,20 @@ let cache: ReturnType<typeof buildShapes> | null = null;
 export default function StaticShape({ chapter }: { chapter?: number }) {
   const active = useActiveChapter();
   const current = chapter ?? active;
-  const shapes = useMemo(() => (cache ??= buildShapes(N)), []);
+  const [shapes, setShapes] = useState(() => (cache ??= buildShapes(N)));
+  useEffect(() => {
+    let alive = true;
+    loadSpeckleShapes(N).then((scans) => {
+      if (!alive || !scans) return;
+      setShapes((previous) => {
+        const next = [...previous];
+        scans.forEach((shape, i) => { next[SCAN_CHAPTERS[i]] = shape; });
+        cache = next;
+        return next;
+      });
+    });
+    return () => { alive = false; };
+  }, []);
   const faded = !useInStory();
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 z-0 transition-opacity duration-700" style={{ opacity: faded ? 0.15 : 1 }}>
@@ -25,7 +39,7 @@ export default function StaticShape({ chapter }: { chapter?: number }) {
             ? Array.from({ length: N }, (_, i) => {
                 const p = shapes[k].pos, c = shapes[k].col;
                 const rgb = `rgb(${Math.min(255, c[i * 3] * 255) | 0},${Math.min(255, c[i * 3 + 1] * 255) | 0},${Math.min(255, c[i * 3 + 2] * 255) | 0})`;
-                return <circle key={i} cx={p[i * 3]} cy={-p[i * 3 + 1]} r={0.018} fill={rgb} opacity={0.85} />;
+                return <circle key={i} cx={p[i * 3]} cy={-p[i * 3 + 1]} r={0.008 + shapes[k].lum[i] * 0.01} fill={rgb} opacity={0.85} />;
               })
             : null}
         </svg>

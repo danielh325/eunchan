@@ -1,10 +1,9 @@
 /** Target point clouds for each chapter. Each builder returns N points fit to radius ≈ 2.2. */
-export type Shape = { pos: Float32Array; col: Float32Array };
-export type Anchor = { chapter: number; pos: [number, number, number]; text: string; tone: "amber" | "red" | "teal"; align?: "left" };
+import { particlePalette, type Shape } from "./speckle";
+export type { Shape } from "./speckle";
+export type Anchor = { chapter: number; pos: [number, number, number]; text: string; tone: "amber" | "blue" | "signal"; align?: "left" };
 
-const TEAL = [0.373, 0.949, 0.784];
-const AMBER = [1, 0.706, 0.353];
-const RED = [1, 0.42, 0.353];
+
 
 function mulberry32(seed: number) {
   return () => {
@@ -20,17 +19,23 @@ const gauss = (r: R) => Math.sqrt(-2 * Math.log(r() + 1e-9)) * Math.cos(2 * Math
 function make(n: number) {
   const pos = new Float32Array(n * 3);
   const col = new Float32Array(n * 3);
-  const put = (i: number, x: number, y: number, z: number, c = TEAL, b = 1) => {
+  const lum = new Float32Array(n);
+  const colors = particlePalette();
+  const put = (i: number, x: number, y: number, z: number, c = colors.base, b = 1) => {
     pos[i * 3] = x; pos[i * 3 + 1] = y; pos[i * 3 + 2] = z;
-    col[i * 3] = c[0] * b; col[i * 3 + 1] = c[1] * b; col[i * 3 + 2] = c[2] * b;
+    lum[i] = Math.min(1, Math.max(0, b));
+    for (let axis = 0; axis < 3; axis++) {
+      const tint = c === colors.base ? c[axis] + (colors.light[axis] - c[axis]) * lum[i] : c[axis];
+      col[i * 3 + axis] = tint * b;
+    }
   };
-  return { pos, col, put };
+  return { pos, col, lum, put };
 }
 
 export function noiseShape(n: number, seed = 1): Shape {
-  const r = mulberry32(seed); const { pos, col, put } = make(n);
-  for (let i = 0; i < n; i++) put(i, gauss(r) * 0.95, gauss(r) * 0.95, gauss(r) * 0.95, TEAL, 0.35 + r() * 0.5);
-  return { pos, col };
+  const r = mulberry32(seed); const { pos, col, lum, put } = make(n);
+  for (let i = 0; i < n; i++) put(i, gauss(r) * 0.95, gauss(r) * 0.95, gauss(r) * 0.95, undefined, 0.35 + r() * 0.5);
+  return { pos, col, lum };
 }
 
 // ── 1 · globe ────────────────────────────────────────────────
@@ -43,18 +48,18 @@ const ll = (lat: number, lon: number, R = GLOBE_R): [number, number, number] => 
   return [R * Math.cos(a) * Math.cos(o), R * Math.sin(a), -R * Math.cos(a) * Math.sin(o)];
 };
 export function globeShape(n: number): Shape {
-  const r = mulberry32(2); const { pos, col, put } = make(n);
+  const r = mulberry32(2); const { pos, col, lum, put } = make(n);
   const nLines = Math.floor(n * 0.55), nFill = Math.floor(n * 0.15), nArcs = Math.floor(n * 0.2);
   let i = 0;
   for (; i < nLines; i++) {
     let p: [number, number, number];
     if (r() < 0.5) p = ll([-60, -40, -20, 0, 20, 40, 60][Math.floor(r() * 7)], r() * 360);
     else p = ll(Math.asin(r() * 2 - 1) * (180 / Math.PI), Math.floor(r() * 12) * 30);
-    put(i, p[0], p[1], p[2], TEAL, 0.6);
+    put(i, p[0], p[1], p[2], undefined, 0.6);
   }
   for (let j = 0; j < nFill; j++, i++) {
     const y = 1 - (2 * (j + 0.5)) / nFill, rad = Math.sqrt(1 - y * y), th = j * 2.39996;
-    put(i, GLOBE_R * rad * Math.cos(th), GLOBE_R * y, GLOBE_R * rad * Math.sin(th), TEAL, 0.3);
+    put(i, GLOBE_R * rad * Math.cos(th), GLOBE_R * y, GLOBE_R * rad * Math.sin(th), undefined, 0.3);
   }
   const vecs = CITIES.map(([, la, lo]) => ll(la, lo, 1));
   for (let j = 0; j < nArcs; j++, i++) {
@@ -63,13 +68,13 @@ export function globeShape(n: number): Shape {
     const dot = Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2]), om = Math.acos(dot);
     const wa = Math.sin((1 - s) * om) / Math.sin(om), wb = Math.sin(s * om) / Math.sin(om);
     const lift = GLOBE_R * (1 + 0.22 * Math.sin(Math.PI * s));
-    put(i, (a[0] * wa + b[0] * wb) * lift, (a[1] * wa + b[1] * wb) * lift, (a[2] * wa + b[2] * wb) * lift, TEAL, 1.15);
+    put(i, (a[0] * wa + b[0] * wb) * lift, (a[1] * wa + b[1] * wb) * lift, (a[2] * wa + b[2] * wb) * lift, undefined, 1.15);
   }
   for (let j = 0; i < n; i++, j++) {
     const c = vecs[j % 4];
-    put(i, c[0] * GLOBE_R * 1.01 + gauss(r) * 0.045, c[1] * GLOBE_R * 1.01 + gauss(r) * 0.045, c[2] * GLOBE_R * 1.01 + gauss(r) * 0.045, AMBER, 1.6);
+    put(i, c[0] * GLOBE_R * 1.01 + gauss(r) * 0.045, c[1] * GLOBE_R * 1.01 + gauss(r) * 0.045, c[2] * GLOBE_R * 1.01 + gauss(r) * 0.045, particlePalette().highlight, 1.6);
   }
-  return { pos, col };
+  return { pos, col, lum };
 }
 
 // ── 2 · prosthetic hand ─────────────────────────────────────
@@ -93,7 +98,7 @@ function handSegments(): Seg[] {
   return segs;
 }
 export function handShape(n: number): Shape {
-  const r = mulberry32(3); const { pos, col, put } = make(n);
+  const r = mulberry32(3); const { pos, col, lum, put } = make(n);
   const nPalm = Math.floor(n * 0.36), segs = handSegments(), rad = 0.12;
   const lens = segs.map(([a, b]) => Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]));
   const total = lens.reduce((x, y) => x + y, 0);
@@ -115,14 +120,14 @@ export function handShape(n: number): Shape {
       y = a[1] + (b[1] - a[1]) * t + (u[1] / m) * rr;
       z = a[2] + (b[2] - a[2]) * t + (u[2] / m) * rr;
     }
-    put(i, x * 1.15, (y + 0.25) * 1.15, z * 1.15, TEAL, 0.95);
+    put(i, x * 1.15, (y + 0.25) * 1.15, z * 1.15, undefined, 0.95);
   }
-  return { pos, col };
+  return { pos, col, lum };
 }
 
 // ── 3 · chest X-ray ─────────────────────────────────────────
 export function xrayShape(n: number): Shape {
-  const r = mulberry32(4); const { pos, col, put } = make(n);
+  const r = mulberry32(4); const { pos, col, lum, put } = make(n);
   const zj = () => gauss(r) * 0.05;
   const cut = [0.38, 0.66, 0.8, 0.88];
   for (let i = 0; i < n; i++) {
@@ -131,25 +136,25 @@ export function xrayShape(n: number): Shape {
       const s = r() < 0.5 ? -1 : 1;
       let x = 0, y = 0;
       for (;;) { x = r() * 2 - 1; y = r() * 2 - 1; if (x * x + y * y < 1) break; }
-      put(i, s * (0.78 + x * 0.52 + (y < 0 ? x * 0.08 : 0)), 0.12 + y * 1.05, zj(), TEAL, 0.4);
+      put(i, s * (0.78 + x * 0.52 + (y < 0 ? x * 0.08 : 0)), 0.12 + y * 1.05, zj(), undefined, 0.4);
     } else if (q < cut[1]) {
       const s = r() < 0.5 ? -1 : 1, rib = Math.floor(r() * 10), t = r();
       const y0 = 1.3 - rib * 0.27;
-      put(i, s * (0.1 + 1.3 * Math.sin(t * Math.PI * 0.85)), y0 - 0.38 * t * t + 0.12 * Math.sin(t * Math.PI), zj(), TEAL, 0.85);
+      put(i, s * (0.1 + 1.3 * Math.sin(t * Math.PI * 0.85)), y0 - 0.38 * t * t + 0.12 * Math.sin(t * Math.PI), zj(), undefined, 0.85);
     } else if (q < cut[2]) {
       const y = r() * 3.6 - 1.95;
-      put(i, (r() - 0.5) * (0.14 + 0.06 * Math.abs(Math.sin(y * 9))), y, zj(), TEAL, 1.1);
+      put(i, (r() - 0.5) * (0.14 + 0.06 * Math.abs(Math.sin(y * 9))), y, zj(), undefined, 1.1);
     } else if (q < cut[3]) {
-      put(i, 0.78 + gauss(r) * 0.09, 0.72 + gauss(r) * 0.09, zj(), TEAL, 1.5);
+      put(i, 0.78 + gauss(r) * 0.09, 0.72 + gauss(r) * 0.09, zj(), undefined, 1.5);
     } else {
       const x0 = 0.45, x1 = 1.12, y0 = 0.4, y1 = 1.06, per = 2 * (x1 - x0 + y1 - y0);
       let d = r() * per, x: number, y: number;
       if (d < x1 - x0) { x = x0 + d; y = y0; } else if ((d -= x1 - x0) < y1 - y0) { x = x1; y = y0 + d; }
       else if ((d -= y1 - y0) < x1 - x0) { x = x1 - d; y = y1; } else { d -= x1 - x0; x = x0; y = y1 - d; }
-      put(i, x, y, 0.02, AMBER, 1.4);
+      put(i, x, y, 0.02, particlePalette().highlight, 1.4);
     }
   }
-  return { pos, col };
+  return { pos, col, lum };
 }
 
 // ── 4 · DNA helix ───────────────────────────────────────────
@@ -159,21 +164,21 @@ const helixAt = (y: number, strand: number): [number, number, number] => {
 };
 const MUTATIONS: [string, number, number][] = [["rv3785", 1.15, 0], ["rv0750", -0.15, 1], ["ppsA", -1.35, 0]];
 export function helixShape(n: number): Shape {
-  const r = mulberry32(5); const { pos, col, put } = make(n);
+  const r = mulberry32(5); const { pos, col, lum, put } = make(n);
   for (let i = 0; i < n; i++) {
     const q = i / n;
     if (q < 0.6) {
       const p = helixAt(r() * 4 - 2, r() < 0.5 ? 0 : 1);
-      put(i, p[0] + gauss(r) * 0.035, p[1] + gauss(r) * 0.035, p[2] + gauss(r) * 0.035, TEAL, 0.9);
+      put(i, p[0] + gauss(r) * 0.035, p[1] + gauss(r) * 0.035, p[2] + gauss(r) * 0.035, undefined, 0.9);
     } else if (q < 0.9) {
       const y = -2 + Math.floor(r() * 26) * 0.16, a = helixAt(y, 0), b = helixAt(y, 1), t = r();
-      put(i, a[0] + (b[0] - a[0]) * t, y, a[2] + (b[2] - a[2]) * t, TEAL, 0.45);
+      put(i, a[0] + (b[0] - a[0]) * t, y, a[2] + (b[2] - a[2]) * t, undefined, 0.45);
     } else {
       const [, y, s] = MUTATIONS[i % 3], p = helixAt(y, s);
-      put(i, p[0] + gauss(r) * 0.06, p[1] + gauss(r) * 0.06, p[2] + gauss(r) * 0.06, RED, 1.6);
+      put(i, p[0] + gauss(r) * 0.06, p[1] + gauss(r) * 0.06, p[2] + gauss(r) * 0.06, particlePalette().emphasis, 1.6);
     }
   }
-  return { pos, col };
+  return { pos, col, lum };
 }
 
 // ── 5 · CT slice stack ──────────────────────────────────────
@@ -181,7 +186,7 @@ const CT_TILT = 0.42;
 const tilt = (x: number, y: number, z: number): [number, number, number] =>
   [x, y * Math.cos(CT_TILT) - z * Math.sin(CT_TILT), y * Math.sin(CT_TILT) + z * Math.cos(CT_TILT)];
 export function ctShape(n: number): Shape {
-  const r = mulberry32(6); const { pos, col, put } = make(n);
+  const r = mulberry32(6); const { pos, col, lum, put } = make(n);
   for (let i = 0; i < n; i++) {
     const s = i % 6, y = -1.5 + s * 0.6, kind = r(), a = r() * Math.PI * 2;
     let x: number, z: number, b: number;
@@ -189,14 +194,14 @@ export function ctShape(n: number): Shape {
     else if (kind < 0.8) { const d = Math.sqrt(r()); x = 1.35 * d * Math.cos(a); z = 0.95 * d * Math.sin(a); b = 0.3; }
     else { const o = r() < 0.5 ? -0.55 : 0.55; x = o + gauss(r) * 0.18; z = gauss(r) * 0.25; b = 1.2; }
     const p = tilt(x, y, z);
-    put(i, p[0], p[1], p[2], s === 3 ? RED : TEAL, b);
+    put(i, p[0], p[1], p[2], s === 3 ? particlePalette().emphasis : undefined, b);
   }
-  return { pos, col };
+  return { pos, col, lum };
 }
 
 // ── 6 · name ────────────────────────────────────────────────
 export function nameShape(n: number): Shape {
-  const r = mulberry32(7); const { pos, col, put } = make(n);
+  const r = mulberry32(7); const { pos, col, lum, put } = make(n);
   const W = 1024, H = 360;
   const c = document.createElement("canvas"); c.width = W; c.height = H;
   const g = c.getContext("2d");
@@ -210,21 +215,32 @@ export function nameShape(n: number): Shape {
   const m = pts.length / 2, scale = 4.4 / W;
   for (let i = 0; i < n; i++) {
     const j = Math.floor(r() * m) * 2;
-    put(i, (pts[j] - W / 2 + r() * 2) * scale, -(pts[j + 1] - H / 2 + r() * 2) * scale, gauss(r) * 0.04, TEAL, 0.75 + r() * 0.4);
+    put(i, (pts[j] - W / 2 + r() * 2) * scale, -(pts[j + 1] - H / 2 + r() * 2) * scale, gauss(r) * 0.04, undefined, 0.75 + r() * 0.4);
   }
-  return { pos, col };
+  return { pos, col, lum };
+}
+
+/** Procedural mouse silhouette used only when the packed atlas cannot load. */
+export function mouseShape(n: number): Shape {
+  const r = mulberry32(8); const { pos, col, lum, put } = make(n);
+  for (let i = 0; i < n; i++) {
+    const t = r() * Math.PI * 2, y = r() * 2 - 1;
+    const radial = Math.sqrt(1 - y * y);
+    if (i < n * 0.72) put(i, radial * Math.cos(t) * 0.68, y * 1.35, radial * Math.sin(t) * 0.52, undefined, 0.65);
+    else if (i < n * 0.9) put(i, radial * Math.cos(t) * 0.42, 1.35 + y * 0.44, radial * Math.sin(t) * 0.34, undefined, 0.85);
+    else { const u = r(); put(i, Math.sin(u * 4) * 0.38, -1.25 - u * 0.7, Math.cos(u * 4) * 0.12, undefined, 0.55); }
+  }
+  return { pos, col, lum };
 }
 
 export function buildShapes(n: number): Shape[] {
-  return [noiseShape(n), globeShape(n), handShape(n), xrayShape(n), helixShape(n), ctShape(n), nameShape(n)];
+  return [noiseShape(n), globeShape(n), handShape(n), xrayShape(n), helixShape(n), ctShape(n), mouseShape(n), nameShape(n)];
 }
 
 export const ANCHORS: Anchor[] = [
   ...CITIES.map(([name, la, lo]) => ({ chapter: 1, pos: ll(la, lo, GLOBE_R * 1.06), text: name, tone: "amber" as const })),
-  { chapter: 3, pos: [0.45, 1.2, 0], text: "TB · p = 0.97", tone: "amber" },
   ...MUTATIONS.map(([t, y, s]) => {
     const p = helixAt(y, s);
-    return { chapter: 4, pos: [p[0] * 1.25, p[1], p[2] * 1.25] as [number, number, number], text: t, tone: "red" as const };
+    return { chapter: 4, pos: [p[0] * 1.25, p[1], p[2] * 1.25] as [number, number, number], text: t, tone: "blue" as const };
   }),
-  { chapter: 5, pos: tilt(-1.4, 2.35, 0), text: "slice 4 · conformal set: {abnormal, normal} → flag for review", tone: "red" },
 ];

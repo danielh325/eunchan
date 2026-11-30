@@ -101,8 +101,8 @@ export default function Hud({ onOpenPalette }: { onOpenPalette: () => void }) {
           </DialogHeader>
           <div className="space-y-3 text-sm leading-relaxed text-muted-foreground">
             <p>
-              There is one particle cloud: a single <code className="font-mono text-foreground">THREE.Points</code> with ~6,000 points (2,500 on phones).
-              Each chapter has a precomputed target point cloud — globe, hand, X-ray, helix, CT stack, name — built once on load.
+              There is one particle cloud: a single <code className="font-mono text-foreground">THREE.Points</code> with 12,000 points (5,000 on phones).
+              Each chapter has a precomputed target point cloud — globe, hand, X-ray, helix, abdominal CT, mouse micro-CT, name — built once on load.
             </p>
             <p>
               Scroll position maps linearly to a timestep t from 1000 to 0. Between chapters k and k+1, the vertex shader receives both

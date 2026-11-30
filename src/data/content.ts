@@ -58,7 +58,7 @@ export const chapters: Chapter[] = [
     ],
   },
   {
-    id: "origins", name: "Origins", t: 830, kicker: "t = 830 · origins",
+    id: "origins", name: "Origins", t: 860, kicker: "t = 860 · origins",
     heading: "Raised between Seoul and Addis Ababa.",
     body: [
       "IB 44/45 at ICS Addis Ababa → Wolfram Summer Research in Boston → MI2RL in Seoul → Duke.",
@@ -68,7 +68,7 @@ export const chapters: Chapter[] = [
     metrics: [{ label: "IB diploma", value: "44/45" }, { label: "cities", value: "4" }, { label: "languages", value: "4" }],
   },
   {
-    id: "hands", name: "Hands", t: 660, kicker: "t = 660 · 3D CURE",
+    id: "hands", name: "Hands", t: 715, kicker: "t = 715 · 3D CURE",
     heading: "Prosthetics, printed for people who couldn't afford them.",
     body: [
       "Founded 3D CURE in March 2024: 150+ war amputees and patients fitted at ~60% lower cost, MOUs with 5 hospitals and 2 med-tech firms, $5,000 raised with the NGO Dumari.",
@@ -84,17 +84,17 @@ export const chapters: Chapter[] = [
     ],
   },
   {
-    id: "lungs", name: "Lungs", t: 480, kicker: "t = 480 · chest X-ray",
+    id: "lungs", name: "Lungs", t: 570, kicker: "t = 570 · chest X-ray",
     heading: "The same disease, seen through a model.",
     body: [
-      "Sole-author MICCAI 2026 paper: a LoRA-adapted chest X-ray foundation model for TB screening — 0.99 F1 internal, 0.90 external, 0.83 on the hidden challenge set.",
+      "Sole-author MICCAI 2026 paper: a LoRA-adapted chest X-ray foundation model for TB screening — 0.99 F1 internal, 0.77–0.83 external.",
       "Plus an MRI k-space artifact simulation paper (0.83 micro-F1), and top 1% in the RSNA 2026 Knee Abnormality AI Challenge (6,000+ teams).",
     ],
     narrative: "A model that's 99% accurate at home and 83% abroad hasn't earned trust yet. Closing that gap is the problem I work on.",
-    metrics: [{ label: "internal F1", value: "0.99" }, { label: "external F1", value: "0.90" }, { label: "RSNA 2026", value: "top 1%" }],
+    metrics: [{ label: "internal F1", value: "0.99" }, { label: "external F1", value: "0.77–0.83" }, { label: "RSNA 2026", value: "top 1%" }],
   },
   {
-    id: "genome", name: "Genome", t: 300, kicker: "t = 300 · M. tuberculosis",
+    id: "genome", name: "Genome", t: 430, kicker: "t = 430 · M. tuberculosis",
     heading: "Reading resistance in the genome.",
     body: [
       "At AHRI in Addis Ababa: ~100 M. tuberculosis isolates, WHO catalogue matching and Jaccard K-Modes clustering.",
@@ -104,7 +104,7 @@ export const chapters: Chapter[] = [
     metrics: [{ label: "isolates", value: "~100" }, { label: "novel candidates", value: "3" }],
   },
   {
-    id: "uncertainty", name: "Uncertainty", t: 120, kicker: "t = 120 · conformal prediction",
+    id: "uncertainty", name: "Uncertainty", t: 285, kicker: "t = 285 · conformal prediction",
     heading: "Models that raise their hand.",
     body: [
       "Duke CVIT under Prof. Joseph Lo: domain generalization for CT AI, with conformal prediction to flag unreliable predictions.",
@@ -112,6 +112,17 @@ export const chapters: Chapter[] = [
     ],
     narrative: "Trust means knowing when to say 'I'm not sure.' Conformal prediction lets a CT model flag itself for a human.",
     metrics: [{ label: "lab", value: "Duke CVIT" }, { label: "method", value: "conformal" }],
+  },
+  {
+    id: "mouse", name: "Mouse", t: 140, kicker: "t = 140 · preclinical imaging",
+    heading: "Before patients, there's the mouse bed.",
+    body: [
+      "At Stanford SCI³ under Dr. Frezghi Habte: computer-vision CT/PET segmentation, presented as a WMIC 2026 poster.",
+      "Programmed DICOM compression software and PACS pipelines for the BiRAT project, and engineered 3D-printed mouse beds for imaging precision.",
+    ],
+    narrative: "Trust in a scan starts with the animal lying perfectly still. I printed the beds that hold them.",
+    metrics: [{ label: "lab", value: "Stanford SCI³" }, { label: "poster", value: "WMIC 2026" }, { label: "pipeline", value: "DICOM → PACS" }],
+    links: [{ label: "Stanford SCI³ ↗", href: "https://med.stanford.edu/sci3.html" }],
   },
   {
     id: "signal", name: "Signal", t: 0, kicker: "t = 0 · signal",
@@ -198,7 +209,7 @@ export const publications: Publication[] = [
     key: "hwang2026tb", authors: ["Hwang, E."], year: 2026, status: "published", bibType: "inproceedings",
     title: "Domain-Aware Tuberculosis Screening with a LoRA-Adapted Chest X-Ray Foundation Model",
     venue: "MICCAI 2026 Workshops (TREAT-MMTB)", series: "LNCS 17265", publisher: "Springer",
-    chip: "F1 0.99 internal · 0.90 external · 0.83 hidden challenge set",
+    chip: "F1 0.99 internal · 0.77–0.83 external",
     summary: "RAD-DINO + LoRA, validated leave-one-modality-out, with lung cropping, random convolutions and Fourier amplitude perturbation to fight shortcut learning.",
     links: [],
   },

@@ -1,6 +1,8 @@
 /** Diffusion-style schedule shared by the canvas, the HUD and the static fallback. */
-export const CHAPTER_COUNT = 7;
+export const CHAPTER_COUNT = 8;
 export const TOTAL_STEPS = 1000;
+export const CHAPTER_TIMESTEPS = [1000, 860, 715, 570, 430, 285, 140, 0] as const;
+export const particleCountForDevice = (width: number, cores: number) => width <= 768 || cores <= 4 ? 5000 : 12000;
 /** Fraction of each chapter's scroll span that holds the formed shape before re-noising. */
 export const HOLD = 0.3;
 

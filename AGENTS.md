@@ -7,3 +7,6 @@
 - Lite mode (static SVG, no WebGL) defaults on for reduced motion, no WebGL, or ≤2 cores; user override persisted in localStorage — content must never depend on the canvas.
 - `/cv` renders the same content data as plain printable HTML for ATS/slow devices.
 - Native scrolling only: chapters are sticky sections; never scroll-jack.
+
+- Packed scan data is served byte-for-byte from `/speckle-shapes.png`, decoded asynchronously without color conversion, and shared by WebGL and lite mode; procedural targets remain the failure fallback so text never waits for scans.
+- Particle colors come from global CSS palette tokens; scan luminance drives shader brightness and point size, avoiding per-frame CPU particle loops.

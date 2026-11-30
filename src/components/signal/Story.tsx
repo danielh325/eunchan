@@ -4,7 +4,7 @@ import { scrollToId } from "./store";
 import { useCopyEmail } from "./useCopyEmail";
 
 export const btnPrimary =
-  "inline-flex items-center gap-2 rounded-full bg-signal px-5 py-2.5 font-mono text-xs font-medium text-background transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+  "inline-flex items-center gap-2 rounded-full bg-button-primary px-5 py-2.5 font-mono text-xs font-medium text-button-primary-foreground transition-colors hover:bg-button-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 export const btnGhost =
   "inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 font-mono text-xs text-foreground transition-colors hover:border-signal hover:text-signal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal";
 

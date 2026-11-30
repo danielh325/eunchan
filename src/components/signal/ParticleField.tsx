@@ -1,9 +1,10 @@
-import { Component, useEffect, useMemo, useRef, type ReactNode } from "react";
+import { Component, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { ANCHORS, buildShapes, nameShape } from "./shapes";
-import { CHAPTER_COUNT, computeState, weightOf } from "./schedule";
-import { signal } from "./store";
+import { CHAPTER_COUNT, computeState, weightOf, particleCountForDevice } from "./schedule";
+import { signal, useInStory } from "./store";
+import { loadSpeckleShapes, SCAN_CHAPTERS, SCAN_SCALE } from "./speckle";
 
 const AUTO_ROTATE = 0.08; // rad/s
 const PARALLAX = 0.15; // rad
@@ -11,12 +12,16 @@ const PRINT_SPEED = 0.35; // layer height units / s
 
 const vertex = /* glsl */ `
 attribute vec3 aFrom; attribute vec3 aTo; attribute vec3 aColFrom; attribute vec3 aColTo;
-attribute vec3 aNoise; attribute float aSeed;
+attribute vec3 aNoise; attribute float aSeed; attribute float aLumFrom; attribute float aLumTo;
 uniform float uMix; uniform float uSigma; uniform float uTime; uniform float uSize;
 uniform float uPixelRatio; uniform float uLayer; uniform float uHand;
 varying vec3 vColor; varying float vAlpha;
 void main() {
   vec3 p = mix(aFrom, aTo, uMix);
+  // Stable ±0.004 normalized-unit jitter removes the atlas quantization grid.
+  vec3 jitter = fract(sin(vec3(aSeed * 173.1, aSeed * 319.7, aSeed * 527.3)) * 43758.5453);
+  p += (jitter * 0.008 - 0.004) * ${SCAN_SCALE.toFixed(1)};
+  float luminance = mix(aLumFrom, aLumTo, uMix);
   float a = uTime * 0.35 + aSeed * 6.2831;
   vec3 n = aNoise + 0.18 * vec3(sin(a), cos(a * 1.3), sin(a * 0.7));
   p += n * uSigma;
@@ -26,7 +31,7 @@ void main() {
   vAlpha = mix(1.0, mix(1.0, 0.28, above) + band * 0.9, uHand);
   vec4 mv = modelViewMatrix * vec4(p, 1.0);
   gl_Position = projectionMatrix * mv;
-  gl_PointSize = uSize * uPixelRatio * (0.6 + 0.4 * fract(aSeed * 7.31)) / -mv.z;
+  gl_PointSize = uSize * uPixelRatio * (0.25 + 0.75 * sqrt(luminance)) * (0.8 + 0.2 * fract(aSeed * 7.31)) / -mv.z;
 }`;
 const fragment = /* glsl */ `
 varying vec3 vColor; varying float vAlpha;
@@ -49,7 +54,7 @@ function Cloud({ count, wrap, labels }: { count: number; wrap: React.RefObject<H
   const pair = useRef(-1);
   const angle = useRef(0);
   const mouse = useRef({ x: 0, y: 0 });
-  const { camera, size } = useThree();
+  const { size } = useThree();
   const tmp = useMemo(() => new THREE.Vector3(), []);
 
   const geometry = useMemo(() => {
@@ -65,6 +70,8 @@ function Cloud({ count, wrap, labels }: { count: number; wrap: React.RefObject<H
     g.setAttribute("aTo", new THREE.BufferAttribute(new Float32Array(shapes[1].pos), 3));
     g.setAttribute("aColFrom", new THREE.BufferAttribute(new Float32Array(shapes[0].col), 3));
     g.setAttribute("aColTo", new THREE.BufferAttribute(new Float32Array(shapes[1].col), 3));
+    g.setAttribute("aLumFrom", new THREE.BufferAttribute(new Float32Array(shapes[0].lum), 1));
+    g.setAttribute("aLumTo", new THREE.BufferAttribute(new Float32Array(shapes[1].lum), 1));
     g.setAttribute("aNoise", new THREE.BufferAttribute(noise, 3));
     g.setAttribute("aSeed", new THREE.BufferAttribute(seed, 1));
     return g;
@@ -92,8 +99,20 @@ function Cloud({ count, wrap, labels }: { count: number; wrap: React.RefObject<H
     };
     set("aFrom", shapes[k].pos); set("aColFrom", shapes[k].col);
     set("aTo", shapes[to].pos); set("aColTo", shapes[to].col);
+    set("aLumFrom", shapes[k].lum); set("aLumTo", shapes[to].lum);
     pair.current = k;
   };
+
+  // Decode scans independently of the immediate DOM and procedural first frame.
+  useEffect(() => {
+    let alive = true;
+    loadSpeckleShapes(count).then((scans) => {
+      if (!alive || !scans) return;
+      scans.forEach((shape, i) => { shapes[SCAN_CHAPTERS[i]] = shape; });
+      pair.current = -1; // Upload the current pair on the next frame, even mid-scroll.
+    });
+    return () => { alive = false; };
+  }, [count, shapes]);
 
   // Rebuild the name shape once the display font is ready, so the text bitmap uses it.
   useEffect(() => {
@@ -101,8 +120,8 @@ function Cloud({ count, wrap, labels }: { count: number; wrap: React.RefObject<H
     document.fonts?.load("800 158px 'Bricolage Grotesque'").then(() => {
       if (!alive) return;
       const fresh = nameShape(count);
-      shapes[6].pos.set(fresh.pos); shapes[6].col.set(fresh.col);
-      if (pair.current === 5) upload(5);
+      shapes[7] = fresh;
+      if (pair.current === 6) upload(6);
     }).catch(() => {});
     return () => { alive = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -118,6 +137,7 @@ function Cloud({ count, wrap, labels }: { count: number; wrap: React.RefObject<H
   }, [geometry, material]);
 
   useFrame((state, delta) => {
+    if (document.hidden || signal.fade >= 1) return;
     const dt = Math.min(delta, 0.05);
     const s = computeState(signal.P);
     if (s.k !== pair.current) upload(s.k);
@@ -129,7 +149,7 @@ function Cloud({ count, wrap, labels }: { count: number; wrap: React.RefObject<H
     u.uLayer.value = -1.9 + ((u.uTime.value * PRINT_SPEED) % 4.2);
 
     // Flat shapes (X-ray, name) settle to face the camera instead of spinning.
-    const flat = Math.min(1, weightOf(3, s) + weightOf(6, s));
+    const flat = Math.min(1, weightOf(3, s) + weightOf(7, s));
     angle.current += AUTO_ROTATE * dt * (1 - flat);
     if (flat > 0) {
       const target = Math.round(angle.current / (Math.PI * 2)) * Math.PI * 2;
@@ -138,8 +158,8 @@ function Cloud({ count, wrap, labels }: { count: number; wrap: React.RefObject<H
     if (inner.current) inner.current.rotation.y = angle.current;
     if (outer.current) {
       const o = outer.current;
-      o.rotation.y += (mouse.current.x * PARALLAX - o.rotation.y) * Math.min(1, dt * 2);
-      o.rotation.x += (mouse.current.y * PARALLAX * 0.6 - o.rotation.x) * Math.min(1, dt * 2);
+      o.rotation.y += (mouse.current.x * PARALLAX * (1 - flat) - o.rotation.y) * Math.min(1, dt * 2);
+      o.rotation.x += (mouse.current.y * PARALLAX * 0.6 * (1 - flat) - o.rotation.x) * Math.min(1, dt * 2);
       // Fit the ~4.6-unit-wide shapes into the free area: right ~56% on desktop, full width on mobile.
       const mobile = size.width < 768;
       const worldH = 2 * 6 * Math.tan((22.5 * Math.PI) / 180);
@@ -190,17 +210,28 @@ class GLBoundary extends Component<{ onFail: () => void; children: ReactNode }, 
 function particleCount() {
   const narrow = window.innerWidth < 768;
   const cores = navigator.hardwareConcurrency ?? 8;
-  return narrow || cores <= 4 ? 2500 : 6000;
+  return particleCountForDevice(narrow ? 767 : window.innerWidth, cores);
 }
 
 export default function ParticleField({ onFail }: { onFail: () => void }) {
   const wrap = useRef<HTMLDivElement>(null);
   const labels = useRef<(HTMLSpanElement | null)[]>([]);
   const count = useMemo(particleCount, []);
+  const inStory = useInStory();
+  const [visible, setVisible] = useState(() => !document.hidden);
+  useEffect(() => {
+    const onVisibility = () => setVisible(!document.hidden);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, []);
+  useEffect(() => {
+    if (!inStory && wrap.current) wrap.current.style.opacity = "0.15";
+  }, [inStory]);
   return (
     <div ref={wrap} aria-hidden className="pointer-events-none fixed inset-0 z-0" data-scene-ready>
       <GLBoundary onFail={onFail}>
         <Canvas
+          frameloop={inStory && visible ? "always" : "demand"}
           dpr={[1, 1.75]}
           camera={{ position: [0, 0, 6], fov: 45 }}
           gl={{ antialias: false, alpha: true, powerPreference: "high-performance" }}
@@ -218,7 +249,7 @@ export default function ParticleField({ onFail }: { onFail: () => void }) {
             key={i}
             ref={(el) => (labels.current[i] = el)}
             className={`absolute left-0 top-0 whitespace-nowrap pl-3 font-mono text-[11px] tracking-wide opacity-0 ${
-              a.tone === "amber" ? "text-amber" : a.tone === "red" ? "text-flag" : "text-signal"
+              a.tone === "amber" ? "text-amber" : a.tone === "blue" ? "text-button-primary" : "text-signal"
             }`}
           >
             <span className={`block ${a.align === "left" ? "-translate-x-full pr-6" : ""}`}>{a.text}</span>
