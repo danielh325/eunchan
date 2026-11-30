@@ -226,5 +226,5 @@ export const ANCHORS: Anchor[] = [
     const p = helixAt(y, s);
     return { chapter: 4, pos: [p[0] * 1.25, p[1], p[2] * 1.25] as [number, number, number], text: t, tone: "red" as const };
   }),
-  { chapter: 5, pos: tilt(-1.45, 0.3, 0), text: "conformal set: {abnormal, normal} → flag for review", tone: "red", align: "left" },
+  { chapter: 5, pos: tilt(-1.4, 2.35, 0), text: "slice 4 · conformal set: {abnormal, normal} → flag for review", tone: "red" },
 ];
