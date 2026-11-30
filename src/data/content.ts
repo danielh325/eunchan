@@ -31,8 +31,6 @@ import paperMixstyleAsset from "@/assets/paper-mixstyle-page1-png.webp.asset.jso
 import paperWolframHandAsset from "@/assets/paper-wolfram-hand-page1-png.webp.asset.json";
 import paperWolframFemAsset from "@/assets/paper-wolfram-fem-page1-png.webp.asset.json";
 import kairosInsightsAsset from "@/assets/kairos-insights-png.webp.asset.json";
-import kairosFamilyAsset from "@/assets/kairos-family-png.webp.asset.json";
-import kairosArchitectureAsset from "@/assets/kairos-architecture-png.webp.asset.json";
 import logoDiana from "@/assets/logos/diana.webp.asset.json";
 import logoRsna from "@/assets/logos/rsna.webp.asset.json";
 import logoConrad from "@/assets/logos/conrad.webp.asset.json";
@@ -83,8 +81,6 @@ const paperMixstyle = paperMixstyleAsset.url;
 const paperWolframHand = paperWolframHandAsset.url;
 const paperWolframFem = paperWolframFemAsset.url;
 const kairosInsights = kairosInsightsAsset.url;
-const kairosFamily = kairosFamilyAsset.url;
-const kairosArchitecture = kairosArchitectureAsset.url;
 
 export type LinkItem = { label: string; href: string };
 export type Metric = { label: string; value: string };
@@ -102,8 +98,8 @@ export type Publication = {
   status: "published" | "in-prep"; bibType?: "inproceedings" | "misc"; links: LinkItem[];
 };
 export type Project = {
-  title: string; tag: string; image?: string; images?: string[]; diagram?: string;
-  imageAlt?: string; imageAlts?: string[]; diagramAlt?: string;
+  title: string; tag: string; image?: string;
+  imageAlt?: string;
   summary?: string; problem?: string; approach?: string; result?: string;
   tags: string[]; links: LinkItem[];
 };
@@ -302,17 +298,13 @@ export function toBibtex(p: Publication) {
 
 export const projects: Project[] = [
   {
-    title: "Kairos", tag: "Hackathon project · iOS",
-    summary: "A family's own call and text channel. It learns when each person actually picks up, then books family calls at times that work across time zones. It only knows when you talk, never what you say.",
-    problem: "Families spread across time zones miss each other's calls, and the schedule people type in rarely matches when they really answer.",
-    approach: "Each person gets a Beta prior for every half-hour from their onboarding answers. Answered calls, missed calls and text replies update it, with a 28-day half-life so old habits fade. A constrained Thompson sampler picks the 45-minute slot that maximises the chance everyone picks up, minus a fairness cost that rotates who takes the inconvenient hour, and never rings anyone below a 20% pickup chance. An insight agent flags where the typed schedule disagrees with behaviour and asks before changing it.",
-    result: "In simulation (30 seeds, 8 weeks, 4 people) the learner reached 34–36% all-answer calls against 29% for the typed schedule and 36% for an oracle. When someone's schedule shifted in week 5, the typed schedule fell to 14–24% while the learner recovered within a week.",
-    tags: ["Swift", "iOS widgets", "Live Activities", "Supabase", "Deno edge functions", "TypeScript", "Claude API", "Thompson sampling"],
+    title: "Kairos", tag: "Hackathon project · iOS", image: kairosInsights,
+    imageAlt: "Kairos Insights screen showing predicted pickup times",
+    problem: "Families across time zones miss each other's calls.",
+    approach: "Learns pickup patterns and uses Thompson sampling to schedule family calls fairly across time zones.",
+    result: "In simulation, 34–36% all-answer calls versus 29% for the typed schedule.",
+    tags: ["Swift", "Supabase", "Thompson sampling"],
     links: [{ label: "GitHub →", href: "https://github.com/Loph8/kairo" }],
-    images: [kairosInsights, kairosFamily],
-    imageAlts: ["Kairos Insights screen showing predicted pickup times", "Kairos Family screen showing family members and scheduled calls"],
-    diagram: kairosArchitecture,
-    diagramAlt: "Kairos technical architecture diagram",
   },
   {
     title: "3D CURE", tag: "Social impact · Hardware", image: project3dcure,

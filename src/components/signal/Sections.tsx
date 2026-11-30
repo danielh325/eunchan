@@ -133,9 +133,9 @@ export function Research() {
 export function Projects() {
   return (
     <section id="projects" className="record-section">
-      <div className="grid items-start gap-5 md:grid-cols-2">
+      <div className="grid auto-rows-fr gap-5 md:grid-cols-2">
         {projects.map((project) => (
-          <article key={project.title} className={`overflow-hidden rounded-xl border border-border bg-card ${project.images ? "md:col-span-2" : ""}`}>
+          <article key={project.title} className="overflow-hidden rounded-xl border border-border bg-card">
             {project.image && <AssetImage src={project.image} alt={project.imageAlt ?? `${project.title} project image`} loading="lazy" sizes="(min-width: 768px) 540px, calc(100vw - 40px)" className="h-48 w-full object-cover" />}
             <div className="p-5 md:p-6">
               <p className="font-mono text-sm uppercase tracking-[0.15em] text-amber">{project.tag}</p>
@@ -149,26 +149,6 @@ export function Projects() {
                   </div>
                 ))}
               </dl>
-              {project.images && (
-                <div className="mx-auto mt-7 grid max-w-3xl grid-cols-2 gap-3 md:gap-6">
-                  {project.images.map((image, index) => (
-                    <div key={image} className="rounded-[24px] border border-border bg-elevated p-1.5 shadow-lg md:rounded-[32px] md:p-2">
-                      <AssetImage
-                        src={image}
-                        alt={project.imageAlts?.[index] ?? `${project.title} project image ${index + 1}`}
-                        loading="lazy"
-                        sizes="(min-width: 768px) 360px, calc((100vw - 100px) / 2)"
-                        className="aspect-[414/900] w-full rounded-[18px] object-contain md:rounded-[24px]"
-                      />
-                    </div>
-                  ))}
-                </div>
-              )}
-              {project.diagram && (
-                <div className="mt-5 overflow-hidden rounded-lg bg-primary-foreground p-3 md:p-5">
-                  <AssetImage src={project.diagram} alt={project.diagramAlt ?? `${project.title} architecture`} loading="lazy" sizes="(min-width: 1180px) 1012px, calc(100vw - 120px)" className="h-auto w-full object-contain" />
-                </div>
-              )}
               {project.tags.length > 0 && <div className="mt-5 flex flex-wrap gap-1.5">{project.tags.map((tag) => <span key={tag} className={chip}>{tag}</span>)}</div>}
               {project.links.length > 0 && (
                 <div className="mt-5 flex flex-wrap gap-4">

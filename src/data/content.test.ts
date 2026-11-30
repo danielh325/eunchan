@@ -72,14 +72,12 @@ describe("résumé-backed chapter metrics", () => {
     expect(publications.find((p) => p.key === "hwang2026tb")?.chips).toEqual(["F1 0.99 internal", "0.90 external", "0.83 challenge set"]);
     expect(publications.find((p) => p.key === "hwang2026kspace")?.chips).toEqual(["0.83 micro-F1", "0.064 T MRI", "244 patients"]);
   });
-  it("puts Kairos first with its supplied repository and three images", () => {
+  it("puts Kairos first with its supplied repository", () => {
     expect(content.projects[0]).toMatchObject({
       title: "Kairos",
       tag: "Hackathon project · iOS",
       links: [{ label: "GitHub →", href: "https://github.com/Loph8/kairo" }],
     });
-    expect(content.projects[0].images).toHaveLength(2);
-    expect(content.projects[0].diagram).toBeTruthy();
   });
   it("orders publications by status and newest year first", () => {
     expect(publications.map((p) => p.key)).toEqual(["hwang2026tb", "hwang2026kspace", "garhyan2026bkp", "hwang2025mixstyle", "hwang2025hand", "ahri-tb-resistance"]);

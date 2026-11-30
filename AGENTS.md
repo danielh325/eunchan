@@ -19,3 +19,4 @@
 - Raster assets use CDN-hosted WebP pointers and generated intrinsic-size/srcset metadata; AssetImage reserves dimensions and prioritizes only images visible on mount to keep initial downloads small.
 - Keep content routes and their gallery/research views lazy-loaded while the home route stays eager, so unrelated route code does not block the opening.
 - Closing reuses the opening noise target and viewport-fixed scene at full particle density and schedule-controlled brightness; WebGL interpolates in the shader and lite mode crossfades static targets, so scrolling stays reversible without CPU particle loops.
+- Projects share one single-image card layout and equal grid tracks without featured variants, so no project is visually promoted over its siblings.
