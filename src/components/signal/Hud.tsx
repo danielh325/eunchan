@@ -11,7 +11,6 @@ const hudBtn = "rounded-sm hover:text-foreground focus-visible:outline-none focu
 
 export default function Hud({ onOpenPalette }: { onOpenPalette: () => void }) {
   const tRef = useRef<HTMLSpanElement>(null);
-  const tMobRef = useRef<HTMLSpanElement>(null);
   const sRef = useRef<HTMLSpanElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
   const active = useActiveChapter();
@@ -25,7 +24,6 @@ export default function Hud({ onOpenPalette }: { onOpenPalette: () => void }) {
       const s = computeState(signal.P);
       const t = String(s.t).padStart(4, " ");
       if (tRef.current) tRef.current.textContent = t;
-      if (tMobRef.current) tMobRef.current.textContent = String(s.t);
       if (sRef.current) sRef.current.textContent = s.sigma.toFixed(2);
       if (barRef.current) barRef.current.style.transform = `scaleX(${signal.story})`;
       raf = requestAnimationFrame(tick);
@@ -36,14 +34,15 @@ export default function Hud({ onOpenPalette }: { onOpenPalette: () => void }) {
 
   return (
     <>
-      <div className="fixed bottom-5 left-4 z-40 flex max-w-[calc(100vw-32px)] flex-col items-start gap-2 font-mono text-[11px] text-muted-foreground md:left-6">
+      <div data-story-hud className="fixed right-[max(20px,calc((100vw-1180px)/2+20px))] top-[68px] z-40 flex w-[240px] max-w-[calc(100vw-40px)] flex-col items-end gap-1 text-right font-mono text-[11px] text-muted-foreground md:right-[max(40px,calc((100vw-1180px)/2+40px))] md:w-[480px]">
         <div className="rounded-md bg-background/70 px-3 py-2 backdrop-blur-sm">
           <div className="space-y-1.5">
-            <p className="hidden whitespace-pre md:block">
-              sampler · DDIM · 1000 steps   t = <span ref={tRef} className="text-signal">1000</span>   σ = <span ref={sRef} className="text-foreground">0.00</span>
+            <p className="flex flex-wrap justify-end gap-x-3 gap-y-1">
+              <span>sampler · DDIM · 1000 steps</span>
+              <span className="whitespace-nowrap">t = <span ref={tRef} className="text-signal">1000</span></span>
+              <span className="whitespace-nowrap">σ = <span ref={sRef} className="text-foreground">0.00</span></span>
             </p>
-            <p className="md:hidden">t = <span ref={tMobRef} className="text-signal">1000</span></p>
-            <p className="hidden flex-wrap gap-x-3 gap-y-1 md:flex">
+            <p className="flex flex-wrap justify-end gap-x-3 gap-y-1">
               <Button variant="ghost" className={`${hudBtn} h-auto p-0 text-[11px] hover:bg-transparent`} onClick={() => setHowOpen(true)}>how this works ↗</Button>
               <Link className={`${hudBtn} h-auto p-0 text-[11px] hover:bg-transparent`} to="/cv">text version</Link>
               <Button variant="ghost" className={`${hudBtn} h-auto p-0 text-[11px] hover:bg-transparent`} onClick={toggle} aria-pressed={lite}>lite mode: {lite ? "on" : "off"}</Button>
@@ -54,6 +53,9 @@ export default function Hud({ onOpenPalette }: { onOpenPalette: () => void }) {
         {inStory && (
           <Link to="/work" className="rounded-sm bg-background/70 px-3 py-1 hover:text-foreground">{ui.skipStory}</Link>
         )}
+        <div className="h-px w-full overflow-hidden bg-border/40" aria-hidden>
+          <div ref={barRef} className="h-full origin-left bg-signal" style={{ transform: "scaleX(0)" }} />
+        </div>
       </div>
 
       {/* Chapter rail */}
@@ -73,10 +75,6 @@ export default function Hud({ onOpenPalette }: { onOpenPalette: () => void }) {
           </Button>
         ))}
       </nav>
-
-      <div className="fixed inset-x-0 bottom-0 z-40 h-px bg-border/40">
-        <div ref={barRef} className="h-full origin-left bg-signal" style={{ transform: "scaleX(0)" }} />
-      </div>
 
       <Dialog open={howOpen} onOpenChange={setHowOpen}>
         <DialogContent className="max-w-lg border-border bg-card">

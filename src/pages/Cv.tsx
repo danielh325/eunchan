@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { about, education, experienceGroups, honors, presentations, programs, projects, publications, site, skills, socialLinks, ui } from "@/data/content";
+import { about, chapters, education, experienceGroups, honors, presentations, programs, projects, publications, site, skills, socialLinks, ui } from "@/data/content";
 
 /** Plain printable record, sharing the authoritative typed content with the interactive pages. */
 const Cv = () => (
@@ -22,6 +22,7 @@ const Cv = () => (
     <h2 className="mt-12 border-b border-border pb-3 font-sans text-3xl">{ui.honors}</h2><ul className="ml-5 mt-5 list-disc space-y-3">{honors.map((h) => <li key={h}>{h}</li>)}</ul>
     <h2 className="mt-12 border-b border-border pb-3 font-sans text-3xl">{ui.certifications}</h2><ul className="mt-5 space-y-3">{programs.map((p) => <li key={p.title}>{[p.title, p.issuer, p.year].filter(Boolean).join(" · ")}</li>)}</ul>
     <h2 className="mt-12 border-b border-border pb-3 font-sans text-3xl">{ui.about}</h2><p className="mt-5">{about}</p>
+    {chapters.find((chapter) => chapter.id === "origins")?.body.map((paragraph) => <p key={paragraph} className="mt-3">{paragraph}</p>)}
   </main>
 );
 export default Cv;

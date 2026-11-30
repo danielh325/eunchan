@@ -83,9 +83,9 @@ export const chapters: Chapter[] = [
   },
   {
     id: "origins", name: "Origins", t: 860, kicker: "t = 860 · origins",
-    heading: "Raised across Seoul, Tanzania and Ethiopia.",
-    body: ["I grew up in Seoul, Tanzania and Addis Ababa, and speak English and Korean fluently, with elementary Spanish and Amharic."],
-    metrics: [{ label: "IB diploma", value: "44/45" }, { label: "places", value: "5" }, { label: "languages", value: "4" }],
+    heading: "Raised across Seoul, Sri Lanka, Tanzania and Ethiopia.",
+    body: ["I grew up in Seoul, Sri Lanka, Tanzania and Addis Ababa, and speak English and Korean fluently, with elementary Spanish and Amharic."],
+    metrics: [{ label: "IB diploma", value: "44/45" }, { label: "places", value: "6" }, { label: "languages", value: "4" }],
   },
   {
     id: "hands", name: "Hands", t: 715, kicker: "t = 715 · 3D CURE",

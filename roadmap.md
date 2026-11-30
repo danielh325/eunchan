@@ -11,3 +11,8 @@
 ## Follow-up fixes
 - [x] Swap the k-space and MixStyle paper page images so each publication shows its own first page.
 - [x] Highlight only real counts and amounts in award text; keep years, class years, name digits and ages muted.
+
+## HUD and origins
+- [x] Move the home HUD below the nav at the content's right gutter, with compact phone wrapping and no overlaps.
+- [x] Add Sri Lanka at Colombo and update shared origins copy, places count, and tests.
+- [x] Verify phone and desktop layouts, printable origins, 44 tests, and build.

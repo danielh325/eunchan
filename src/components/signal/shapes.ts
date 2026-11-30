@@ -42,7 +42,7 @@ export function noiseShape(n: number, seed = 1): Shape {
 // ── 1 · globe ────────────────────────────────────────────────
 const GLOBE_R = 1.9;
 export const CITIES: [string, number, number][] = [
-  ["Addis Ababa", 9.03, 38.74], ["Tanzania", -6.79, 39.21], ["Boston", 42.36, -71.06], ["Seoul", 37.57, 126.98], ["Durham", 35.99, -78.9],
+  ["Addis Ababa", 9.03, 38.74], ["Tanzania", -6.79, 39.21], ["Sri Lanka", 6.93, 79.86], ["Boston", 42.36, -71.06], ["Seoul", 37.57, 126.98], ["Durham", 35.99, -78.9],
 ];
 const ll = (lat: number, lon: number, R = GLOBE_R): [number, number, number] => {
   const a = (lat * Math.PI) / 180, o = (lon * Math.PI) / 180;

@@ -27,8 +27,8 @@ describe("résumé-backed chapter metrics", () => {
   ])("uses the supplied dates for %s", (org, dates) => {
     expect(content.work.find((w) => w.org === org)?.dates).toBe(dates);
   });
-  it("reports five places in the origins chapter", () => {
-    expect(chapters.find((c) => c.id === "origins")?.metrics.find((m) => m.label === "places")?.value).toBe("5");
+  it("reports six places in the origins chapter", () => {
+    expect(chapters.find((c) => c.id === "origins")?.metrics.find((m) => m.label === "places")?.value).toBe("6");
   });
   it("has six distinct page destinations including the gallery", () => {
     expect(pages.map((p) => p.path)).toEqual(["/", "/work", "/research", "/projects", "/awards", "/gallery"]);

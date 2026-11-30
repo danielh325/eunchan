@@ -7,7 +7,7 @@ import { hero, site, socialLinks } from "@/data/content";
 const icons = { github: Github, linkedin: Linkedin, scholar: GraduationCap, email: Mail };
 
 export default function Hero() {
-  return <div className="hero-scrim flex min-h-[100svh] items-center px-6 pb-24 pt-24 md:px-12 lg:px-20">
+  return <div className="hero-scrim flex min-h-[100svh] items-center px-6 pb-24 pt-56 md:px-12 md:pt-48 lg:px-20">
     <div className="relative w-full max-w-2xl">
       <p className="max-w-lg font-mono text-sm uppercase tracking-[0.12em] text-kicker">{hero.kicker}</p>
       <h1 id="ch-noise" className="mt-5 font-sans text-6xl font-semibold leading-none tracking-[-0.04em] text-heading md:text-8xl">{site.name}</h1>
