@@ -36,8 +36,8 @@ export default function Hud({ onOpenPalette }: { onOpenPalette: () => void }) {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-16 z-40 font-mono text-[11px] text-muted-foreground">
-        <div className="flex items-start justify-between gap-4 bg-gradient-to-b from-background via-background/85 to-transparent px-4 pb-8 pt-4 md:px-6">
+      <div className="fixed bottom-5 left-4 z-40 flex max-w-[calc(100vw-32px)] flex-col items-start gap-2 font-mono text-[11px] text-muted-foreground md:left-6">
+        <div className="rounded-md bg-background/70 px-3 py-2 backdrop-blur-sm">
           <div className="space-y-1.5">
             <p className="hidden whitespace-pre md:block">
               sampler · DDIM · 1000 steps   t = <span ref={tRef} className="text-signal">1000</span>   σ = <span ref={sRef} className="text-foreground">0.00</span>
@@ -50,9 +50,11 @@ export default function Hud({ onOpenPalette }: { onOpenPalette: () => void }) {
               <Button variant="ghost" className={`${hudBtn} h-auto p-0 text-[11px] hover:bg-transparent`} onClick={onOpenPalette}>⌘K</Button>
             </p>
           </div>
-          <Button variant="ghost" size="sm" className={`${hudBtn} h-auto p-0 text-[11px] md:hidden`} onClick={toggle} aria-pressed={lite}>{lite ? ui.liteOff : ui.liteOn}</Button>
         </div>
-      </header>
+        {inStory && (
+          <Link to="/work" className="rounded-sm bg-background/70 px-3 py-1 hover:text-foreground">{ui.skipStory}</Link>
+        )}
+      </div>
 
       {/* Chapter rail */}
       <nav aria-label="Story chapters" className={`fixed right-5 top-1/2 z-40 hidden -translate-y-1/2 flex-col gap-3 transition-opacity md:flex ${inStory ? "opacity-100" : "pointer-events-none opacity-0"}`}>
@@ -71,10 +73,6 @@ export default function Hud({ onOpenPalette }: { onOpenPalette: () => void }) {
           </Button>
         ))}
       </nav>
-
-      {inStory && (
-        <Link to="/work" className="fixed bottom-5 left-4 z-40 font-mono text-[11px] text-muted-foreground hover:text-foreground md:left-6">{ui.skipStory}</Link>
-      )}
 
       <div className="fixed inset-x-0 bottom-0 z-40 h-px bg-border/40">
         <div ref={barRef} className="h-full origin-left bg-signal" style={{ transform: "scaleX(0)" }} />

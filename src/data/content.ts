@@ -59,12 +59,12 @@ export const chapters: Chapter[] = [
   },
   {
     id: "origins", name: "Origins", t: 860, kicker: "t = 860 · origins",
-    heading: "Raised between Seoul and Addis Ababa.",
+    heading: "Raised across Seoul, Tanzania and Ethiopia.",
     body: [
-      "IB 44/45 at ICS Addis Ababa → Wolfram Summer Research in Boston → MI2RL in Seoul → Duke.",
+      "Grew up in Seoul, Tanzania and Addis Ababa; IB 44/45 at ICS Addis Ababa → Wolfram Summer Research in Boston → MI2RL in Seoul → Duke.",
       "Fluent in English & Korean; elementary Spanish & Amharic.",
     ],
-    narrative: "In Addis Ababa, people of Asian descent are often met with suspicion, and on the street China or Yellow frequently replaced my name. I learned to earn trust slowly, one conversation and one imperfect Amharic sentence at a time.",
+    narrative: "In Addis Ababa, people of Asian descent are often met with suspicion, and on the street China or Yellow frequently replaced my name. I learned to earn trust slowly, one conversation and one imperfect Amharic sentence at a time. Moving between Korea, Tanzania and Ethiopia taught me to arrive as the newcomer, listen first, and earn my place.",
     metrics: [{ label: "IB diploma", value: "44/45" }, { label: "places", value: "5" }, { label: "languages", value: "4" }],
   },
   {
