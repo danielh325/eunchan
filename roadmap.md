@@ -7,3 +7,7 @@
 - [x] Build the publication sheet gallery, accessible lightbox, results and ordering.
 - [x] Add Kairos first in Projects with phone screenshots and architecture diagram.
 - [x] Run 40 tests, confirm a clean build, audit removed content and verify all routes at 390px.
+
+## Follow-up fixes
+- [x] Swap the k-space and MixStyle paper page images so each publication shows its own first page.
+- [x] Highlight only real counts and amounts in award text; keep years, class years, name digits and ages muted.

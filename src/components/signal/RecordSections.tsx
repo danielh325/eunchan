@@ -3,6 +3,7 @@ import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { awards, education, experienceGroups, programs, skills, ui, type WorkItem } from "@/data/content";
 import OrgLogo from "./OrgLogo";
+import { numberSegments } from "./numbers";
 
 export function RecordHeading({ kicker, title }: { kicker: string; title: string }) {
   return <div className="mb-8"><p className="mb-3 font-mono text-sm uppercase text-kicker">{kicker}</p><h2 className="text-3xl md:text-4xl">{title}</h2></div>;
@@ -44,12 +45,10 @@ export function Toolkit() {
   return <section id="skills" className="record-section"><RecordHeading kicker={ui.toolkitKicker} title={ui.toolkit} /><div className="space-y-7">{skills.map((g) => <div key={g.group} className="grid gap-3 md:grid-cols-[170px_minmax(0,1fr)]"><h3 className="font-sans text-base font-semibold">{g.group}</h3><div className="flex flex-wrap gap-2">{g.items.map((s) => <span key={s} className="rounded-sm border border-border bg-card px-3 py-1 font-mono text-sm text-muted-foreground">{s}</span>)}</div></div>)}</div></section>;
 }
 
-const numberPattern = /^(?:US\$|\$)?\d[\d,]*(?:\.\d+)?(?:%|\+)?$/;
 function NumberedText({ text }: { text: string }) {
-  const parts = text.split(/((?:US\$|\$)?\d[\d,]*(?:\.\d+)?(?:%|\+)?)/g);
-  return <>{parts.map((part, index) => numberPattern.test(part)
-    ? <span key={index} className="text-foreground">{part}</span>
-    : part)}</>;
+  return <>{numberSegments(text).map((segment, index) => segment.stat
+    ? <span key={index} className="text-foreground">{segment.text}</span>
+    : segment.text)}</>;
 }
 
 const featuredAwards = ["Karsh International Scholarship", "Diana Award", "RSNA", "Conrad Challenge", "Millennium Fellowship"];
