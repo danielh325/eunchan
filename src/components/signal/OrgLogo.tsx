@@ -1,4 +1,5 @@
 import type { LucideIcon } from "lucide-react";
+import AssetImage from "@/components/AssetImage";
 
 type OrgLogoProps = {
   name: string;
@@ -33,7 +34,7 @@ export default function OrgLogo({ name, src, icon: Icon }: OrgLogoProps) {
 
   return (
     <span className={`${tile} bg-primary-foreground`}>
-      <img src={src} alt={name} className="h-full w-full object-contain" />
+      <AssetImage src={src} alt={name} sizes="40px" className="h-full w-full object-contain" />
     </span>
   );
 }

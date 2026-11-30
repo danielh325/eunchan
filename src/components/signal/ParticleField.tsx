@@ -1,9 +1,9 @@
 import { Component, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
-import { ANCHORS, buildShapes, nameShape } from "./shapes";
-import { CHAPTER_COUNT, computeState, weightOf, particleCountForDevice } from "./schedule";
-import { signal, useInStory } from "./store";
+import { ANCHORS, buildShapes, nameShape, closingNameShape } from "./shapes";
+import { CHAPTER_COUNT, computeState, closingState, weightOf, particleCountForDevice } from "./schedule";
+import { signal } from "./store";
 import { loadSpeckleShapes, SCAN_CHAPTERS, SCAN_SCALE } from "./speckle";
 
 import { radiographLayout } from "./framing";
@@ -16,7 +16,7 @@ const vertex = /* glsl */ `
 attribute vec3 aFrom; attribute vec3 aTo; attribute vec3 aColFrom; attribute vec3 aColTo;
 attribute vec3 aNoise; attribute float aSeed; attribute float aLumFrom; attribute float aLumTo;
 uniform float uMix; uniform float uSigma; uniform float uTime; uniform float uSize;
-uniform float uPixelRatio; uniform float uLayer; uniform float uHand;
+uniform float uPixelRatio; uniform float uLayer; uniform float uHand; uniform float uDensity;
 varying vec3 vColor; varying float vAlpha;
 void main() {
   vec3 p = mix(aFrom, aTo, uMix);
@@ -31,6 +31,7 @@ void main() {
   float above = step(uLayer, p.y);
   float band = 1.0 - smoothstep(0.0, 0.08, abs(p.y - uLayer));
   vAlpha = mix(1.0, mix(1.0, 0.28, above) + band * 0.9, uHand);
+  vAlpha *= 1.0 - smoothstep(uDensity, uDensity + 0.1, aSeed);
   vec4 mv = modelViewMatrix * vec4(p, 1.0);
   gl_Position = projectionMatrix * mv;
   gl_PointSize = uSize * uPixelRatio * (0.25 + 0.75 * sqrt(luminance)) * (0.8 + 0.2 * fract(aSeed * 7.31)) / -mv.z;
@@ -49,7 +50,7 @@ function gaussian() {
 }
 
 function Cloud({ count, wrap, labels }: { count: number; wrap: React.RefObject<HTMLDivElement>; labels: React.MutableRefObject<(HTMLSpanElement | null)[]> }) {
-  const shapes = useMemo(() => buildShapes(count), [count]);
+  const shapes = useMemo(() => [...buildShapes(count), closingNameShape(count)], [count]);
   const outer = useRef<THREE.Group>(null);
   const inner = useRef<THREE.Group>(null);
   const points = useRef<THREE.Points>(null);
@@ -86,14 +87,14 @@ function Cloud({ count, wrap, labels }: { count: number; wrap: React.RefObject<H
         blending: THREE.AdditiveBlending,
         uniforms: {
           uMix: { value: 0 }, uSigma: { value: 0 }, uTime: { value: 0 }, uSize: { value: 28 },
-          uPixelRatio: { value: Math.min(window.devicePixelRatio, 1.75) }, uLayer: { value: 0 }, uHand: { value: 0 },
+          uPixelRatio: { value: Math.min(window.devicePixelRatio, 1.75) }, uLayer: { value: 0 }, uHand: { value: 0 }, uDensity: { value: 1 },
         },
       }),
     [],
   );
 
   const upload = (k: number) => {
-    const to = Math.min(k + 1, CHAPTER_COUNT - 1);
+    const to = Math.min(k + 1, CHAPTER_COUNT);
     const set = (name: string, src: Float32Array) => {
       const a = geometry.getAttribute(name) as THREE.BufferAttribute;
       (a.array as Float32Array).set(src);
@@ -123,7 +124,8 @@ function Cloud({ count, wrap, labels }: { count: number; wrap: React.RefObject<H
       if (!alive) return;
       const fresh = nameShape(count);
       shapes[7] = fresh;
-      if (pair.current === 6) upload(6);
+      shapes[8] = closingNameShape(count);
+      pair.current = -1;
     }).catch(() => {});
     return () => { alive = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -139,13 +141,16 @@ function Cloud({ count, wrap, labels }: { count: number; wrap: React.RefObject<H
   }, [geometry, material]);
 
   useFrame((state, delta) => {
-    if (document.hidden || signal.fade >= 1) return;
+    if (document.hidden) return;
     const dt = Math.min(delta, 0.05);
     const s = computeState(signal.P);
-    if (s.k !== pair.current) upload(s.k);
+    const closing = closingState(signal.fade);
+    const k = signal.fade > 0 ? CHAPTER_COUNT - 1 : s.k;
+    if (k !== pair.current) upload(k);
     const u = material.uniforms;
-    u.uMix.value = s.mix;
-    u.uSigma.value = s.sigma;
+    u.uMix.value = signal.fade > 0 ? closing.mix : s.mix;
+    u.uSigma.value = signal.fade > 0 ? closing.sigma : s.sigma;
+    u.uDensity.value = closing.density;
     u.uTime.value += dt;
     u.uHand.value = weightOf(2, s);
     u.uLayer.value = -1.9 + ((u.uTime.value * PRINT_SPEED) % 4.2);
@@ -176,7 +181,7 @@ function Cloud({ count, wrap, labels }: { count: number; wrap: React.RefObject<H
       o.scale.setScalar(sc + (fit.scale - sc) * xray);
     }
 
-    if (wrap.current) wrap.current.style.opacity = String(1 - 0.85 * signal.fade);
+    if (wrap.current) wrap.current.style.opacity = String(closing.opacity);
 
     // Project annotation anchors to screen space.
     if (points.current) {
@@ -223,21 +228,17 @@ export default function ParticleField({ onFail }: { onFail: () => void }) {
   const wrap = useRef<HTMLDivElement>(null);
   const labels = useRef<(HTMLSpanElement | null)[]>([]);
   const count = useMemo(particleCount, []);
-  const inStory = useInStory();
   const [visible, setVisible] = useState(() => !document.hidden);
   useEffect(() => {
     const onVisibility = () => setVisible(!document.hidden);
     document.addEventListener("visibilitychange", onVisibility);
     return () => document.removeEventListener("visibilitychange", onVisibility);
   }, []);
-  useEffect(() => {
-    if (!inStory && wrap.current) wrap.current.style.opacity = "0.15";
-  }, [inStory]);
   return (
     <div ref={wrap} aria-hidden className="pointer-events-none fixed inset-0 z-0" data-scene-ready>
       <GLBoundary onFail={onFail}>
         <Canvas
-          frameloop={inStory && visible ? "always" : "demand"}
+          frameloop={visible ? "always" : "demand"}
           dpr={[1, 1.75]}
           camera={{ position: [0, 0, 6], fov: 45 }}
           gl={{ antialias: false, alpha: true, powerPreference: "high-performance" }}

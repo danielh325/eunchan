@@ -2,36 +2,67 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import AssetImage from "@/components/AssetImage";
 
-import img1 from "@/assets/gallery/chi-poster.jpeg";
-import img2 from "@/assets/gallery/chi-booth.jpeg";
-import img3 from "@/assets/gallery/hand-prosthetic.jpeg";
-import img4 from "@/assets/gallery/orthosis-suite.png";
-import img5 from "@/assets/gallery/cast.png";
-import img6 from "@/assets/gallery/finger-splints.png";
-import img7 from "@/assets/gallery/wrist-brace-brown.png";
-import img8 from "@/assets/gallery/prosthetic-hand-tan.png";
-import img9 from "@/assets/gallery/thumb-splint.png";
-import img10 from "@/assets/gallery/green-splint.png";
-import img11 from "@/assets/gallery/yellow-voronoi-brace.jpeg";
-import img12 from "@/assets/gallery/fitting-patient.jpeg";
-import img13 from "@/assets/gallery/printing-makerbot.jpeg";
-import img14 from "@/assets/gallery/slicer-preview.jpeg";
-import img15 from "@/assets/gallery/fitting-closeup.png";
-import img16 from "@/assets/gallery/cad-housing.png";
-import img17 from "@/assets/gallery/cad-hand-mesh.png";
-import img18 from "@/assets/gallery/5km-run-poster.png";
-import img19 from "@/assets/gallery/hospital-scan.png";
-import img20 from "@/assets/gallery/christmas-concert.jpg";
-import img21 from "@/assets/gallery/ethiopia-computer-lab.jpg";
-import img22 from "@/assets/gallery/ethiopia-classroom.jpg";
-import img23 from "@/assets/gallery/violin-solo.jpg";
-import img24 from "@/assets/gallery/piano-performance.jpg";
-import img25 from "@/assets/gallery/ethiopia-team.jpg";
-import img26 from "@/assets/gallery/childhood-portrait.png";
-import img27 from "@/assets/gallery/vr-workshop.jpg";
-import img28 from "@/assets/gallery/mural-painting.jpg";
-import img29 from "@/assets/gallery/vex-robot.jpeg";
+import img1Asset from "@/assets/gallery/chi-poster-jpeg.webp.asset.json";
+import img2Asset from "@/assets/gallery/chi-booth-jpeg.webp.asset.json";
+import img3Asset from "@/assets/gallery/hand-prosthetic-jpeg.webp.asset.json";
+import img4Asset from "@/assets/gallery/orthosis-suite-png.webp.asset.json";
+import img5Asset from "@/assets/gallery/cast-png.webp.asset.json";
+import img6Asset from "@/assets/gallery/finger-splints-png.webp.asset.json";
+import img7Asset from "@/assets/gallery/wrist-brace-brown-png.webp.asset.json";
+import img8Asset from "@/assets/gallery/prosthetic-hand-tan-png.webp.asset.json";
+import img9Asset from "@/assets/gallery/thumb-splint-png.webp.asset.json";
+import img10Asset from "@/assets/gallery/green-splint-png.webp.asset.json";
+import img11Asset from "@/assets/gallery/yellow-voronoi-brace-jpeg.webp.asset.json";
+import img12Asset from "@/assets/gallery/fitting-patient-jpeg.webp.asset.json";
+import img13Asset from "@/assets/gallery/printing-makerbot-jpeg.webp.asset.json";
+import img14Asset from "@/assets/gallery/slicer-preview-jpeg.webp.asset.json";
+import img15Asset from "@/assets/gallery/fitting-closeup-png.webp.asset.json";
+import img16Asset from "@/assets/gallery/cad-housing-png.webp.asset.json";
+import img17Asset from "@/assets/gallery/cad-hand-mesh-png.webp.asset.json";
+import img18Asset from "@/assets/gallery/5km-run-poster-png.webp.asset.json";
+import img19Asset from "@/assets/gallery/hospital-scan-png.webp.asset.json";
+import img20Asset from "@/assets/gallery/christmas-concert-jpg.webp.asset.json";
+import img21Asset from "@/assets/gallery/ethiopia-computer-lab-jpg.webp.asset.json";
+import img22Asset from "@/assets/gallery/ethiopia-classroom-jpg.webp.asset.json";
+import img23Asset from "@/assets/gallery/violin-solo-jpg.webp.asset.json";
+import img24Asset from "@/assets/gallery/piano-performance-jpg.webp.asset.json";
+import img25Asset from "@/assets/gallery/ethiopia-team-jpg.webp.asset.json";
+import img26Asset from "@/assets/gallery/childhood-portrait-png.webp.asset.json";
+import img27Asset from "@/assets/gallery/vr-workshop-jpg.webp.asset.json";
+import img28Asset from "@/assets/gallery/mural-painting-jpg.webp.asset.json";
+import img29Asset from "@/assets/gallery/vex-robot-jpeg.webp.asset.json";
+
+const img1 = img1Asset.url;
+const img2 = img2Asset.url;
+const img3 = img3Asset.url;
+const img4 = img4Asset.url;
+const img5 = img5Asset.url;
+const img6 = img6Asset.url;
+const img7 = img7Asset.url;
+const img8 = img8Asset.url;
+const img9 = img9Asset.url;
+const img10 = img10Asset.url;
+const img11 = img11Asset.url;
+const img12 = img12Asset.url;
+const img13 = img13Asset.url;
+const img14 = img14Asset.url;
+const img15 = img15Asset.url;
+const img16 = img16Asset.url;
+const img17 = img17Asset.url;
+const img18 = img18Asset.url;
+const img19 = img19Asset.url;
+const img20 = img20Asset.url;
+const img21 = img21Asset.url;
+const img22 = img22Asset.url;
+const img23 = img23Asset.url;
+const img24 = img24Asset.url;
+const img25 = img25Asset.url;
+const img26 = img26Asset.url;
+const img27 = img27Asset.url;
+const img28 = img28Asset.url;
+const img29 = img29Asset.url;
 
 type Photo = { src: string; caption: string; category: string };
 
@@ -116,10 +147,11 @@ const GallerySection = () => {
             transition={{ duration: 0.35, delay: (i % 6) * 0.04 }}
             className="group relative mb-4 block w-full overflow-hidden rounded-md border border-border/50 break-inside-avoid"
           >
-            <img
+            <AssetImage
               src={p.src}
               alt={p.caption}
               loading="lazy"
+              sizes="(min-width: 1180px) 356px, (min-width: 1024px) calc((100vw - 112px) / 3), (min-width: 640px) calc((100vw - 96px) / 2), calc(100vw - 40px)"
               className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105"
             />
             <div className="pointer-events-none absolute inset-0 flex items-end bg-gradient-to-t from-background/85 via-background/0 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100">
@@ -182,9 +214,11 @@ const GallerySection = () => {
               className="max-w-5xl max-h-[85vh] flex flex-col items-center gap-3"
               onClick={(e) => e.stopPropagation()}
             >
-              <img
+              <AssetImage
                 src={filtered[open].src}
                 alt={filtered[open].caption}
+                sizes="(min-width: 1056px) 1024px, calc(100vw - 32px)"
+                loading="eager"
                 className="max-h-[78vh] w-auto rounded-md object-contain"
               />
               <figcaption className="text-base text-muted-foreground text-center">

@@ -47,6 +47,17 @@ describe("résumé-backed chapter metrics", () => {
       expect(honors.filter((h) => h.includes(award))).toHaveLength(1);
     }
   });
+  it("removes only the Rice 360 award while preserving conference venue mentions", () => {
+    expect(content.awards.some((award) => award.title === "Presenter, Innovation for Healthcare Access")).toBe(false);
+    expect(content.projects.find((project) => project.title === "BiRAT DICOM / PACS pipeline")?.result).toContain("Rice Innovation for Healthcare Access 2025");
+  });
+  it("assigns the verified marks and retains the four unverified fallbacks", () => {
+    expect(content.awards.filter((award) => !award.logo).map((award) => award.title)).toEqual([
+      "Young Planet Leader", "IRIS NextGen Scholar", "ISSEA STEAM Tournament Silver Medal",
+    ]);
+    expect(content.programs.filter((program) => !program.logo).map((program) => program.title)).toEqual(["Awareness 360 Fellowship"]);
+    expect(content.awards.find((award) => award.title === "AISA Award for Excellence")?.logo).toBe(content.awards.find((award) => award.title.includes("Connie Buford"))?.logo);
+  });
   it("keeps all eight chapter timesteps in the requested order", () => {
     expect(chapters.map((c) => c.id)).toEqual(["noise", "origins", "hands", "lungs", "genome", "uncertainty", "mouse", "signal"]);
     expect(chapters.map((c) => c.t)).toEqual([1000, 860, 715, 570, 430, 285, 140, 0]);

@@ -1,38 +1,90 @@
-import logo3dcure from "@/assets/logos/3dcure.png";
-import logoAhri from "@/assets/logos/ahri.png";
-import logoAsan from "@/assets/logos/asan.png";
-import logoChi from "@/assets/logos/chi.png";
-import logoDevelopersEthiopia from "@/assets/logos/developers-ethiopia.png";
-import logoDuke from "@/assets/logos/duke.png";
-import logoDukeCvit from "@/assets/logos/duke-cvit.png";
-import logoDukeMems from "@/assets/logos/duke-mems.png";
-import logoIcsAddis from "@/assets/logos/ics-addis.png";
-import logoIllumina from "@/assets/logos/illumina-health-lab.png";
-import logoIstTanganyika from "@/assets/logos/ist-tanganyika.png";
-import logoMcn from "@/assets/logos/mcn.png";
-import logoMitCriticalData from "@/assets/logos/mit-critical-data.png";
-import logoMoonshot from "@/assets/logos/moonshot.png";
-import logoStanfordMedicine from "@/assets/logos/stanford-medicine.png";
-import logoTra from "@/assets/logos/tra.png";
-import logoWolfram from "@/assets/logos/wolfram.png";
-import logoWolframSummer from "@/assets/logos/wolfram-summer.png";
-import imgHand from "@/assets/gallery/hand-prosthetic.jpeg";
-import imgFitting from "@/assets/gallery/fitting-patient.jpeg";
-import imgVoronoi from "@/assets/gallery/yellow-voronoi-brace.jpeg";
-import project3dcure from "@/assets/project-3dcure.jpg";
-import projectWolfram from "@/assets/project-wolfram.png";
-import projectStanford from "@/assets/project-stanford.png";
-import projectSpringmass from "@/assets/project-springmass.jpg";
-import projectEataway from "@/assets/project-eataway.jpg";
-import profilePhoto from "@/assets/profile-photo.jpeg";
-import paperTbLora from "@/assets/paper-tb-lora-page1.png";
-import paperKspace from "@/assets/paper-kspace-page1.png";
-import paperMixstyle from "@/assets/paper-mixstyle-page1.png";
-import paperWolframHand from "@/assets/paper-wolfram-hand-page1.png";
-import paperWolframFem from "@/assets/paper-wolfram-fem-page1.png";
-import kairosInsights from "@/assets/kairos-insights.png";
-import kairosFamily from "@/assets/kairos-family.png";
-import kairosArchitecture from "@/assets/kairos-architecture.png";
+import logo3dcureAsset from "@/assets/logos/3dcure-png.webp.asset.json";
+import logoAhriAsset from "@/assets/logos/ahri-png.webp.asset.json";
+import logoAsanAsset from "@/assets/logos/asan-png.webp.asset.json";
+import logoChiAsset from "@/assets/logos/chi-png.webp.asset.json";
+import logoDevelopersEthiopiaAsset from "@/assets/logos/developers-ethiopia-png.webp.asset.json";
+import logoDukeAsset from "@/assets/logos/duke-png.webp.asset.json";
+import logoDukeCvitAsset from "@/assets/logos/duke-cvit-png.webp.asset.json";
+import logoDukeMemsAsset from "@/assets/logos/duke-mems-png.webp.asset.json";
+import logoIcsAddisAsset from "@/assets/logos/ics-addis-png.webp.asset.json";
+import logoIlluminaAsset from "@/assets/logos/illumina-health-lab-png.webp.asset.json";
+import logoIstTanganyikaAsset from "@/assets/logos/ist-tanganyika-png.webp.asset.json";
+import logoMcnAsset from "@/assets/logos/mcn-png.webp.asset.json";
+import logoMitCriticalDataAsset from "@/assets/logos/mit-critical-data-png.webp.asset.json";
+import logoMoonshotAsset from "@/assets/logos/moonshot-png.webp.asset.json";
+import logoStanfordMedicineAsset from "@/assets/logos/stanford-medicine-png.webp.asset.json";
+import logoTraAsset from "@/assets/logos/tra-png.webp.asset.json";
+import logoWolframAsset from "@/assets/logos/wolfram-png.webp.asset.json";
+import logoWolframSummerAsset from "@/assets/logos/wolfram-summer-png.webp.asset.json";
+import imgHandAsset from "@/assets/gallery/hand-prosthetic-jpeg.webp.asset.json";
+import imgFittingAsset from "@/assets/gallery/fitting-patient-jpeg.webp.asset.json";
+import imgVoronoiAsset from "@/assets/gallery/yellow-voronoi-brace-jpeg.webp.asset.json";
+import project3dcureAsset from "@/assets/project-3dcure-jpg.webp.asset.json";
+import projectWolframAsset from "@/assets/project-wolfram-png.webp.asset.json";
+import projectStanfordAsset from "@/assets/project-stanford-png.webp.asset.json";
+import projectSpringmassAsset from "@/assets/project-springmass-jpg.webp.asset.json";
+import projectEatawayAsset from "@/assets/project-eataway-jpg.webp.asset.json";
+import profilePhotoAsset from "@/assets/profile-photo-jpeg.webp.asset.json";
+import paperTbLoraAsset from "@/assets/paper-tb-lora-page1-png.webp.asset.json";
+import paperKspaceAsset from "@/assets/paper-kspace-page1-png.webp.asset.json";
+import paperMixstyleAsset from "@/assets/paper-mixstyle-page1-png.webp.asset.json";
+import paperWolframHandAsset from "@/assets/paper-wolfram-hand-page1-png.webp.asset.json";
+import paperWolframFemAsset from "@/assets/paper-wolfram-fem-page1-png.webp.asset.json";
+import kairosInsightsAsset from "@/assets/kairos-insights-png.webp.asset.json";
+import kairosFamilyAsset from "@/assets/kairos-family-png.webp.asset.json";
+import kairosArchitectureAsset from "@/assets/kairos-architecture-png.webp.asset.json";
+import logoDiana from "@/assets/logos/diana.webp.asset.json";
+import logoRsna from "@/assets/logos/rsna.webp.asset.json";
+import logoConrad from "@/assets/logos/conrad.webp.asset.json";
+import logoAisa from "@/assets/logos/aisa.webp.asset.json";
+import logoDiamond from "@/assets/logos/diamond.webp.asset.json";
+import logoWorldskills from "@/assets/logos/worldskills.webp.asset.json";
+import logoLaunchx from "@/assets/logos/launchx.webp.asset.json";
+import logoEngineeringOlympiad from "@/assets/logos/engineering-olympiad.webp.asset.json";
+import logoMiccai from "@/assets/logos/miccai.webp.asset.json";
+import logoStanford from "@/assets/logos/stanford.webp.asset.json";
+import logoStanfordAimi from "@/assets/logos/stanford-aimi.webp.asset.json";
+import logoNeuromatch from "@/assets/logos/neuromatch.webp.asset.json";
+import logoJhu from "@/assets/logos/jhu.webp.asset.json";
+import logoMatsuo from "@/assets/logos/matsuo.webp.asset.json";
+import logoRoote from "@/assets/logos/roote.webp.asset.json";
+import logoRevisionVillage from "@/assets/logos/revision-village.webp.asset.json";
+
+const logo3dcure = logo3dcureAsset.url;
+const logoAhri = logoAhriAsset.url;
+const logoAsan = logoAsanAsset.url;
+const logoChi = logoChiAsset.url;
+const logoDevelopersEthiopia = logoDevelopersEthiopiaAsset.url;
+const logoDuke = logoDukeAsset.url;
+const logoDukeCvit = logoDukeCvitAsset.url;
+const logoDukeMems = logoDukeMemsAsset.url;
+const logoIcsAddis = logoIcsAddisAsset.url;
+const logoIllumina = logoIlluminaAsset.url;
+const logoIstTanganyika = logoIstTanganyikaAsset.url;
+const logoMcn = logoMcnAsset.url;
+const logoMitCriticalData = logoMitCriticalDataAsset.url;
+const logoMoonshot = logoMoonshotAsset.url;
+const logoStanfordMedicine = logoStanfordMedicineAsset.url;
+const logoTra = logoTraAsset.url;
+const logoWolfram = logoWolframAsset.url;
+const logoWolframSummer = logoWolframSummerAsset.url;
+const imgHand = imgHandAsset.url;
+const imgFitting = imgFittingAsset.url;
+const imgVoronoi = imgVoronoiAsset.url;
+const project3dcure = project3dcureAsset.url;
+const projectWolfram = projectWolframAsset.url;
+const projectStanford = projectStanfordAsset.url;
+const projectSpringmass = projectSpringmassAsset.url;
+const projectEataway = projectEatawayAsset.url;
+const profilePhoto = profilePhotoAsset.url;
+const paperTbLora = paperTbLoraAsset.url;
+const paperKspace = paperKspaceAsset.url;
+const paperMixstyle = paperMixstyleAsset.url;
+const paperWolframHand = paperWolframHandAsset.url;
+const paperWolframFem = paperWolframFemAsset.url;
+const kairosInsights = kairosInsightsAsset.url;
+const kairosFamily = kairosFamilyAsset.url;
+const kairosArchitecture = kairosArchitectureAsset.url;
 
 export type LinkItem = { label: string; href: string };
 export type Metric = { label: string; value: string };
@@ -321,19 +373,19 @@ export const awards: Honor[] = [
     description: "Duke's merit scholarship for international students. Covers tuition, room, board and fees, plus three funded summers. Nine Karsh scholars were named in the Class of 2030.",
   },
   {
-    year: "2026", title: "Diana Award",
+    year: "2026", title: "Diana Award", logo: logoDiana.url,
     description: "Established in 1999 in memory of Diana, Princess of Wales, to recognise young people for social action and humanitarian work. The 2026 roll of honour named 198 recipients from 44 countries.",
   },
   {
-    year: "2026", title: "RSNA Knee Abnormality Detection AI Challenge", issuer: "RSNA", note: "Top 1% of 6,000+ teams",
+    year: "2026", title: "RSNA Knee Abnormality Detection AI Challenge", issuer: "RSNA", note: "Top 1% of 6,000+ teams", logo: logoRsna.url,
     description: "The Radiological Society of North America's annual medical-imaging machine-learning competition, hosted on Kaggle.",
   },
   {
-    year: "2026", title: "Conrad Challenge Innovator & Finalist", note: "Health & Nutrition (Conrad)",
+    year: "2026", title: "Conrad Challenge Innovator & Finalist", note: "Health & Nutrition (Conrad)", logo: logoConrad.url,
     description: "Global innovation and entrepreneurship competition for teams aged 13 to 18, run by Space Center Houston. Finalists are the judges' top teams in each category, invited to pitch at the Innovation Summit at Space Center Houston.",
   },
   {
-    year: "2026", title: "AISA Award for Excellence", issuer: "Association of International Schools in Africa",
+    year: "2026", title: "AISA Award for Excellence", issuer: "Association of International Schools in Africa", logo: logoAisa.url,
     description: "Given by the Association of International Schools in Africa to a final-year student for academic achievement, leadership, integrity and service.",
   },
   {
@@ -341,30 +393,29 @@ export const awards: Honor[] = [
     description: "Youth programme of the nonprofit Heal The Planet that features young environmental leaders.",
   },
   {
-    year: "2026", title: "AISA Connie Buford Community Engagement Student Leader Award", issuer: "AISA", note: "$1,500 grant",
+    year: "2026", title: "AISA Connie Buford Community Engagement Student Leader Award", issuer: "AISA", note: "$1,500 grant", logo: logoAisa.url,
     description: "AISA's award for outstanding service-learning leadership, with a US$1,500 project grant.",
   },
   {
-    year: "2026", title: "Diamond Challenge Semi-Finalist",
+    year: "2026", title: "Diamond Challenge Semi-Finalist", logo: logoDiamond.url,
     description: "University of Delaware Horn Entrepreneurship's global high-school entrepreneurship competition, with $100,000 in annual awards. More than 7,400 teams from 137 countries have taken part.",
   },
   {
-    year: "2026", title: "UNESCO BeChangeMaker Top 30",
+    year: "2026", title: "UNESCO BeChangeMaker Top 30", logo: logoWorldskills.url,
     description: "Social-entrepreneurship accelerator run by WorldSkills and the HP Foundation, supported by UNESCO-UNEVOC. 30 teams were selected from 700 applications across 77 countries in 2026.",
   },
   {
-    year: "2026", title: "LaunchX AwardX 3rd Place",
+    year: "2026", title: "LaunchX AwardX 3rd Place", logo: logoLaunchx.url,
     description: "Pitch competition run by LaunchX, the entrepreneurship programme that began at MIT in 2012.",
   },
   {
-    year: "2025", title: "International Engineering Olympiad Gold Distinction", note: "Represented Ethiopia",
+    year: "2025", title: "International Engineering Olympiad Gold Distinction", note: "Represented Ethiopia", logo: logoEngineeringOlympiad.url,
     description: "Online individual engineering exam for high-school students, with gold, silver and bronze medals.",
   },
   {
     year: "2025", title: "IRIS NextGen Scholar", note: "1 of 10 global full-scholarship recipients",
     description: "Indigo Research scholarship funding six weeks of professor-mentored research toward a paper.",
   },
-  { year: "2025", title: "Presenter, Innovation for Healthcare Access", issuer: "Rice 360" },
   {
     year: "2024–25", title: "ISSEA STEAM Tournament Silver Medal", note: "MVP 2024 & 2025 · team captain",
     description: "Annual STEAM championship of the eight-school International Schools of Southern and Eastern Africa conference.",
@@ -374,18 +425,18 @@ export const honors: string[] = awards.map((a) => [a.year, a.title, a.issuer, a.
 export type Program = { title: string; issuer?: string; year: number; description?: string; logo?: string };
 export const programs: Program[] = [
   {
-    title: "RISE-MICCAI Publication Accelerator", issuer: "MICCAI Society", year: 2026,
+    title: "RISE-MICCAI Publication Accelerator", issuer: "MICCAI Society", year: 2026, logo: logoMiccai.url,
     description: "MICCAI Society network, founded in 2020, supporting researchers from underrepresented regions.",
   },
-  { title: "Probability for AI", issuer: "Stanford", year: 2026 },
+  { title: "Probability for AI", issuer: "Stanford", year: 2026, logo: logoStanford.url },
   { title: "VC Foundations Workshop", issuer: "Duke I&E", year: 2026, logo: logoDuke },
-  { title: "Neuromatch Deep Learning", year: 2026 },
-  { title: "Stanford AIMI Symposium Participant", year: 2026 },
-  { title: "JHU Global Health Leaders Conference Delegate", year: 2026 },
-  { title: "GCI World", issuer: "Matsuo-Iwasawa Lab, U-Tokyo", year: 2026 },
+  { title: "Neuromatch Deep Learning", year: 2026, logo: logoNeuromatch.url },
+  { title: "Stanford AIMI Symposium Participant", year: 2026, logo: logoStanfordAimi.url },
+  { title: "JHU Global Health Leaders Conference Delegate", year: 2026, logo: logoJhu.url },
+  { title: "GCI World", issuer: "Matsuo-Iwasawa Lab, U-Tokyo", year: 2026, logo: logoMatsuo.url },
   { title: "Awareness 360 Fellowship", year: 2026 },
-  { title: "Roote RF9 Fellowship", year: 2026 },
-  { title: "Revision Village Advisory Panel", year: 2026 },
+  { title: "Roote RF9 Fellowship", year: 2026, logo: logoRoote.url },
+  { title: "Revision Village Advisory Panel", year: 2026, logo: logoRevisionVillage.url },
   { title: "Wolfram Technology Conference Presenter", year: 2025, logo: logoWolfram },
 ];
 export type HeroAction = LinkItem & { primary: boolean };

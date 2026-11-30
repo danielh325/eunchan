@@ -16,3 +16,6 @@
 - Keep hero CTAs in a typed two-action list and render social links separately, so contact additions cannot crowd the primary actions.
 - Keep the hero sticky within its existing chapter span so removing ancillary content does not introduce an empty scroll interval or change particle timing.
 - The shared footer derives page navigation, contacts and hero metrics from central content so all routes expose consistent information.
+- Raster assets use CDN-hosted WebP pointers and generated intrinsic-size/srcset metadata; AssetImage reserves dimensions and prioritizes only images visible on mount to keep initial downloads small.
+- Keep content routes and their gallery/research views lazy-loaded while the home route stays eager, so unrelated route code does not block the opening.
+- Closing particle density and interpolation are governed by the pure shared schedule; WebGL uses shader thinning and lite mode uses a static sparse-name crossfade, never CPU particle loops per frame.

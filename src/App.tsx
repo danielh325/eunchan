@@ -3,12 +3,13 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { lazy, Suspense } from "react";
 import Index from "./pages/Index";
-import Cv from "./pages/Cv";
-import NotFound from "./pages/NotFound";
 import { LiteProvider } from "./components/signal/lite";
 import SiteLayout from "./components/signal/SiteLayout";
-import ContentPage from "./pages/ContentPage";
+const Cv = lazy(() => import("./pages/Cv"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const ContentPage = lazy(() => import("./pages/ContentPage"));
 
 const queryClient = new QueryClient();
 
@@ -19,6 +20,7 @@ const App = () => (
         <Toaster />
         <Sonner theme="dark" />
         <BrowserRouter>
+          <Suspense fallback={<div className="min-h-screen bg-background" aria-busy="true" />}>
           <Routes>
             <Route element={<SiteLayout />}>
             <Route path="/" element={<Index />} />
@@ -32,6 +34,7 @@ const App = () => (
             <Route path="*" element={<NotFound />} />
             </Route>
           </Routes>
+          </Suspense>
         </BrowserRouter>
       </TooltipProvider>
     </LiteProvider>

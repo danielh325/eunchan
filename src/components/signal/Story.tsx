@@ -3,6 +3,7 @@ import { chapters, site, ui, type Chapter } from "@/data/content";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import Hero from "./Hero";
+import AssetImage from "@/components/AssetImage";
 import { useCopyEmail } from "./useCopyEmail";
 
 export function ContactRow({ primaryWork = false }: { primaryWork?: boolean }) {
@@ -52,7 +53,7 @@ function ChapterPanel({ c, k }: { c: Chapter; k: number }) {
               {c.thumbs && (
                 <div className="mt-5 flex gap-2">
                   {c.thumbs.map((t, i) => (
-                    <img key={t.alt} src={t.src} alt={t.alt} loading="lazy" className={`rounded-md border border-border/60 object-cover ${i === 0 ? "h-20 w-28 md:h-28 md:w-40" : "h-20 w-16 md:h-28 md:w-24"}`} />
+                    <AssetImage key={t.alt} src={t.src} alt={t.alt} loading="lazy" sizes={i === 0 ? "(min-width: 768px) 160px, 112px" : "(min-width: 768px) 96px, 64px"} className={`rounded-md border border-border/60 object-cover ${i === 0 ? "h-20 w-28 md:h-28 md:w-40" : "h-20 w-16 md:h-28 md:w-24"}`} />
                   ))}
                 </div>
               )}

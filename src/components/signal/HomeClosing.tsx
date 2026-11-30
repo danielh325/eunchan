@@ -5,17 +5,18 @@ import ExploreArt from "./ExploreArt";
 import { RecordHeading, Toolkit } from "./RecordSections";
 import { ContactRow } from "./Story";
 import SiteFooter from "./SiteFooter";
+import AssetImage from "@/components/AssetImage";
 
 const exploreIcons = { work: Briefcase, research: Microscope, projects: Boxes, awards: Award, gallery: Images };
 
 export default function HomeClosing() {
   return (
     <>
-      <div className="relative mx-auto max-w-[1180px] px-5 md:px-10">
+      <div id="closing" className="hero-scrim relative mx-auto max-w-[1180px] px-5 md:px-10">
         <section className="record-section border-t border-border">
           <RecordHeading kicker={site.name} title={ui.about} />
           <div className="mt-5 flex items-start gap-5">
-            <img src={site.profilePhoto} alt={site.name} loading="lazy" className="hidden h-28 w-24 shrink-0 rounded-md object-cover object-top sm:block" />
+            <AssetImage src={site.profilePhoto} alt={site.name} loading="lazy" sizes="96px" className="hidden h-28 w-24 shrink-0 rounded-md object-cover object-top sm:block" />
             <p className="max-w-3xl text-lg leading-relaxed text-muted-foreground">{about}</p>
           </div>
           <div className="mt-7"><ContactRow /></div>

@@ -3,6 +3,7 @@ import { presentations, projects, publications, ui, toBibtex, type Publication }
 import { copyText } from "./useCopyEmail";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import AssetImage from "@/components/AssetImage";
 
 const chip = "rounded-sm border border-border px-2 py-1 font-mono text-sm text-muted-foreground";
 
@@ -27,10 +28,11 @@ function PublicationSheet({ publication }: { publication: Publication }) {
   const sheet = (
     <div className="aspect-[3/4] w-full overflow-hidden rounded-sm border border-border bg-primary-foreground shadow-lg transition-transform duration-150 group-hover:-translate-y-1 motion-reduce:transition-none motion-reduce:group-hover:transform-none">
       {publication.image ? (
-        <img
+        <AssetImage
           src={publication.image}
           alt={`${ui.firstPage} ${publication.title}`}
           loading="lazy"
+          sizes="(min-width: 768px) 240px, 300px"
           className="h-full w-full object-cover object-top"
         />
       ) : (
@@ -56,9 +58,11 @@ function PublicationSheet({ publication }: { publication: Publication }) {
       <DialogContent className="max-h-[94svh] w-[calc(100vw-2rem)] max-w-4xl overflow-y-auto border-border bg-elevated p-4 md:p-6">
         <DialogTitle className="pr-8 text-lg leading-snug">{publication.title}</DialogTitle>
         <DialogDescription className="sr-only">{`${ui.firstPage} ${publication.title}`}</DialogDescription>
-        <img
+        <AssetImage
           src={publication.image}
           alt={`${ui.firstPage} ${publication.title}`}
+          sizes="(min-width: 900px) 850px, calc(100vw - 64px)"
+          loading="eager"
           className="mx-auto max-h-[78svh] w-auto max-w-full object-contain"
         />
       </DialogContent>
@@ -132,7 +136,7 @@ export function Projects() {
       <div className="grid items-start gap-5 md:grid-cols-2">
         {projects.map((project) => (
           <article key={project.title} className={`overflow-hidden rounded-xl border border-border bg-card ${project.images ? "md:col-span-2" : ""}`}>
-            {project.image && <img src={project.image} alt={project.imageAlt ?? `${project.title} project image`} loading="lazy" className="h-48 w-full object-cover" />}
+            {project.image && <AssetImage src={project.image} alt={project.imageAlt ?? `${project.title} project image`} loading="lazy" sizes="(min-width: 768px) 540px, calc(100vw - 40px)" className="h-48 w-full object-cover" />}
             <div className="p-5 md:p-6">
               <p className="font-mono text-sm uppercase tracking-[0.15em] text-amber">{project.tag}</p>
               <h3 className="mt-2 text-3xl">{project.title}</h3>
@@ -149,10 +153,11 @@ export function Projects() {
                 <div className="mx-auto mt-7 grid max-w-3xl grid-cols-2 gap-3 md:gap-6">
                   {project.images.map((image, index) => (
                     <div key={image} className="rounded-[24px] border border-border bg-elevated p-1.5 shadow-lg md:rounded-[32px] md:p-2">
-                      <img
+                      <AssetImage
                         src={image}
                         alt={project.imageAlts?.[index] ?? `${project.title} project image ${index + 1}`}
                         loading="lazy"
+                        sizes="(min-width: 768px) 360px, calc((100vw - 100px) / 2)"
                         className="aspect-[414/900] w-full rounded-[18px] object-contain md:rounded-[24px]"
                       />
                     </div>
@@ -161,7 +166,7 @@ export function Projects() {
               )}
               {project.diagram && (
                 <div className="mt-5 overflow-hidden rounded-lg bg-primary-foreground p-3 md:p-5">
-                  <img src={project.diagram} alt={project.diagramAlt ?? `${project.title} architecture`} loading="lazy" className="h-auto w-full object-contain" />
+                  <AssetImage src={project.diagram} alt={project.diagramAlt ?? `${project.title} architecture`} loading="lazy" sizes="(min-width: 1180px) 1012px, calc(100vw - 120px)" className="h-auto w-full object-contain" />
                 </div>
               )}
               {project.tags.length > 0 && <div className="mt-5 flex flex-wrap gap-1.5">{project.tags.map((tag) => <span key={tag} className={chip}>{tag}</span>)}</div>}

@@ -21,3 +21,9 @@
 - [x] Remove the hero stats strip and keep the hero-to-origins transition continuous.
 - [x] Move stats into a shared three-column footer with page navigation, contact links and existing controls.
 - [x] Run all 48 tests; confirm build OK, continuous hero transition, working footer controls and no overflow across six routes at 390px and desktop.
+
+## Awards, image delivery and closing particles
+- [x] Remove the Rice 360 award only and assign all 16 supplied verified issuer logos, retaining the four unverified fallbacks.
+- [x] Convert every raster asset to CDN-hosted WebP with right-sized preview variants, intrinsic dimensions, visible-image priority, lazy routes and verified one-year immutable media caching; include hashed-asset headers for hosts supporting `_headers`.
+- [x] Dissolve the final story shape into a faint sparse name backdrop through the closing, with matching lite-mode behavior.
+- [x] All 53 tests and build pass; all pages checked at 390px and desktop in WebGL and reduced-motion lite mode, with no broken images or overflow. Full-scroll rendered image bytes: home 264,143 → 59,680; research 2,164,066 → 236,676 (desktop, DPR 1, excluding unopened lightboxes and packed scan data).

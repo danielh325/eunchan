@@ -1,8 +1,8 @@
-import { useEffect, useState } from "react";
-import { buildShapes } from "./shapes";
+import { useEffect, useRef, useState } from "react";
+import { buildShapes, closingNameShape } from "./shapes";
 import { loadSpeckleShapes, SCAN_CHAPTERS } from "./speckle";
-import { CHAPTER_COUNT } from "./schedule";
-import { useActiveChapter, useInStory } from "./store";
+import { CHAPTER_COUNT, closingState } from "./schedule";
+import { signal, useActiveChapter } from "./store";
 
 const N = 900;
 let cache: ReturnType<typeof buildShapes> | null = null;
@@ -12,6 +12,22 @@ export default function StaticShape({ chapter }: { chapter?: number }) {
   const active = useActiveChapter();
   const current = chapter ?? active;
   const [shapes, setShapes] = useState(() => (cache ??= buildShapes(N)));
+  const closingShape = useState(() => closingNameShape(N))[0];
+  const wrap = useRef<HTMLDivElement>(null);
+  const last = useRef<SVGSVGElement>(null);
+  const closing = useRef<SVGSVGElement>(null);
+  useEffect(() => {
+    let frame = 0;
+    const tick = () => {
+      const state = closingState(signal.fade);
+      if (wrap.current) wrap.current.style.opacity = String(state.opacity);
+      if (last.current) last.current.style.opacity = String(current === 7 ? 1 - state.mix : 0);
+      if (closing.current) closing.current.style.opacity = String(state.mix);
+      frame = requestAnimationFrame(tick);
+    };
+    tick();
+    return () => cancelAnimationFrame(frame);
+  }, [current]);
   useEffect(() => {
     let alive = true;
     loadSpeckleShapes(N).then((scans) => {
@@ -25,14 +41,14 @@ export default function StaticShape({ chapter }: { chapter?: number }) {
     });
     return () => { alive = false; };
   }, []);
-  const faded = !useInStory();
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 z-0 transition-opacity duration-700" style={{ opacity: faded ? 0.15 : 1 }}>
+    <div ref={wrap} aria-hidden className="pointer-events-none fixed inset-0 z-0" data-static-scene>
       {Array.from({ length: CHAPTER_COUNT }, (_, k) => (
         <svg
           key={k}
+          ref={k === 7 ? last : undefined}
           viewBox={k === 3 ? "-2.05 -2.05 4.1 4.1" : "-2.8 -2.6 5.6 5.2"}
-          className={k === 3 ? "radiograph-lite absolute transition-opacity duration-700" : "absolute inset-y-0 right-0 h-full w-full md:w-[65%] transition-opacity duration-700"}
+          className={k === 3 ? "radiograph-lite absolute transition-opacity duration-700 motion-reduce:transition-none" : "absolute inset-y-0 right-0 h-full w-full md:w-[65%] transition-opacity duration-700 motion-reduce:transition-none"}
           style={{ opacity: k === current ? 1 : 0 }}
         >
           {k === current || Math.abs(k - current) === 1
@@ -44,6 +60,12 @@ export default function StaticShape({ chapter }: { chapter?: number }) {
             : null}
         </svg>
       ))}
+      <svg ref={closing} viewBox="-2.8 -2.6 5.6 5.2" className="absolute inset-y-0 right-0 h-full w-full md:w-[65%]" opacity="0" data-closing-speckle>
+        {Array.from({ length: Math.round(N * 0.12) }, (_, i) => {
+          const p = closingShape.pos, c = closingShape.col;
+          return <circle key={i} cx={p[i * 3]} cy={-p[i * 3 + 1]} r={0.008 + closingShape.lum[i] * 0.01} fill={`rgb(${c[i * 3] * 255},${c[i * 3 + 1] * 255},${c[i * 3 + 2] * 255})`} opacity={0.85} />;
+        })}
+      </svg>
     </div>
   );
 }

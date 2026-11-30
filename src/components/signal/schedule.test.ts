@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { CHAPTER_COUNT, CHAPTER_TIMESTEPS, computeState, weightOf, particleCountForDevice } from "./schedule";
+import { CHAPTER_COUNT, CHAPTER_TIMESTEPS, computeState, closingState, weightOf, particleCountForDevice } from "./schedule";
 
 describe("diffusion schedule", () => {
   it("has eight chapters with the requested kicker timesteps", () => {
@@ -28,5 +28,16 @@ describe("diffusion schedule", () => {
   it("shape weights always sum to 1", () => {
     const s = computeState(4.8);
     expect(weightOf(4, s) + weightOf(5, s)).toBeCloseTo(1, 6);
+  });
+  it("smoothly dissolves into a persistent faint sparse closing state", () => {
+    expect(closingState(0)).toEqual({ mix: 0, sigma: 0, opacity: 1, density: 1 });
+    const halfway = closingState(0.5);
+    expect(halfway.mix).toBe(0.5);
+    expect(halfway.sigma).toBeCloseTo(0.18);
+    expect(halfway.opacity).toBeCloseTo(0.575);
+    expect(closingState(1).opacity).toBeCloseTo(0.15);
+    expect(closingState(1).density).toBeCloseTo(0.12);
+    expect(closingState(2)).toEqual(closingState(1));
+    expect(closingState(0.001).mix).toBeLessThan(0.00001);
   });
 });
