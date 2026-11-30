@@ -23,7 +23,7 @@ export default function SiteFooter({ next }: SiteFooterProps) {
   ];
 
   return (
-    <footer className="border-t border-border bg-background/85 px-5 py-10 backdrop-blur-xl md:px-10 print:hidden">
+    <footer className={`border-t border-border px-5 py-10 md:px-10 print:hidden ${pathname === "/" ? "hero-scrim" : "bg-background/85 backdrop-blur-xl"}`}>
       <div className="mx-auto max-w-[1100px]">
         {next && <div className="mb-10 border-b border-border pb-6 font-mono text-base"><Link to={next.path} className={link}>{ui.next} {next.title} →</Link></div>}
         <div className="grid grid-cols-1 gap-10 md:grid-cols-[minmax(0,1.5fr)_minmax(0,0.75fr)_minmax(0,1fr)] md:gap-12">

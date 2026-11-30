@@ -1,5 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { ANCHORS, CITIES } from "./shapes";
+import { ANCHORS, CITIES, closingNoiseShape, noiseShape } from "./shapes";
+
+describe("closing cloud", () => {
+  it.each([900, 5000, 12000])("matches every opening particle at count %i", (count) => {
+    const opening = noiseShape(count);
+    const closing = closingNoiseShape(count);
+    expect(closing.pos).toHaveLength(count * 3);
+    expect(closing.pos).toEqual(opening.pos);
+    expect(closing.col).toEqual(opening.col);
+    expect(closing.lum).toEqual(opening.lum);
+  });
+});
 
 describe("origins globe", () => {
   it("includes Tanzania at the Dar es Salaam coordinates among six places", () => {

@@ -35,8 +35,8 @@ export function weightOf(c: number, s: SamplerState) {
   return (c === s.k ? 1 - s.mix : 0) + (c === s.k + 1 ? s.mix : 0);
 }
 
-/** Closing returns to a gently scattered name without changing the eight story chapters. */
+/** Closing returns to the full opening cloud at 65% brightness without changing the story. */
 export function closingState(progress: number) {
   const mix = smooth(clamp01(progress));
-  return { mix, sigma: 0.18 * Math.sin(Math.PI * mix), opacity: 1 - 0.85 * mix, density: 1 - 0.88 * mix };
+  return { mix, sigma: 0.18 * Math.sin(Math.PI * mix), opacity: 1 - 0.35 * mix, density: 1 };
 }

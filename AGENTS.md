@@ -18,4 +18,4 @@
 - The shared footer derives page navigation, contacts and hero metrics from central content so all routes expose consistent information.
 - Raster assets use CDN-hosted WebP pointers and generated intrinsic-size/srcset metadata; AssetImage reserves dimensions and prioritizes only images visible on mount to keep initial downloads small.
 - Keep content routes and their gallery/research views lazy-loaded while the home route stays eager, so unrelated route code does not block the opening.
-- Closing particle density and interpolation are governed by the pure shared schedule; WebGL uses shader thinning and lite mode uses a static sparse-name crossfade, never CPU particle loops per frame.
+- Closing reuses the opening noise target and viewport-fixed scene at full particle density and schedule-controlled brightness; WebGL interpolates in the shader and lite mode crossfades static targets, so scrolling stays reversible without CPU particle loops.

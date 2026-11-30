@@ -238,12 +238,9 @@ export function buildShapes(n: number): Shape[] {
   return [noiseShape(n), globeShape(n), handShape(n), fitRadiograph(xrayShape(n)), helixShape(n), ctShape(n), mouseShape(n), nameShape(n)];
 }
 
-/** A softly dispersed version of the name; density is reduced in the shader, not on the CPU each frame. */
-export function closingNameShape(n: number): Shape {
-  const shape = nameShape(n);
-  const random = mulberry32(19);
-  for (let i = 0; i < shape.pos.length; i++) shape.pos[i] += (random() - 0.5) * 0.3;
-  return shape;
+/** Reuse the opening cloud's exact extent, count, colors and luminance in the closing. */
+export function closingNoiseShape(n: number): Shape {
+  return noiseShape(n);
 }
 
 export const ANCHORS: Anchor[] = [

@@ -27,3 +27,7 @@
 - [x] Convert every raster asset to CDN-hosted WebP with right-sized preview variants, intrinsic dimensions, visible-image priority, lazy routes and verified one-year immutable media caching; include hashed-asset headers for hosts supporting `_headers`.
 - [x] Dissolve the final story shape into a faint sparse name backdrop through the closing, with matching lite-mode behavior.
 - [x] All 53 tests and build pass; all pages checked at 390px and desktop in WebGL and reduced-motion lite mode, with no broken images or overflow. Full-scroll rendered image bytes: home 264,143 → 59,680; research 2,164,066 → 236,676 (desktop, DPR 1, excluding unopened lightboxes and packed scan data).
+
+## Closing backdrop correction
+- [x] Reuse the full opening noise target and point count at 65% opacity with a reversible scroll dissolve.
+- [x] Screenshot-verified the fixed backdrop behind About, Toolkit and the full footer at 1272×868 and 390×844 in WebGL and reduced-motion lite mode; scroll reversal verified, no overflow or runtime errors, all 57 tests and build pass.

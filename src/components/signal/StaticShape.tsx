@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { buildShapes, closingNameShape } from "./shapes";
+import { buildShapes, closingNoiseShape } from "./shapes";
 import { loadSpeckleShapes, SCAN_CHAPTERS } from "./speckle";
 import { CHAPTER_COUNT, closingState } from "./schedule";
 import { signal, useActiveChapter } from "./store";
@@ -12,7 +12,7 @@ export default function StaticShape({ chapter }: { chapter?: number }) {
   const active = useActiveChapter();
   const current = chapter ?? active;
   const [shapes, setShapes] = useState(() => (cache ??= buildShapes(N)));
-  const closingShape = useState(() => closingNameShape(N))[0];
+  const closingShape = useState(() => closingNoiseShape(N))[0];
   const wrap = useRef<HTMLDivElement>(null);
   const last = useRef<SVGSVGElement>(null);
   const closing = useRef<SVGSVGElement>(null);
@@ -61,7 +61,7 @@ export default function StaticShape({ chapter }: { chapter?: number }) {
         </svg>
       ))}
       <svg ref={closing} viewBox="-2.8 -2.6 5.6 5.2" className="absolute inset-y-0 right-0 h-full w-full md:w-[65%]" opacity="0" data-closing-speckle>
-        {Array.from({ length: Math.round(N * 0.12) }, (_, i) => {
+        {Array.from({ length: N }, (_, i) => {
           const p = closingShape.pos, c = closingShape.col;
           return <circle key={i} cx={p[i * 3]} cy={-p[i * 3 + 1]} r={0.008 + closingShape.lum[i] * 0.01} fill={`rgb(${c[i * 3] * 255},${c[i * 3 + 1] * 255},${c[i * 3 + 2] * 255})`} opacity={0.85} />;
         })}

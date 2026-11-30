@@ -1,7 +1,7 @@
 import { Component, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
-import { ANCHORS, buildShapes, nameShape, closingNameShape } from "./shapes";
+import { ANCHORS, buildShapes, nameShape, closingNoiseShape } from "./shapes";
 import { CHAPTER_COUNT, computeState, closingState, weightOf, particleCountForDevice } from "./schedule";
 import { signal } from "./store";
 import { loadSpeckleShapes, SCAN_CHAPTERS, SCAN_SCALE } from "./speckle";
@@ -50,7 +50,7 @@ function gaussian() {
 }
 
 function Cloud({ count, wrap, labels }: { count: number; wrap: React.RefObject<HTMLDivElement>; labels: React.MutableRefObject<(HTMLSpanElement | null)[]> }) {
-  const shapes = useMemo(() => [...buildShapes(count), closingNameShape(count)], [count]);
+  const shapes = useMemo(() => [...buildShapes(count), closingNoiseShape(count)], [count]);
   const outer = useRef<THREE.Group>(null);
   const inner = useRef<THREE.Group>(null);
   const points = useRef<THREE.Points>(null);
@@ -124,7 +124,6 @@ function Cloud({ count, wrap, labels }: { count: number; wrap: React.RefObject<H
       if (!alive) return;
       const fresh = nameShape(count);
       shapes[7] = fresh;
-      shapes[8] = closingNameShape(count);
       pair.current = -1;
     }).catch(() => {});
     return () => { alive = false; };
@@ -156,7 +155,7 @@ function Cloud({ count, wrap, labels }: { count: number; wrap: React.RefObject<H
     u.uLayer.value = -1.9 + ((u.uTime.value * PRINT_SPEED) % 4.2);
 
     // Flat shapes (X-ray, name) settle to face the camera instead of spinning.
-    const flat = Math.min(1, weightOf(3, s) + weightOf(7, s));
+    const flat = Math.min(1, weightOf(3, s) + weightOf(7, s)) * (1 - closing.mix);
     angle.current += AUTO_ROTATE * dt * (1 - flat);
     if (flat > 0) {
       const target = Math.round(angle.current / (Math.PI * 2)) * Math.PI * 2;
