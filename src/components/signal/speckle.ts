@@ -46,7 +46,7 @@ export async function loadSpeckleShapes(count: number): Promise<Shape[] | null> 
   atlas ??= (async () => {
     let bitmap: ImageBitmap | undefined;
     try {
-      const response = await fetch("/speckle-shapes.png");
+      const response = await fetch(`${import.meta.env.BASE_URL}speckle-shapes.png`);
       if (!response.ok) throw new Error("Point cloud unavailable");
       bitmap = await createImageBitmap(await response.blob(), { colorSpaceConversion: "none", premultiplyAlpha: "none" });
       if (bitmap.width !== 200 || bitmap.height !== 480) throw new Error("Invalid point cloud dimensions");
