@@ -1,6 +1,3 @@
-import { useState } from "react";
-import { ChevronDown } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { awards, education, experienceGroups, programs, skills, ui, type WorkItem } from "@/data/content";
 import OrgLogo from "./OrgLogo";
 import { numberSegments } from "./numbers";
@@ -18,8 +15,8 @@ export function Education() {
 }
 
 function TimelineRow({ item, compact }: { item: WorkItem; compact?: boolean }) {
-  const [open, setOpen] = useState(false);
   const current = item.dates.endsWith("Present");
+  const visibleBullets = item.bullets.filter((b) => b.trim() !== item.impact?.trim());
   return <li className={`grid gap-3 border-b border-border last:border-0 md:grid-cols-[170px_minmax(0,1fr)] ${compact ? "py-5" : "py-7"}`}>
     <div className="font-mono text-sm text-muted-foreground"><p>{item.dates}</p>{current && <span className="mt-2 inline-flex items-center gap-2 text-signal"><span className="h-1.5 w-1.5 rounded-full bg-signal" aria-hidden />{ui.current}</span>}</div>
     <div className="min-w-0">
@@ -29,8 +26,7 @@ function TimelineRow({ item, compact }: { item: WorkItem; compact?: boolean }) {
           {(item.location || item.employment || item.pi) && <p className="mt-1 text-muted-foreground">{[item.location, item.employment, item.pi ? `${ui.pi} ${item.pi}` : undefined].filter(Boolean).join(" · ")}</p>}</div>
       </div>
       {item.impact && <p className="mt-3 text-muted-foreground">{item.impact}</p>}
-      {item.bullets.length > 0 && <><Button variant="ghost" size="sm" className="mt-2 px-0 text-signal hover:bg-transparent" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? ui.less : ui.more}<ChevronDown className={open ? "rotate-180" : ""} /></Button>
-        {open && <ul className="mt-2 space-y-2 text-muted-foreground">{item.bullets.map((b) => <li key={b}>{b}</li>)}</ul>}</>}
+      {visibleBullets.length > 0 && <ul className="mt-2 space-y-1.5 leading-relaxed text-muted-foreground">{visibleBullets.map((b) => <li key={b} className="flex gap-2"><span aria-hidden className="shrink-0">–</span><span className="min-w-0">{b}</span></li>)}</ul>}
     </div>
   </li>;
 }
