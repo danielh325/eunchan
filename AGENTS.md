@@ -14,3 +14,5 @@
 - Normalize radiograph framing once after target generation/scan decoding and use a shared pure viewport fit, so depth cannot clip flat scans in either rendering mode.
 - Experience, education, awards and programs use typed grouped records in the central content file; the interactive pages and printable CV share these records to prevent divergent facts.
 - Keep hero CTAs in a typed two-action list and render social links separately, so contact additions cannot crowd the primary actions.
+- Keep the hero sticky within its existing chapter span so removing ancillary content does not introduce an empty scroll interval or change particle timing.
+- The shared footer derives page navigation, contacts and hero metrics from central content so all routes expose consistent information.

@@ -428,4 +428,5 @@ export const ui = {
   copyEmail: "Copy email", liteOn: "Turn lite mode on", liteOff: "Turn lite mode off", textVersion: "Text version (/cv)", howItWorks: "How this works", howItWorksLink: "how this works ↗", textVersionLink: "text version", liteMode: "lite mode",
   exploreKicker: "EXPLORE", exploreTitle: "Where to go next",
   firstPage: "First page of", viewFirstPage: "View first page of",
+  contact: "Contact", googleScholar: "Google Scholar", modeOn: "on", modeOff: "off", copyright: "© 2026 Eunchan Hwang",
 };

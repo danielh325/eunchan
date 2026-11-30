@@ -1,5 +1,5 @@
 import { GraduationCap } from "lucide-react";
-import { chapters, hero, site, ui, type Chapter } from "@/data/content";
+import { chapters, site, ui, type Chapter } from "@/data/content";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import Hero from "./Hero";
@@ -36,8 +36,7 @@ function ChapterPanel({ c, k }: { c: Chapter; k: number }) {
   const isHero = k === 0;
   const isLast = k === chapters.length - 1;
   if (isHero) return <section aria-labelledby="ch-noise" className="relative h-[200svh]">
-    <Hero />
-    <ul className="relative grid gap-6 border-y border-border bg-background px-6 py-8 md:grid-cols-3 md:px-12 lg:px-20">{hero.stats.map((stat) => <li key={stat} className="font-mono text-base text-foreground">{stat}</li>)}</ul>
+    <div className="sticky top-0"><Hero /></div>
   </section>;
   return (
     <section aria-labelledby={`ch-${c.id}`} className="relative h-[200svh]">
