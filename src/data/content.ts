@@ -85,7 +85,7 @@ export const chapters: Chapter[] = [
   },
   {
     id: "hands", name: "Hands", t: 715, kicker: "t = 715 · 3D CURE",
-    heading: "Prosthetics, printed for people who couldn't afford them.",
+    heading: "I print hands and braces for patients who can't afford them.",
     body: [
       "I founded 3D CURE in March 2024 to build 3D-printed prosthetic hands and braces.",
       "The project has served 150+ patients at about 60% lower cost, with MOUs with 5 hospitals and 2 med-tech firms.",
@@ -101,7 +101,7 @@ export const chapters: Chapter[] = [
   },
   {
     id: "lungs", name: "Lungs", t: 570, kicker: "t = 570 · chest X-ray + MRI",
-    heading: "Imaging models evaluated beyond their training data.",
+    heading: "I test my models on hospitals they have never seen.",
     body: [
       "For TB screening, I adapted a frozen RAD-DINO chest X-ray foundation model with LoRA (rank 16, alpha 16) on attention and MLP linear layers.",
       "Leave-one-imaging-modality-out validation, lung-field cropping, random convolutions and Fourier amplitude perturbation address domain shift; F1 reached 0.99 internally, 0.90 on Shenzhen and Montgomery, and 0.83 on the held-out multi-country challenge set.",
@@ -114,7 +114,7 @@ export const chapters: Chapter[] = [
   },
   {
     id: "genome", name: "Genome", t: 430, kicker: "t = 430 · M. tuberculosis",
-    heading: "Reading resistance in the genome.",
+    heading: "Which mutations let tuberculosis survive the drugs?",
     body: [
       "At AHRI, I analyzed about 100 M. tuberculosis isolates and matched variants against the WHO mutation catalogue.",
       "Jaccard-distance K-Modes clustering identified 3 candidate resistance genes: Rv3785, Rv0750 and ppsA.",
@@ -123,7 +123,7 @@ export const chapters: Chapter[] = [
   },
   {
     id: "uncertainty", name: "Uncertainty", t: 285, kicker: "t = 285 · conformal prediction",
-    heading: "Models that raise their hand.",
+    heading: "A CT model should flag its own uncertain cases.",
     body: [
       "At Duke CVIT with Prof. Joseph Lo, I work on domain generalization for CT AI with conformal prediction.",
       "GAN and diffusion counterfactuals probe the race signal in Merlin CT embeddings.",
@@ -132,7 +132,7 @@ export const chapters: Chapter[] = [
   },
   {
     id: "mouse", name: "Mouse", t: 140, kicker: "t = 140 · preclinical imaging",
-    heading: "Before patients, there's the mouse bed.",
+    heading: "I designed and printed the beds that hold the mice still.",
     body: [
       "At Stanford SCI³ with Dr. Frezghi Habte, I developed CT/PET segmentation and presented the work as a WMIC 2026 poster.",
       "I also built DICOM compression and a PACS pipeline for BiRAT, and designed 3D-printed mouse beds for imaging.",
@@ -142,7 +142,7 @@ export const chapters: Chapter[] = [
   },
   {
     id: "signal", name: "Signal", t: 0, kicker: "t = 0 · signal",
-    heading: "From signal to working systems.",
+    heading: "What I've built so far.",
     body: [
       "Two MICCAI 2026 workshop papers evaluate TB screening and MRI quality under domain shift.",
       "3D CURE combines 3D printing and clinical partnerships to deliver prosthetics and braces at lower cost.",
