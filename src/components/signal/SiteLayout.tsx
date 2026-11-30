@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { pages, site, ui } from "@/data/content";
 import Hud from "./Hud";
+import HowItWorksDialog from "./HowItWorks";
 import CommandPalette from "./CommandPalette";
 import Wordmark from "./Wordmark";
 import { updateFromScroll } from "./store";
@@ -57,8 +58,9 @@ export default function SiteLayout() {
           </div>
         </div>
       </header>
-      {pathname === "/" && <Hud onOpenPalette={() => setPaletteOpen(true)} />}
+      {pathname === "/" && <Hud />}
       <Outlet />
+      <HowItWorksDialog />
       <CommandPalette open={paletteOpen} setOpen={setPaletteOpen} />
     </>
   );

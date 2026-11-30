@@ -1,15 +1,11 @@
 import logo3dcure from "@/assets/logos/3dcure.png";
 import logoAhri from "@/assets/logos/ahri.png";
 import logoAsan from "@/assets/logos/asan.png";
-import logoAsu from "@/assets/logos/asu.png";
 import logoChi from "@/assets/logos/chi.png";
-import logoCompassion from "@/assets/logos/compassion.png";
-import logoCureInternational from "@/assets/logos/cure-international.png";
 import logoDevelopersEthiopia from "@/assets/logos/developers-ethiopia.png";
 import logoDuke from "@/assets/logos/duke.png";
 import logoDukeCvit from "@/assets/logos/duke-cvit.png";
 import logoDukeMems from "@/assets/logos/duke-mems.png";
-import logoEffectiveAltruism from "@/assets/logos/effective-altruism.png";
 import logoIcsAddis from "@/assets/logos/ics-addis.png";
 import logoIllumina from "@/assets/logos/illumina-health-lab.png";
 import logoIstTanganyika from "@/assets/logos/ist-tanganyika.png";
@@ -17,9 +13,7 @@ import logoMcn from "@/assets/logos/mcn.png";
 import logoMitCriticalData from "@/assets/logos/mit-critical-data.png";
 import logoMoonshot from "@/assets/logos/moonshot.png";
 import logoStanfordMedicine from "@/assets/logos/stanford-medicine.png";
-import logoTed from "@/assets/logos/ted.png";
 import logoTra from "@/assets/logos/tra.png";
-import logoUniversalLimbs from "@/assets/logos/universal-limbs.png";
 import logoWolfram from "@/assets/logos/wolfram.png";
 import logoWolframSummer from "@/assets/logos/wolfram-summer.png";
 import imgHand from "@/assets/gallery/hand-prosthetic.jpeg";
@@ -177,13 +171,8 @@ export const experienceGroups: ExperienceGroup[] = [
   ] },
   { id: "service", title: "Service & volunteering", kicker: "03 · Community", compact: true, items: [
     { org: "Corner for Healthcare Innovation (CHi)", role: "3D Printing Engineer", dates: "Dec 2024–Present", logo: logoChi, impact: "Custom 3D-printed colostomy appliances with surgeons.", bullets: [], tags: [] },
-    { org: "Burn Care", role: "3D Printing Technician", dates: "Feb 2025–Apr 2026", logo: logoCureInternational, bullets: [], tags: [] },
-    { org: "Universal Limbs", role: "3D CAD Designer", dates: "Feb 2025–Jan 2026", logo: logoUniversalLimbs, impact: "Upper-limb prosthetics for patients in Egypt, Tunisia and Gaza (Fusion 360).", bullets: [], tags: [] },
     { org: "Teen Research Association", role: "COO & Research Mentor", dates: "Aug 2023–Feb 2026", logo: logoTra, impact: "Taught 40 students, oversaw 20+ papers, reached 2,000+ students.", bullets: [], tags: [] },
     { org: "Developers Ethiopia", role: "President & Lead Developer", dates: "Aug 2023–May 2025", logo: logoDevelopersEthiopia, impact: "Refurbished and donated 40+ computers to under-resourced schools.", bullets: [], tags: [] },
-    { org: "TEDx ICS Youth Addis", role: "Operations Lead", dates: "Oct 2025–Mar 2026", logo: logoTed, impact: "A Thousand Stories.", bullets: [], tags: [] },
-    { org: "Compassion International", role: "Letter Translator", dates: "Aug 2023–Jun 2025", logo: logoCompassion, impact: "200+ letters.", bullets: [], tags: [] },
-    { org: "Duke Effective Altruism", role: "Member", dates: "Aug 2026–Present", logo: logoEffectiveAltruism, bullets: [], tags: [] },
   ] },
 ];
 export const work: WorkItem[] = experienceGroups.flatMap((g) => g.items);
@@ -193,7 +182,6 @@ export const education: EducationItem[] = [
   { institution: "Duke University, Pratt School of Engineering", degree: "B.S.E. Biomedical Engineering & Computer Science", dates: "2026–2030", detail: "Karsh International Scholar", logo: logoDuke, activities: ["Karsh Student Advisory Board", "Character Forward Fellowship", "BMES", "e-NABLE", "MEDesign", "Duke IEEE", "DAML", "Duke Business Behind Health", "REMEDY", "Effective Altruism"] },
   { institution: "International Community School of Addis Ababa", degree: "IB Diploma 44/45", dates: "2023–2026", detail: "Math AA HL, Physics HL, CS HL, Economics HL; SAT 1550", logo: logoIcsAddis },
   { institution: "International School of Tanganyika, Dar es Salaam, Tanzania", degree: "IB MYP", dates: "2022–2023", logo: logoIstTanganyika },
-  { institution: "Arizona State University", degree: "Dual enrollment", dates: "2026", detail: "CHM 114 Chemistry for Engineers (A)", logo: logoAsu },
 ];
 
 export const publications: Publication[] = [
@@ -381,14 +369,14 @@ export const awards: Honor[] = [
   },
 ];
 export const honors: string[] = awards.map((a) => [a.year, a.title, a.issuer, a.note].filter(Boolean).join(" · "));
-export type Program = { title: string; issuer?: string; year: number; description?: string };
+export type Program = { title: string; issuer?: string; year: number; description?: string; logo?: string };
 export const programs: Program[] = [
   {
     title: "RISE-MICCAI Publication Accelerator", issuer: "MICCAI Society", year: 2026,
     description: "MICCAI Society network, founded in 2020, supporting researchers from underrepresented regions.",
   },
   { title: "Probability for AI", issuer: "Stanford", year: 2026 },
-  { title: "VC Foundations Workshop", issuer: "Duke I&E", year: 2026 },
+  { title: "VC Foundations Workshop", issuer: "Duke I&E", year: 2026, logo: logoDuke },
   { title: "Neuromatch Deep Learning", year: 2026 },
   { title: "Stanford AIMI Symposium Participant", year: 2026 },
   { title: "JHU Global Health Leaders Conference Delegate", year: 2026 },
@@ -396,7 +384,7 @@ export const programs: Program[] = [
   { title: "Awareness 360 Fellowship", year: 2026 },
   { title: "Roote RF9 Fellowship", year: 2026 },
   { title: "Revision Village Advisory Panel", year: 2026 },
-  { title: "Wolfram Technology Conference Presenter", year: 2025 },
+  { title: "Wolfram Technology Conference Presenter", year: 2025, logo: logoWolfram },
 ];
 export type HeroAction = LinkItem & { primary: boolean };
 export const hero = {
@@ -435,7 +423,7 @@ export const ui = {
   bibtex: "BibTeX", bibtexCopied: "BibTeX copied", presentations: "presentations ·", citedBy: "Cited by",
   commandPlaceholder: "Jump to a page or run an action…", noResults: "No results.", pages: "Pages",
   story: "Story", actions: "Actions", openResume: "Open résumé (PDF)", openScholar: "Open Google Scholar",
-  copyEmail: "Copy email", liteOn: "Turn lite mode on", liteOff: "Turn lite mode off", textVersion: "Text version (/cv)",
+  copyEmail: "Copy email", liteOn: "Turn lite mode on", liteOff: "Turn lite mode off", textVersion: "Text version (/cv)", howItWorks: "How this works", howItWorksLink: "how this works ↗", textVersionLink: "text version", liteMode: "lite mode",
   exploreKicker: "EXPLORE", exploreTitle: "Where to go next",
   firstPage: "First page of", viewFirstPage: "View first page of",
 };

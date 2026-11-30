@@ -1,3 +1,4 @@
+import { Award, FlaskConical, Globe, GraduationCap, Medal, Trophy, type LucideIcon } from "lucide-react";
 import { awards, education, experienceGroups, programs, skills, ui, type WorkItem } from "@/data/content";
 import OrgLogo from "./OrgLogo";
 import { numberSegments } from "./numbers";
@@ -41,6 +42,15 @@ export function Toolkit() {
   return <section id="skills" className="record-section"><RecordHeading kicker={ui.toolkitKicker} title={ui.toolkit} /><div className="space-y-7">{skills.map((g) => <div key={g.group} className="grid gap-3 md:grid-cols-[170px_minmax(0,1fr)]"><h3 className="font-sans text-base font-semibold">{g.group}</h3><div className="flex flex-wrap gap-2">{g.items.map((s) => <span key={s} className="rounded-sm border border-border bg-card px-3 py-1 font-mono text-sm text-muted-foreground">{s}</span>)}</div></div>)}</div></section>;
 }
 
+function awardIcon(title: string): LucideIcon {
+  if (/Olympiad|Medal|Gold/.test(title)) return Medal;
+  if (/Scholar|Fellowship|Accelerator|Deep Learning|Probability|Neuromatch/.test(title)) return GraduationCap;
+  if (/Planet|Global|World|Conference|Delegate|Symposium/.test(title)) return Globe;
+  if (/Challenge|Tournament|Place|Top/.test(title)) return Trophy;
+  if (/Presenter|Panel/.test(title)) return FlaskConical;
+  return Award;
+}
+
 function NumberedText({ text }: { text: string }) {
   return <>{numberSegments(text).map((segment, index) => segment.stat
     ? <span key={index} className="text-foreground">{segment.text}</span>
@@ -54,7 +64,7 @@ function AwardCard({ award }: { award: (typeof awards)[number] }) {
   return (
     <li className={`rounded-xl border border-border bg-card p-5 md:p-6 ${featured ? "md:col-span-2 lg:col-span-3" : "lg:col-span-2"}`}>
       <div className="flex items-start justify-between gap-4">
-        <OrgLogo name={award.issuer ?? award.title} src={award.logo} />
+        <OrgLogo name={award.issuer ?? award.title} src={award.logo} icon={awardIcon(award.title)} />
         <p className="font-mono text-sm text-muted-foreground">{award.year}</p>
       </div>
       <h3 className={`mt-6 leading-tight ${featured ? "text-2xl" : "text-xl"}`}>{award.title}</h3>
@@ -74,8 +84,11 @@ export function AwardSections() {
     <section id="certifications" className="record-section scroll-mt-36">
       <RecordHeading kicker={ui.programsKicker} title={ui.certifications} />
       <ul className="grid gap-4 md:grid-cols-2">{programs.map((program) => <li key={program.title} className="rounded-xl border border-border bg-card p-5">
-        <p className="font-mono text-sm text-muted-foreground">{program.year}</p>
-        <h3 className="mt-3 text-lg font-semibold">{program.title}</h3>
+        <div className="flex items-start justify-between gap-4">
+          <OrgLogo name={program.issuer ?? program.title} src={program.logo} icon={awardIcon(program.title)} />
+          <p className="font-mono text-sm text-muted-foreground">{program.year}</p>
+        </div>
+        <h3 className="mt-4 text-lg font-semibold">{program.title}</h3>
         {program.issuer && <p className="mt-1 text-signal">{program.issuer}</p>}
         {program.description && <p className="mt-3 leading-relaxed text-muted-foreground"><NumberedText text={program.description} /></p>}
       </li>)}</ul>

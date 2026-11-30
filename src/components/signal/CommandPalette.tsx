@@ -4,6 +4,7 @@ import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, C
 import { chapters, pages, site, ui } from "@/data/content";
 import { scrollToChapter } from "./store";
 import { useLite } from "./lite";
+import { openHowItWorks } from "./HowItWorks";
 import { useCopyEmail } from "./useCopyEmail";
 
 export default function CommandPalette({ open, setOpen }: { open: boolean; setOpen: (v: boolean) => void }) {
@@ -53,6 +54,7 @@ export default function CommandPalette({ open, setOpen }: { open: boolean; setOp
           <CommandItem onSelect={run(copy)}>{ui.copyEmail}</CommandItem>
           <CommandItem onSelect={run(toggle)}>{lite ? ui.liteOff : ui.liteOn}</CommandItem>
           <CommandItem onSelect={run(() => navigate("/cv"))}>{ui.textVersion}</CommandItem>
+          <CommandItem onSelect={run(openHowItWorks)}>{ui.howItWorks}</CommandItem>
         </CommandGroup>
       </CommandList>
     </CommandDialog>

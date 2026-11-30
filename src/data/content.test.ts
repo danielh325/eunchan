@@ -16,13 +16,16 @@ describe("résumé-backed chapter metrics", () => {
     const phone = /(?<!\d)(?:\+\d{1,3}[\s.-]?)?(?:\(\d{3}\)|\d{3})[\s.-]?\d{3}[\s.-]?\d{4}(?!\d)/;
     expect(phone.test(JSON.stringify(content))).toBe(false);
   });
+  it("keeps only Duke, ICS and IST in education", () => {
+    expect(content.education.map((e) => e.institution.split(",")[0])).toEqual(["Duke University", "International Community School of Addis Ababa", "International School of Tanganyika"]);
+  });
   it("uses the supplied counts for each experience group", () => {
-    expect(content.experienceGroups.map((g) => g.items.length)).toEqual([10, 4, 8]);
+    expect(content.experienceGroups.map((g) => g.items.length)).toEqual([10, 4, 3]);
   });
   it.each([
     ["Illumina Health Lab", "Nov 2026–Present"],
     ["MI2RL, Asan Medical Center", "Jun 2026–Present"],
-    ["Universal Limbs", "Feb 2025–Jan 2026"],
+    ["Teen Research Association", "Aug 2023–Feb 2026"],
     ["Developers Ethiopia", "Aug 2023–May 2025"],
   ])("uses the supplied dates for %s", (org, dates) => {
     expect(content.work.find((w) => w.org === org)?.dates).toBe(dates);

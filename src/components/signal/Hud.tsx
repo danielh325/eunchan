@@ -1,22 +1,18 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { chapters, ui } from "@/data/content";
 import { computeState } from "./schedule";
 import { scrollToChapter, signal, useActiveChapter, useInStory } from "./store";
-import { useLite } from "./lite";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 const hudBtn = "rounded-sm hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-signal transition-colors";
 
-export default function Hud({ onOpenPalette }: { onOpenPalette: () => void }) {
+export default function Hud() {
   const tRef = useRef<HTMLSpanElement>(null);
   const sRef = useRef<HTMLSpanElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
   const active = useActiveChapter();
   const inStory = useInStory();
-  const { lite, toggle } = useLite();
-  const [howOpen, setHowOpen] = useState(false);
 
   useEffect(() => {
     let raf = 0;
@@ -34,28 +30,12 @@ export default function Hud({ onOpenPalette }: { onOpenPalette: () => void }) {
 
   return (
     <>
-      <div data-story-hud className="fixed right-[max(20px,calc((100vw-1180px)/2+20px))] top-[68px] z-40 flex w-[240px] max-w-[calc(100vw-40px)] flex-col items-end gap-1 text-right font-mono text-[11px] text-muted-foreground md:right-[max(40px,calc((100vw-1180px)/2+40px))] md:w-[480px]">
-        <div className="rounded-md bg-background/70 px-3 py-2 backdrop-blur-sm">
-          <div className="space-y-1.5">
-            <p className="flex flex-wrap justify-end gap-x-3 gap-y-1">
-              <span>sampler · DDIM · 1000 steps</span>
-              <span className="whitespace-nowrap">t = <span ref={tRef} className="text-signal">1000</span></span>
-              <span className="whitespace-nowrap">σ = <span ref={sRef} className="text-foreground">0.00</span></span>
-            </p>
-            <p className="flex flex-wrap justify-end gap-x-3 gap-y-1">
-              <Button variant="ghost" className={`${hudBtn} h-auto p-0 text-[11px] hover:bg-transparent`} onClick={() => setHowOpen(true)}>how this works ↗</Button>
-              <Link className={`${hudBtn} h-auto p-0 text-[11px] hover:bg-transparent`} to="/cv">text version</Link>
-              <Button variant="ghost" className={`${hudBtn} h-auto p-0 text-[11px] hover:bg-transparent`} onClick={toggle} aria-pressed={lite}>lite mode: {lite ? "on" : "off"}</Button>
-              <Button variant="ghost" className={`${hudBtn} h-auto p-0 text-[11px] hover:bg-transparent`} onClick={onOpenPalette}>⌘K</Button>
-            </p>
-          </div>
-        </div>
-        {inStory && (
-          <Link to="/work" className="rounded-sm bg-background/70 px-3 py-1 hover:text-foreground">{ui.skipStory}</Link>
-        )}
-        <div className="h-px w-full overflow-hidden bg-border/40" aria-hidden>
-          <div ref={barRef} className="h-full origin-left bg-signal" style={{ transform: "scaleX(0)" }} />
-        </div>
+      <div aria-hidden className="pointer-events-none fixed inset-x-0 top-[59px] z-50 h-px print:hidden">
+        <div ref={barRef} className="h-full origin-left bg-signal" style={{ transform: "scaleX(0)" }} />
+      </div>
+      <div data-story-hud className="fixed right-[max(20px,calc((100vw-1180px)/2+20px))] top-[68px] z-40 flex items-center gap-3 whitespace-nowrap rounded-md bg-background/70 px-3 py-1.5 text-right font-mono text-[11px] text-muted-foreground backdrop-blur-sm md:right-[max(40px,calc((100vw-1180px)/2+40px))]">
+        <span>t = <span ref={tRef} className="text-signal">1000</span> · σ = <span ref={sRef} className="text-foreground">0.00</span></span>
+        {inStory && <Link to="/work" className={hudBtn}>{ui.skipStory}</Link>}
       </div>
 
       {/* Chapter rail */}
@@ -76,26 +56,6 @@ export default function Hud({ onOpenPalette }: { onOpenPalette: () => void }) {
         ))}
       </nav>
 
-      <Dialog open={howOpen} onOpenChange={setHowOpen}>
-        <DialogContent className="max-w-lg border-border bg-card">
-          <DialogHeader>
-            <DialogTitle className="font-sans text-2xl">How this works</DialogTitle>
-            <DialogDescription className="sr-only">Explanation of the particle animation</DialogDescription>
-          </DialogHeader>
-          <div className="space-y-3 text-base leading-relaxed text-muted-foreground">
-            <p>
-              There is one particle cloud: a single <code className="font-mono text-foreground">THREE.Points</code> with 12,000 points (5,000 on phones).
-              Each chapter has a precomputed target point cloud — globe, hand, X-ray, helix, abdominal CT, mouse micro-CT, name — built once on load.
-            </p>
-            <p>
-              Scroll position maps linearly to a timestep t from 1000 to 0. Between chapters k and k+1, the vertex shader receives both
-              targets as attributes and interpolates <code className="font-mono text-foreground">mix(from, to, ease(f))</code>, then adds
-              per-particle Gaussian noise scaled by σ(f) = 0.75·sin(πf)^0.7 — so every transition visibly re-noises and then denoises.
-            </p>
-            <p>No per-frame JavaScript loops over particles: the CPU only updates a few uniforms. It's DDIM-flavoured, not a trained model.</p>
-          </div>
-        </DialogContent>
-      </Dialog>
     </>
   );
 }
