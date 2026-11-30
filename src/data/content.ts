@@ -28,6 +28,8 @@ import profilePhoto from "@/assets/profile-photo.jpeg";
 import paperTbLora from "@/assets/paper-tb-lora-page1.png";
 import paperKspace from "@/assets/paper-kspace-page1.png";
 import paperMixstyle from "@/assets/paper-mixstyle-page1.png";
+import paperWolframHand from "@/assets/paper-wolfram-hand-page1.png";
+import paperWolframFem from "@/assets/paper-wolfram-fem-page1.png";
 import kairosInsights from "@/assets/kairos-insights.png";
 import kairosFamily from "@/assets/kairos-family.png";
 import kairosArchitecture from "@/assets/kairos-architecture.png";
@@ -206,7 +208,7 @@ export const publications: Publication[] = [
   {
     key: "garhyan2026bkp", authors: ["Garhyan, A.", "Hwang, E.", "Chen, B.", "Ahmed, S."], year: 2026, status: "published", bibType: "misc",
     title: "Modeling Below-the-Knee Prosthetics Using FEM and SLIP Dynamics",
-    venue: "Wolfram Emerging Leaders Program (WELP25)",
+    venue: "Wolfram Emerging Leaders Program (WELP25)", image: paperWolframFem,
     links: [{ label: "Wolfram Community", href: "https://community.wolfram.com/groups/-/m/t/3641221" }],
   },
   {
@@ -222,7 +224,7 @@ export const publications: Publication[] = [
   {
     key: "hwang2025hand", authors: ["Hwang, E."], year: 2025, status: "published", bibType: "misc",
     title: "Helping Hand to Africa: Prosthetic Hand's Kinetic Movement and Force-Closure Grasping Analysis",
-    venue: "Wolfram Technology Conference 2025",
+    venue: "Wolfram Technology Conference 2025", image: paperWolframHand,
     links: [{ label: "Wolfram Community", href: "https://community.wolfram.com/groups/-/m/t/3503134" }],
   },
   {
