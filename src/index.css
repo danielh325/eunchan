@@ -88,3 +88,17 @@
   .cv-page { max-width: none; padding: 0; }
   .cv-page a { color: inherit; text-decoration: none; }
 }
+
+@layer components {
+  .page-dots {
+    background-image: radial-gradient(circle, hsl(var(--signal) / 0.09) 0.75px, transparent 0.75px);
+    background-size: 24px 24px;
+  }
+  .top-navigation { background: hsl(var(--background) / 0.8); }
+  .primary-navigation[aria-current="page"] { color: hsl(var(--foreground)); border-bottom-color: hsl(var(--signal)); }
+}
+
+.radiograph-lite { left: 44%; right: 36px; top: 112px; width: calc(56% - 36px); height: calc(100% - 136px); }
+@media (max-width: 767px) {
+  .radiograph-lite { left: 0; right: 0; width: 100%; height: calc(46svh - 112px); }
+}

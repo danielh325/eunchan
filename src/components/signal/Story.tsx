@@ -1,6 +1,7 @@
 import { GraduationCap } from "lucide-react";
-import { chapters, site, type Chapter } from "@/data/content";
-import { scrollToId } from "./store";
+import { chapters, site, ui, type Chapter } from "@/data/content";
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
 import { useCopyEmail } from "./useCopyEmail";
 
 export const btnPrimary =
@@ -12,14 +13,12 @@ export function ContactRow({ primaryWork = false }: { primaryWork?: boolean }) {
   const { copied, copy } = useCopyEmail();
   return (
     <div className="flex flex-wrap gap-2.5">
-      {primaryWork && (
-        <a href="#work" onClick={(e) => { e.preventDefault(); scrollToId("work"); }} className={btnPrimary}>View work ↓</a>
-      )}
-      <a href={site.resume} target="_blank" rel="noopener noreferrer" className={primaryWork ? btnGhost : btnPrimary}>Résumé PDF ↗</a>
-      <a href={site.github} target="_blank" rel="noopener noreferrer" className={btnGhost}>GitHub</a>
-      <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className={btnGhost}>LinkedIn</a>
-      <a href={site.scholar} target="_blank" rel="noopener noreferrer" className={btnGhost}><GraduationCap size={14} aria-hidden /> Scholar</a>
-      <button onClick={copy} className={btnGhost} aria-live="polite">{copied ? "Copied ✓" : `Email · ${site.email}`}</button>
+      {primaryWork && <Button asChild className="font-mono text-xs"><Link to="/work">{ui.viewWork}</Link></Button>}
+      <Button asChild variant={primaryWork ? "outline" : "default"} className="font-mono text-xs"><a href={site.resume} target="_blank" rel="noopener noreferrer">{ui.resumePdf}</a></Button>
+      <Button asChild variant="outline" className="font-mono text-xs"><a href={site.github} target="_blank" rel="noopener noreferrer">{ui.github}</a></Button>
+      <Button asChild variant="outline" className="font-mono text-xs"><a href={site.linkedin} target="_blank" rel="noopener noreferrer">{ui.linkedin}</a></Button>
+      <Button asChild variant="outline" className="font-mono text-xs"><a href={site.scholar} target="_blank" rel="noopener noreferrer"><GraduationCap aria-hidden />{ui.scholar}</a></Button>
+      <Button onClick={copy} variant="outline" className="h-auto min-h-10 max-w-full whitespace-normal break-all font-mono text-xs" aria-live="polite">{copied ? ui.copied : `${ui.email} · ${site.email}`}</Button>
     </div>
   );
 }
@@ -41,10 +40,10 @@ function ChapterPanel({ c, k }: { c: Chapter; k: number }) {
   const isHero = k === 0;
   const isLast = k === chapters.length - 1;
   return (
-    <section aria-labelledby={`ch-${c.id}`} className="relative h-[150svh]">
-      <div className="sticky top-0 flex h-[100svh] items-end md:items-center">
+    <section aria-labelledby={`ch-${c.id}`} className="relative h-[200svh]">
+      <div className="sticky top-28 flex min-h-[calc(100svh-112px)] items-end pt-[34svh] md:top-32 md:min-h-[calc(100svh-128px)] md:items-center md:pt-0">
         <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-background via-background/75 to-transparent md:block md:w-[60%]" />
-        <div className="relative z-10 mx-3 mb-14 w-full rounded-xl border border-border/60 bg-background/80 p-5 backdrop-blur-md md:mx-0 md:mb-0 md:w-[44%] md:rounded-none md:border-0 md:bg-transparent md:py-0 md:pl-12 md:pr-0 md:backdrop-blur-none lg:pl-20">
+        <div className="relative z-10 mx-3 mb-10 w-full rounded-lg border border-border/60 bg-background/80 p-5 backdrop-blur-md md:mx-0 md:mb-0 md:w-[44%] md:rounded-none md:border-0 md:bg-transparent md:py-6 md:pl-12 md:pr-0 md:backdrop-blur-none lg:pl-20">
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-amber">{c.kicker}</p>
           {isHero ? (
             <>
@@ -78,7 +77,7 @@ function ChapterPanel({ c, k }: { c: Chapter; k: number }) {
                 </div>
               )}
               {c.narrative && <p className="mt-5 max-w-md text-[15px] italic leading-relaxed text-foreground/75 md:text-[17px]">{c.narrative}</p>}
-              {isLast && <div className="mt-6"><ContactRow /></div>}
+              
               <div className="hidden md:block"><Metrics c={c} /></div>
             </>
           )}

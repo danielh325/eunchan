@@ -64,8 +64,8 @@ export const chapters: Chapter[] = [
       "IB 44/45 at ICS Addis Ababa → Wolfram Summer Research in Boston → MI2RL in Seoul → Duke.",
       "Fluent in English & Korean; elementary Spanish & Amharic.",
     ],
-    narrative: "In Addis Ababa, strangers called me 'China' before they knew my name. I learned to earn trust one conversation — and one bad Amharic sentence — at a time.",
-    metrics: [{ label: "IB diploma", value: "44/45" }, { label: "cities", value: "4" }, { label: "languages", value: "4" }],
+    narrative: "In Addis Ababa, people of Asian descent are often met with suspicion, and on the street China or Yellow frequently replaced my name. I learned to earn trust slowly, one conversation and one imperfect Amharic sentence at a time.",
+    metrics: [{ label: "IB diploma", value: "44/45" }, { label: "places", value: "5" }, { label: "languages", value: "4" }],
   },
   {
     id: "hands", name: "Hands", t: 715, kicker: "t = 715 · 3D CURE",
@@ -74,7 +74,7 @@ export const chapters: Chapter[] = [
       "Founded 3D CURE in March 2024: 150+ war amputees and patients fitted at ~60% lower cost, MOUs with 5 hospitals and 2 med-tech firms, $5,000 raised with the NGO Dumari.",
       "Diana Award · Conrad Challenge Finalist · UNESCO BeChangeMaker Top 30 · MIT LaunchX AwardX 3rd.",
     ],
-    narrative: "A 14-year-old girl with stitched, curled fingers wouldn't look at me. Over weeks of Wednesday visits, the brace went from a flat splint to a breathable Voronoi mesh, printed in the red, yellow and green of the Ethiopian flag. She picked yellow, and said my name for the first time. I still knock on that ward door every Wednesday.",
+    narrative: "The fourteen-year-old on the ward bed would not meet my eyes; coarse stitches held her fingers curled. I asked, in my best Amharic, to measure her hand, and she laughed at my pronunciation before correcting it. Over weeks of visits, through failed prints and a stubborn printer on Saturday mornings, the brace grew from a flat splint into a breathable Voronoi mesh, printed in the red, yellow and green of the Ethiopian flag. We unfolded her fingers by degrees. When her rehabilitation ended, she chose yellow and said my name for the first time. I still knock on that door every Wednesday.",
     metrics: [{ label: "patients fitted", value: "150+" }, { label: "cost reduction", value: "~60%" }, { label: "hospital MOUs", value: "5" }],
     links: [{ label: "3d-cure.vercel.app ↗", href: "https://3d-cure.vercel.app/" }],
     thumbs: [
@@ -90,7 +90,7 @@ export const chapters: Chapter[] = [
       "Sole-author MICCAI 2026 paper: a LoRA-adapted chest X-ray foundation model for TB screening — 0.99 F1 internal, 0.77–0.83 external.",
       "Plus an MRI k-space artifact simulation paper (0.83 micro-F1), and top 1% in the RSNA 2026 Knee Abnormality AI Challenge (6,000+ teams).",
     ],
-    narrative: "A model that's 99% accurate at home and 83% abroad hasn't earned trust yet. Closing that gap is the problem I work on.",
+    narrative: "A model that reaches 0.99 F1 on familiar data but 0.77 to 0.83 abroad has not yet earned trust. Closing that gap is the problem I work on.",
     metrics: [{ label: "internal F1", value: "0.99" }, { label: "external F1", value: "0.77–0.83" }, { label: "RSNA 2026", value: "top 1%" }],
   },
   {
@@ -100,7 +100,7 @@ export const chapters: Chapter[] = [
       "At AHRI in Addis Ababa: ~100 M. tuberculosis isolates, WHO catalogue matching and Jaccard K-Modes clustering.",
       "3 novel resistance candidates — Rv3785, Rv0750, ppsA. Manuscript in preparation.",
     ],
-    narrative: "The same disease, one scale down: which mutations let TB survive the drugs we trust.",
+    narrative: "The same disease, one scale down: which mutations allow tuberculosis to survive the drugs patients rely on.",
     metrics: [{ label: "isolates", value: "~100" }, { label: "novel candidates", value: "3" }],
   },
   {
@@ -110,7 +110,7 @@ export const chapters: Chapter[] = [
       "Duke CVIT under Prof. Joseph Lo: domain generalization for CT AI, with conformal prediction to flag unreliable predictions.",
       "GAN/diffusion counterfactuals probing race signal and shortcut learning in Merlin CT embeddings.",
     ],
-    narrative: "Trust means knowing when to say 'I'm not sure.' Conformal prediction lets a CT model flag itself for a human.",
+    narrative: "Trust also requires a model to recognize the limits of what it knows. Conformal prediction allows a CT model to flag its own uncertain cases for a clinician.",
     metrics: [{ label: "lab", value: "Duke CVIT" }, { label: "method", value: "conformal" }],
   },
   {
@@ -120,14 +120,14 @@ export const chapters: Chapter[] = [
       "At Stanford SCI³ under Dr. Frezghi Habte: computer-vision CT/PET segmentation, presented as a WMIC 2026 poster.",
       "Programmed DICOM compression software and PACS pipelines for the BiRAT project, and engineered 3D-printed mouse beds for imaging precision.",
     ],
-    narrative: "Trust in a scan starts with the animal lying perfectly still. I printed the beds that hold them.",
+    narrative: "Trust in a scan begins before any patient, with an animal held perfectly still. I designed and printed the beds that hold them.",
     metrics: [{ label: "lab", value: "Stanford SCI³" }, { label: "poster", value: "WMIC 2026" }, { label: "pipeline", value: "DICOM → PACS" }],
     links: [{ label: "Stanford SCI³ ↗", href: "https://med.stanford.edu/sci3.html" }],
   },
   {
     id: "signal", name: "Signal", t: 0, kicker: "t = 0 · signal",
     heading: "Trust first; design second.",
-    body: ["That's how hands, and people, unfold."],
+    body: ["That is how hands, and people, unfold."],
     metrics: [{ label: "papers", value: "2" }, { label: "patients", value: "150+" }, { label: "isolates", value: "~100" }],
   },
 ];
@@ -298,7 +298,7 @@ export const projects: Project[] = [
   },
   {
     title: "EatAway", tag: "Startup · YES Fellowship", image: projectEataway,
-    summary: "Entrepreneur-in-residence, Yale Entrepreneurial Society Fellowship '26 — building an AI-driven food platform.",
+    summary: "Entrepreneur-in-residence, Yale Entrepreneurial Society Fellowship 2026 — building an AI-driven food platform.",
     tags: [], links: [],
   },
 ];
@@ -326,7 +326,21 @@ export const honors = [
   "Stanford SCI3 — Best Presentation",
 ];
 
-export const navSections = [
-  { id: "work", label: "Work" }, { id: "research", label: "Research" },
-  { id: "projects", label: "Projects" }, { id: "about", label: "About" },
+export type PageId = "story" | "work" | "research" | "projects" | "awards";
+export const pages: { id: PageId; path: string; title: string; intro: string; preview: string }[] = [
+  { id: "story", path: "/", title: "Story", intro: "Signal from Noise", preview: "Hands, scans and the work of earning trust." },
+  { id: "work", path: "/work", title: "Work", intro: "Research and engineering, from clinical imaging to accessible prosthetics.", preview: "Duke CVIT, Asan MI2RL, AHRI, Stanford SCI³" },
+  { id: "research", path: "/research", title: "Research", intro: "Medical-imaging AI, domain generalization and computational biomechanics.", preview: "MICCAI papers, TB screening, prosthetic biomechanics" },
+  { id: "projects", path: "/projects", title: "Projects", intro: "From an early prototype to something people can rely on.", preview: "3D CURE, hand kinematics, BiRAT, EatAway" },
+  { id: "awards", path: "/awards", title: "Awards", intro: "Recognition for research, engineering and social impact.", preview: "Karsh Scholar, Diana Award, RSNA, Conrad Challenge" },
 ];
+export const ui = {
+  skipStory: "Skip story →", cv: "CV", notFound: "Not found", resume: "Résumé", resumePdf: "Résumé PDF ↗", menu: "Open menu", navigation: "Navigation",
+  next: "Next:", about: "About", skills: "Skills", gallery: "Gallery", viewWork: "View work →",
+  email: "Email", copied: "Copied ✓", github: "GitHub", linkedin: "LinkedIn", scholar: "Scholar",
+  showLess: "Show less ↑", showMore: "Show more ↓", inPreparation: "In preparation",
+  bibtex: "BibTeX", bibtexCopied: "BibTeX copied", presentations: "presentations ·", citedBy: "Cited by",
+  commandPlaceholder: "Jump to a page or run an action…", noResults: "No results.", pages: "Pages",
+  story: "Story", actions: "Actions", openResume: "Open résumé (PDF)", openScholar: "Open Google Scholar",
+  copyEmail: "Copy email", liteOn: "Turn lite mode on", liteOff: "Turn lite mode off", textVersion: "Text version (/cv)",
+};

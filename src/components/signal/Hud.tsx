@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { chapters, navSections, site } from "@/data/content";
+import { chapters, ui } from "@/data/content";
 import { computeState } from "./schedule";
-import { scrollToChapter, scrollToId, signal, useActiveChapter, useInStory } from "./store";
+import { scrollToChapter, signal, useActiveChapter, useInStory } from "./store";
 import { useLite } from "./lite";
+import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 const hudBtn = "rounded-sm hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-signal transition-colors";
@@ -35,7 +36,7 @@ export default function Hud({ onOpenPalette }: { onOpenPalette: () => void }) {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-40 font-mono text-[11px] text-muted-foreground">
+      <header className="fixed inset-x-0 top-16 z-40 font-mono text-[11px] text-muted-foreground">
         <div className="flex items-start justify-between gap-4 bg-gradient-to-b from-background via-background/85 to-transparent px-4 pb-8 pt-4 md:px-6">
           <div className="space-y-1.5">
             <p className="hidden whitespace-pre md:block">
@@ -43,50 +44,36 @@ export default function Hud({ onOpenPalette }: { onOpenPalette: () => void }) {
             </p>
             <p className="md:hidden">t = <span ref={tMobRef} className="text-signal">1000</span></p>
             <p className="hidden flex-wrap gap-x-3 gap-y-1 md:flex">
-              <button className={hudBtn} onClick={() => setHowOpen(true)}>how this works ↗</button>
-              <Link className={hudBtn} to="/cv">text version</Link>
-              <button className={hudBtn} onClick={toggle} aria-pressed={lite}>lite mode: {lite ? "on" : "off"}</button>
-              <button className={hudBtn} onClick={onOpenPalette}>⌘K</button>
+              <Button variant="ghost" className={`${hudBtn} h-auto p-0 text-[11px] hover:bg-transparent`} onClick={() => setHowOpen(true)}>how this works ↗</Button>
+              <Link className={`${hudBtn} h-auto p-0 text-[11px] hover:bg-transparent`} to="/cv">text version</Link>
+              <Button variant="ghost" className={`${hudBtn} h-auto p-0 text-[11px] hover:bg-transparent`} onClick={toggle} aria-pressed={lite}>lite mode: {lite ? "on" : "off"}</Button>
+              <Button variant="ghost" className={`${hudBtn} h-auto p-0 text-[11px] hover:bg-transparent`} onClick={onOpenPalette}>⌘K</Button>
             </p>
           </div>
-          <nav aria-label="Primary" className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1 md:gap-x-4">
-            {navSections.map((s) => (
-              <a key={s.id} href={`#${s.id}`} onClick={(e) => { e.preventDefault(); scrollToId(s.id); }} className={hudBtn}>
-                {s.label}
-              </a>
-            ))}
-            <a href={site.resume} target="_blank" rel="noopener noreferrer" className={`${hudBtn} text-signal`}>Résumé ↗</a>
-            <button className={`${hudBtn} md:hidden`} onClick={toggle} aria-pressed={lite}>lite: {lite ? "on" : "off"}</button>
-          </nav>
+          <Button variant="ghost" size="sm" className={`${hudBtn} h-auto p-0 text-[11px] md:hidden`} onClick={toggle} aria-pressed={lite}>{lite ? ui.liteOff : ui.liteOn}</Button>
         </div>
       </header>
 
       {/* Chapter rail */}
       <nav aria-label="Story chapters" className={`fixed right-5 top-1/2 z-40 hidden -translate-y-1/2 flex-col gap-3 transition-opacity md:flex ${inStory ? "opacity-100" : "pointer-events-none opacity-0"}`}>
         {chapters.map((c, k) => (
-          <button
+          <Button variant="ghost"
             key={c.id}
             onClick={() => scrollToChapter(k)}
             aria-label={`Chapter ${k + 1}: ${c.name}`}
             aria-current={active === k ? "step" : undefined}
-            className="group flex items-center justify-end gap-3 rounded-sm py-0.5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-signal"
+            className="group h-auto hover:bg-transparent flex items-center justify-end gap-3 rounded-sm py-0.5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-signal"
           >
             <span className="font-mono text-[11px] text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
               t={c.t} · {c.name}
             </span>
             <span className={`block h-px transition-all ${active === k ? "w-6 bg-signal" : "w-3 bg-muted-foreground/60 group-hover:w-5"}`} />
-          </button>
+          </Button>
         ))}
       </nav>
 
       {inStory && (
-        <a
-          href="#work"
-          onClick={(e) => { e.preventDefault(); scrollToId("work"); }}
-          className="fixed bottom-5 left-4 z-40 font-mono text-[11px] text-muted-foreground hover:text-foreground md:left-6"
-        >
-          Skip story →
-        </a>
+        <Link to="/work" className="fixed bottom-5 left-4 z-40 font-mono text-[11px] text-muted-foreground hover:text-foreground md:left-6">{ui.skipStory}</Link>
       )}
 
       <div className="fixed inset-x-0 bottom-0 z-40 h-px bg-border/40">

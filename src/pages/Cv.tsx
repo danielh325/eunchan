@@ -26,7 +26,7 @@ const Cv = () => (
       {publications.map((p) => (
         <li key={p.key}>
           {p.authors.map((a, i) => <span key={a}>{i > 0 && ", "}{a === "Hwang, E." ? <strong>{a}</strong> : a}</span>)}{p.authors.length > 0 && " "}
-          “{p.title}.” {p.venue}{p.publisher ? `, ${p.publisher}` : ""}{p.series ? ` ${p.series}` : ""}{p.year && !p.venue.includes(String(p.year)) ? `, ${p.year}` : ""}.
+          {p.title}. {p.venue}{p.publisher ? `, ${p.publisher}` : ""}{p.series ? ` ${p.series}` : ""}{p.year && !p.venue.includes(String(p.year)) ? `, ${p.year}` : ""}.
           {p.chip && <span className="text-muted-foreground"> [{p.chip}]</span>}
           {p.links.map((l) => <a key={l.href} href={l.href} className="ml-1 underline">{l.label}</a>)}
         </li>

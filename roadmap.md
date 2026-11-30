@@ -1,5 +1,6 @@
 # Requested update
-- [x] Save newest résumé and packed scan data byte-for-byte.
-- [x] Apply Duke blue tokens and correct chapter/publication content.
-- [x] Decode real scans, preserve fallback and pause, update shader and lite shapes.
-- [x] Test eight-chapter schedule and decoding; verify desktop/mobile flows and build.
+- [x] Add Tanzania and five-place metrics.
+- [x] Split story, work, research, projects and awards with shared navigation; preserve gallery and CV.
+- [x] Apply exact narration and remove wrapping quotations.
+- [x] Fit the chest X-ray within desktop and mobile canvas.
+- [x] Run tests and verify routes, navigation, narration, Tanzania and X-ray framing.

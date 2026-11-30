@@ -1,4 +1,5 @@
 /** Target point clouds for each chapter. Each builder returns N points fit to radius ≈ 2.2. */
+import { fitRadiograph } from "./framing";
 import { particlePalette, type Shape } from "./speckle";
 export type { Shape } from "./speckle";
 export type Anchor = { chapter: number; pos: [number, number, number]; text: string; tone: "amber" | "blue" | "signal"; align?: "left" };
@@ -40,8 +41,8 @@ export function noiseShape(n: number, seed = 1): Shape {
 
 // ── 1 · globe ────────────────────────────────────────────────
 const GLOBE_R = 1.9;
-const CITIES: [string, number, number][] = [
-  ["Addis Ababa", 9.03, 38.74], ["Boston", 42.36, -71.06], ["Seoul", 37.57, 126.98], ["Durham", 35.99, -78.9],
+export const CITIES: [string, number, number][] = [
+  ["Addis Ababa", 9.03, 38.74], ["Tanzania", -6.79, 39.21], ["Boston", 42.36, -71.06], ["Seoul", 37.57, 126.98], ["Durham", 35.99, -78.9],
 ];
 const ll = (lat: number, lon: number, R = GLOBE_R): [number, number, number] => {
   const a = (lat * Math.PI) / 180, o = (lon * Math.PI) / 180;
@@ -63,7 +64,7 @@ export function globeShape(n: number): Shape {
   }
   const vecs = CITIES.map(([, la, lo]) => ll(la, lo, 1));
   for (let j = 0; j < nArcs; j++, i++) {
-    const seg = j % 3, s = r();
+    const seg = j % (vecs.length - 1), s = r();
     const a = vecs[seg], b = vecs[seg + 1];
     const dot = Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2]), om = Math.acos(dot);
     const wa = Math.sin((1 - s) * om) / Math.sin(om), wb = Math.sin(s * om) / Math.sin(om);
@@ -71,7 +72,7 @@ export function globeShape(n: number): Shape {
     put(i, (a[0] * wa + b[0] * wb) * lift, (a[1] * wa + b[1] * wb) * lift, (a[2] * wa + b[2] * wb) * lift, undefined, 1.15);
   }
   for (let j = 0; i < n; i++, j++) {
-    const c = vecs[j % 4];
+    const c = vecs[j % vecs.length];
     put(i, c[0] * GLOBE_R * 1.01 + gauss(r) * 0.045, c[1] * GLOBE_R * 1.01 + gauss(r) * 0.045, c[2] * GLOBE_R * 1.01 + gauss(r) * 0.045, particlePalette().highlight, 1.6);
   }
   return { pos, col, lum };
@@ -234,7 +235,7 @@ export function mouseShape(n: number): Shape {
 }
 
 export function buildShapes(n: number): Shape[] {
-  return [noiseShape(n), globeShape(n), handShape(n), xrayShape(n), helixShape(n), ctShape(n), mouseShape(n), nameShape(n)];
+  return [noiseShape(n), globeShape(n), handShape(n), fitRadiograph(xrayShape(n)), helixShape(n), ctShape(n), mouseShape(n), nameShape(n)];
 }
 
 export const ANCHORS: Anchor[] = [

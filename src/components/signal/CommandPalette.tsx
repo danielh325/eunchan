@@ -1,8 +1,8 @@
 import { useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
-import { chapters, navSections, site } from "@/data/content";
-import { scrollToChapter, scrollToId } from "./store";
+import { chapters, pages, site, ui } from "@/data/content";
+import { scrollToChapter } from "./store";
 import { useLite } from "./lite";
 import { useCopyEmail } from "./useCopyEmail";
 
@@ -10,6 +10,17 @@ export default function CommandPalette({ open, setOpen }: { open: boolean; setOp
   const { lite, toggle } = useLite();
   const { copy } = useCopyEmail();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const visitChapter = (k: number) => {
+    if (pathname === "/") { scrollToChapter(k); return; }
+    navigate("/");
+    let attempts = 0;
+    const waitForStory = () => {
+      if (document.getElementById("story")) scrollToChapter(k);
+      else if (++attempts < 60) requestAnimationFrame(waitForStory);
+    };
+    requestAnimationFrame(waitForStory);
+  };
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -23,27 +34,25 @@ export default function CommandPalette({ open, setOpen }: { open: boolean; setOp
 
   return (
     <CommandDialog open={open} onOpenChange={setOpen}>
-      <CommandInput placeholder="Jump to a section or run an action…" />
+      <CommandInput placeholder={ui.commandPlaceholder} />
       <CommandList>
-        <CommandEmpty>No results.</CommandEmpty>
-        <CommandGroup heading="Sections">
-          {[...navSections, { id: "skills", label: "Skills" }, { id: "honors", label: "Honors" }].map((s) => (
-            <CommandItem key={s.id} onSelect={run(() => scrollToId(s.id))}>{s.label}</CommandItem>
-          ))}
+        <CommandEmpty>{ui.noResults}</CommandEmpty>
+        <CommandGroup heading={ui.pages}>
+          {pages.map((p) => <CommandItem key={p.id} onSelect={run(() => navigate(p.path))}>{p.title}</CommandItem>)}
         </CommandGroup>
-        <CommandGroup heading="Story">
+        <CommandGroup heading={ui.story}>
           {chapters.map((c, k) => (
-            <CommandItem key={c.id} value={`chapter ${c.name}`} onSelect={run(() => scrollToChapter(k))}>
+            <CommandItem key={c.id} value={`chapter ${c.name}`} onSelect={run(() => visitChapter(k))}>
               <span className="font-mono text-xs text-muted-foreground">t={c.t}</span>&nbsp;{c.name}
             </CommandItem>
           ))}
         </CommandGroup>
-        <CommandGroup heading="Actions">
-          <CommandItem onSelect={run(() => window.open(site.resume, "_blank", "noopener"))}>Open résumé (PDF)</CommandItem>
-          <CommandItem onSelect={run(() => window.open(site.scholar, "_blank", "noopener"))}>Open Google Scholar</CommandItem>
-          <CommandItem onSelect={run(copy)}>Copy email</CommandItem>
-          <CommandItem onSelect={run(toggle)}>Turn lite mode {lite ? "off" : "on"}</CommandItem>
-          <CommandItem onSelect={run(() => navigate("/cv"))}>Text version (/cv)</CommandItem>
+        <CommandGroup heading={ui.actions}>
+          <CommandItem onSelect={run(() => window.open(site.resume, "_blank", "noopener"))}>{ui.openResume}</CommandItem>
+          <CommandItem onSelect={run(() => window.open(site.scholar, "_blank", "noopener"))}>{ui.openScholar}</CommandItem>
+          <CommandItem onSelect={run(copy)}>{ui.copyEmail}</CommandItem>
+          <CommandItem onSelect={run(toggle)}>{lite ? ui.liteOff : ui.liteOn}</CommandItem>
+          <CommandItem onSelect={run(() => navigate("/cv"))}>{ui.textVersion}</CommandItem>
         </CommandGroup>
       </CommandList>
     </CommandDialog>

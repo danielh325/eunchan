@@ -1,9 +1,8 @@
 import { useState } from "react";
 import { toast } from "sonner";
-import { about, honors, presentations, projects, publications, site, skills, toBibtex, work, workMore, type WorkItem } from "@/data/content";
-import GallerySection from "@/components/GallerySection";
+import { honors, presentations, projects, publications, skills, ui, toBibtex, work, workMore, type WorkItem } from "@/data/content";
 import { copyText } from "./useCopyEmail";
-import { ContactRow } from "./Story";
+import { Button } from "@/components/ui/button";
 
 function SectionHead({ index, title, id }: { index: string; title: string; id: string }) {
   return (
@@ -21,11 +20,11 @@ function WorkRow({ w }: { w: WorkItem }) {
   const expandable = w.bullets.length > 0 || w.tags.length > 0;
   return (
     <li className="border-b border-border/60">
-      <button
+      <Button variant="ghost"
         onClick={() => expandable && setOpen(!open)}
         aria-expanded={expandable ? open : undefined}
         disabled={!expandable}
-        className="grid w-full grid-cols-[44px_1fr_auto] items-center gap-4 py-4 text-left focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-signal md:grid-cols-[52px_1.2fr_1.6fr_auto]"
+        className="h-auto whitespace-normal rounded-none hover:bg-card/40 grid w-full grid-cols-[44px_minmax(0,1fr)] items-center gap-x-4 gap-y-2 px-0 py-4 text-left focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-signal md:grid-cols-[52px_1.2fr_1.6fr_auto]"
       >
         <span className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-md bg-foreground/95 p-1 md:h-12 md:w-12">
           {w.logo ? <img src={w.logo} alt={`${w.org} logo`} className="max-h-full max-w-full object-contain" /> : <span className="h-2 w-2 rounded-full bg-background" />}
@@ -35,10 +34,10 @@ function WorkRow({ w }: { w: WorkItem }) {
           <span className="block text-sm text-muted-foreground">{w.role}</span>
         </span>
         <span className="hidden text-sm text-muted-foreground md:block">{w.impact}{w.location && <span className="block font-mono text-[11px]">{w.location}</span>}</span>
-        <span className="text-right font-mono text-[11px] text-muted-foreground">
+        <span className="col-start-2 text-left font-mono text-[11px] text-muted-foreground md:col-start-auto md:text-right">
           {w.dates}{expandable && <span className={`ml-2 inline-block transition-transform ${open ? "rotate-45" : ""}`}>+</span>}
         </span>
-      </button>
+      </Button>
       {open && expandable && (
         <div className="pb-5 pl-[60px] md:pl-[68px]">
           {w.impact && <p className="mb-2 text-sm text-foreground md:hidden">{w.impact}</p>}
@@ -52,32 +51,32 @@ function WorkRow({ w }: { w: WorkItem }) {
   );
 }
 
-function Work() {
+export function Work() {
   const [more, setMore] = useState(false);
   return (
-    <section id="work" aria-labelledby="work-title" className="scroll-mt-20 py-24">
-      <SectionHead index="01" title="Work" id="work" />
+    <section id="work" className="py-8">
+      
       <ul className="border-t border-border/60">
         {work.map((w) => <WorkRow key={w.org} w={w} />)}
         {more && workMore.map((w) => <WorkRow key={w.org} w={w} />)}
       </ul>
-      <button onClick={() => setMore(!more)} className="mt-5 font-mono text-xs text-signal hover:underline">
-        {more ? "Show less ↑" : `Show ${workMore.length} more ↓`}
-      </button>
+      <Button variant="ghost" onClick={() => setMore(!more)} className="mt-5 px-0 font-mono text-xs text-signal hover:bg-transparent hover:underline">
+        {more ? ui.showLess : `${ui.showMore} (${workMore.length})`}
+      </Button>
     </section>
   );
 }
 
-function Research() {
+export function Research() {
   return (
-    <section id="research" aria-labelledby="research-title" className="scroll-mt-20 py-24">
-      <SectionHead index="02" title="Research" id="research" />
+    <section id="research" className="py-8">
+      
       <div className="space-y-4">
         {publications.map((p) => (
           <article key={p.key} className="rounded-lg border border-border/70 bg-card/60 p-5 md:p-6">
             <div className="mb-3 flex flex-wrap items-center gap-2">
               <span className={`rounded-sm px-2 py-0.5 font-mono text-[11px] ${p.status === "published" ? "bg-signal/15 text-signal" : "bg-amber/15 text-amber"}`}>
-                {p.status === "published" ? p.venue.split(" (")[0] : "In preparation"}
+                {p.status === "published" ? p.venue.split(" (")[0] : ui.inPreparation}
               </span>
               {p.chip && <span className="rounded-sm border border-signal/40 px-2 py-0.5 font-mono text-[11px] text-foreground">{p.chip}</span>}
             </div>
@@ -89,35 +88,35 @@ function Research() {
                   ))}{" "}
                 </>
               )}
-              “<span className="font-medium text-foreground">{p.title}</span>.” {p.venue}
+              <span className="font-medium text-foreground">{p.title}</span>. {p.venue}
               {p.publisher ? `, ${p.publisher}` : ""}{p.series ? ` ${p.series}` : ""}{p.year && !p.venue.includes(String(p.year)) ? `, ${p.year}` : ""}.
             </p>
             {p.summary && <p className="mt-2 text-sm text-muted-foreground/90">{p.summary}</p>}
             {(p.note || p.citedBy) && (
               <p className="mt-2 font-mono text-[11px] text-muted-foreground">
-                {p.note}{p.note && p.citedBy ? " · " : ""}{p.citedBy ? `Cited by ${p.citedBy}` : ""}
+                {p.note}{p.note && p.citedBy ? " · " : ""}{p.citedBy ? `${ui.citedBy} ${p.citedBy}` : ""}
               </p>
             )}
             <div className="mt-3 flex flex-wrap gap-4 font-mono text-xs">
               {p.links.map((l) => <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="text-signal hover:underline">[{l.label} ↗]</a>)}
-              {p.status === "published" && (
-                <button className="text-muted-foreground hover:text-signal" onClick={async () => { if (await copyText(toBibtex(p))) toast.success("BibTeX copied"); }}>
-                  [BibTeX]
-                </button>
+              {(
+                <Button variant="ghost" className="text-muted-foreground hover:text-signal" onClick={async () => { if (await copyText(toBibtex(p))) toast.success(ui.bibtexCopied); }}>
+                  {ui.bibtex}
+                </Button>
               )}
             </div>
           </article>
         ))}
       </div>
-      <p className="mt-6 font-mono text-xs text-muted-foreground"><span className="text-amber">presentations ·</span> {presentations}</p>
+      <p className="mt-6 font-mono text-xs text-muted-foreground"><span className="text-amber">{ui.presentations}</span> {presentations}</p>
     </section>
   );
 }
 
-function Projects() {
+export function Projects() {
   return (
-    <section id="projects" aria-labelledby="projects-title" className="scroll-mt-20 py-24">
-      <SectionHead index="03" title="Projects" id="projects" />
+    <section id="projects" className="py-8">
+      
       <div className="grid gap-5 md:grid-cols-2">
         {projects.map((p) => (
           <article key={p.title} className="overflow-hidden rounded-lg border border-border/70 bg-card/60">
@@ -148,10 +147,10 @@ function Projects() {
   );
 }
 
-function Skills() {
+export function Skills() {
   return (
-    <section id="skills" aria-labelledby="skills-title" className="scroll-mt-20 py-24">
-      <SectionHead index="04" title="Skills" id="skills" />
+    <section id="skills" aria-labelledby="skills-title" className="py-8">
+      <SectionHead index="04" title={ui.skills} id="skills" />
       <div className="space-y-4">
         {skills.map((g) => (
           <div key={g.group} className="grid gap-2 md:grid-cols-[140px_1fr]">
@@ -164,23 +163,10 @@ function Skills() {
   );
 }
 
-function About() {
+export function Honors() {
   return (
-    <section id="about" aria-labelledby="about-title" className="scroll-mt-20 py-24">
-      <SectionHead index="05" title="About" id="about" />
-      <div className="grid items-start gap-8 md:grid-cols-[220px_1fr]">
-        <img src={site.profilePhoto} alt="Portrait of Eunchan Hwang" className="aspect-[4/5] w-48 rounded-lg object-cover object-top md:w-full" />
-        <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground">{about}</p>
-      </div>
-      <div className="mt-16"><GallerySection /></div>
-    </section>
-  );
-}
-
-function Honors() {
-  return (
-    <section id="honors" aria-labelledby="honors-title" className="scroll-mt-20 py-24">
-      <SectionHead index="06" title="Honors" id="honors" />
+    <section id="honors" className="py-8">
+      
       <ul className="grid gap-x-10 md:grid-cols-2">
         {honors.map((h) => {
           const [name, detail] = h.split(" — ");
@@ -196,22 +182,3 @@ function Honors() {
   );
 }
 
-function Footer() {
-  return (
-    <footer className="border-t border-border/60 py-14">
-      <ContactRow />
-      <div className="mt-10 flex flex-col justify-between gap-2 font-mono text-[11px] text-muted-foreground md:flex-row">
-        <p>Built with React, React Three Fiber and a custom GLSL diffusion sampler.</p>
-        <p>© 2026 Eunchan Hwang</p>
-      </div>
-    </footer>
-  );
-}
-
-export default function Sections() {
-  return (
-    <main className="relative z-10 mx-auto max-w-5xl px-5 md:px-10">
-      <Work /><Research /><Projects /><Skills /><About /><Honors /><Footer />
-    </main>
-  );
-}

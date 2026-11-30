@@ -10,3 +10,5 @@
 
 - Packed scan data is served byte-for-byte from `/speckle-shapes.png`, decoded asynchronously without color conversion, and shared by WebGL and lite mode; procedural targets remain the failure fallback so text never waits for scans.
 - Particle colors come from global CSS palette tokens; scan luminance drives shader brightness and point size, avoiding per-frame CPU particle loops.
+- Shared route layout owns navigation, route titles and scroll reset; only the home route mounts story canvases, so content pages stay canvas-free.
+- Normalize radiograph framing once after target generation/scan decoding and use a shared pure viewport fit, so depth cannot clip flat scans in either rendering mode.

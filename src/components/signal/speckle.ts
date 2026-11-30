@@ -1,3 +1,4 @@
+import { fitRadiograph } from "./framing";
 /** Binary point-cloud atlas. Never resize, color-correct, or display this PNG. */
 export type Shape = { pos: Float32Array; col: Float32Array; lum: Float32Array };
 export type ParticlePalette = { base: number[]; light: number[]; highlight: number[]; emphasis: number[] };
@@ -63,5 +64,8 @@ export async function loadSpeckleShapes(count: number): Promise<Shape[] | null> 
   })();
   const scans = await atlas;
   if (!scans) return null;
-  return scans.map((shape) => ({ pos: shape.pos.slice(0, count * 3), col: shape.col.slice(0, count * 3), lum: shape.lum.slice(0, count) }));
+  return scans.map((shape, i) => {
+    const sampled = { pos: shape.pos.slice(0, count * 3), col: shape.col.slice(0, count * 3), lum: shape.lum.slice(0, count) };
+    return SCAN_CHAPTERS[i] === 3 ? fitRadiograph(sampled) : sampled;
+  });
 }

@@ -31,8 +31,8 @@ export default function StaticShape({ chapter }: { chapter?: number }) {
       {Array.from({ length: CHAPTER_COUNT }, (_, k) => (
         <svg
           key={k}
-          viewBox="-2.8 -2.6 5.6 5.2"
-          className="absolute inset-y-0 right-0 h-full w-full md:w-[65%] transition-opacity duration-700"
+          viewBox={k === 3 ? "-2.05 -2.05 4.1 4.1" : "-2.8 -2.6 5.6 5.2"}
+          className={k === 3 ? "radiograph-lite absolute transition-opacity duration-700" : "absolute inset-y-0 right-0 h-full w-full md:w-[65%] transition-opacity duration-700"}
           style={{ opacity: k === current ? 1 : 0 }}
         >
           {k === current || Math.abs(k - current) === 1

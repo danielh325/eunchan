@@ -6,6 +6,8 @@ import { CHAPTER_COUNT, computeState, weightOf, particleCountForDevice } from ".
 import { signal, useInStory } from "./store";
 import { loadSpeckleShapes, SCAN_CHAPTERS, SCAN_SCALE } from "./speckle";
 
+import { radiographLayout } from "./framing";
+
 const AUTO_ROTATE = 0.08; // rad/s
 const PARALLAX = 0.15; // rad
 const PRINT_SPEED = 0.35; // layer height units / s
@@ -167,7 +169,11 @@ function Cloud({ count, wrap, labels }: { count: number; wrap: React.RefObject<H
       const area = mobile ? 0.92 : 0.56;
       const sc = Math.min(mobile ? 0.8 : 1, (worldW * area) / 4.6, (worldH * (mobile ? 0.6 : 0.9)) / 4.6);
       o.position.set(mobile ? 0 : worldW * (0.5 - area / 2), mobile ? worldH * 0.17 : 0, 0);
-      o.scale.setScalar(sc);
+      const fit = radiographLayout(size.width, size.height);
+      const xray = weightOf(3, s);
+      o.position.x += (fit.x - o.position.x) * xray;
+      o.position.y += (fit.y - o.position.y) * xray;
+      o.scale.setScalar(sc + (fit.scale - sc) * xray);
     }
 
     if (wrap.current) wrap.current.style.opacity = String(1 - 0.85 * signal.fade);
