@@ -92,10 +92,10 @@ const GallerySection = () => {
           <button
             key={c}
             onClick={() => setFilter(c)}
-            className={`rounded-full px-3 py-1 text-xs font-semibold tracking-wide transition-colors ${
+            className={`rounded-full px-3 py-1 font-mono text-[11px] tracking-wide transition-colors ${
               filter === c
-                ? "bg-foreground text-background"
-                : "bg-secondary text-muted-foreground hover:text-foreground"
+                ? "bg-signal text-background"
+                : "border border-border text-muted-foreground hover:text-foreground"
             }`}
           >
             {c}
@@ -121,12 +121,12 @@ const GallerySection = () => {
               loading="lazy"
               className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105"
             />
-            <div className="pointer-events-none absolute inset-0 flex items-end bg-gradient-to-t from-foreground/70 via-foreground/0 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+            <div className="pointer-events-none absolute inset-0 flex items-end bg-gradient-to-t from-background/85 via-background/0 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100">
               <div className="p-3 text-left">
-                <p className="text-xs font-semibold uppercase tracking-wider text-background/70">
+                <p className="text-xs font-semibold uppercase tracking-wider text-amber font-mono">
                   {p.category}
                 </p>
-                <p className="text-sm text-background">{p.caption}</p>
+                <p className="text-sm text-foreground">{p.caption}</p>
               </div>
             </div>
           </motion.button>
@@ -139,12 +139,12 @@ const GallerySection = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-foreground/90 backdrop-blur-sm p-4"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-background/95 backdrop-blur-sm p-4"
             onClick={() => setOpen(null)}
           >
             <button
               onClick={() => setOpen(null)}
-              className="absolute top-4 right-4 text-background/80 hover:text-background"
+              className="absolute top-4 right-4 text-muted-foreground hover:text-foreground"
               aria-label="Close"
             >
               <X size={28} />
@@ -154,7 +154,7 @@ const GallerySection = () => {
                 e.stopPropagation();
                 setOpen((i) => (i === null ? null : (i - 1 + filtered.length) % filtered.length));
               }}
-              className="absolute left-4 text-background/80 hover:text-background"
+              className="absolute left-4 text-muted-foreground hover:text-foreground"
               aria-label="Previous"
             >
               <ChevronLeft size={32} />
@@ -164,7 +164,7 @@ const GallerySection = () => {
                 e.stopPropagation();
                 setOpen((i) => (i === null ? null : (i + 1) % filtered.length));
               }}
-              className="absolute right-4 text-background/80 hover:text-background"
+              className="absolute right-4 text-muted-foreground hover:text-foreground"
               aria-label="Next"
             >
               <ChevronRight size={32} />
@@ -183,8 +183,8 @@ const GallerySection = () => {
                 alt={filtered[open].caption}
                 className="max-h-[78vh] w-auto rounded-md object-contain"
               />
-              <figcaption className="text-sm text-background/80 text-center">
-                <span className="font-semibold uppercase tracking-wider text-background/60 mr-2">
+              <figcaption className="text-sm text-muted-foreground text-center">
+                <span className="font-semibold uppercase tracking-wider text-amber font-mono mr-2">
                   {filtered[open].category}
                 </span>
                 {filtered[open].caption}

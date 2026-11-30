@@ -1,0 +1,9 @@
+# Project rules
+
+- All site copy lives in typed `src/data/content.ts`; components never hardcode text — so content edits never touch components.
+- Particle story: one `THREE.Points` in `src/components/signal/ParticleField.tsx`; chapter targets from `shapes.ts`; interpolation + noise in the vertex shader driven by `schedule.ts` — no per-frame JS loops over particles (performance).
+- Scroll state is a mutable `signal` object in `signal/store.ts` read inside rAF/useFrame; React only re-renders on chapter change — avoids 60fps re-renders.
+- `schedule.ts` is pure and unit-tested; keep σ/t mapping changes there.
+- Lite mode (static SVG, no WebGL) defaults on for reduced motion, no WebGL, or ≤2 cores; user override persisted in localStorage — content must never depend on the canvas.
+- `/cv` renders the same content data as plain printable HTML for ATS/slow devices.
+- Native scrolling only: chapters are sticky sections; never scroll-jack.
