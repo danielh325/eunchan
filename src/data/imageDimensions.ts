@@ -1,7 +1,7 @@
 import asset0 from "@/assets/hero-3dcure-jpg.webp.asset.json";
 import asset1 from "@/assets/kairos-architecture-png.webp.asset.json";
 import asset2 from "@/assets/kairos-family-png.webp.asset.json";
-import asset3 from "@/assets/kairos-insights-png.webp.asset.json";
+import asset3 from "@/assets/kairos-screens.webp.asset.json";
 import asset4 from "@/assets/paper-kspace-page1-png.webp.asset.json";
 import asset4v0 from "@/assets/paper-kspace-page1-png-480.webp.asset.json";
 import asset4v1 from "@/assets/paper-kspace-page1-png-600.webp.asset.json";
@@ -167,7 +167,7 @@ export const imageDimensions: Record<string, { width: number; height: number; sr
   [asset0.url]: { width: 1920, height: 1080, srcSet: [`${asset0.url} 1920w`].join(", ") },
   [asset1.url]: { width: 1600, height: 480, srcSet: [`${asset1.url} 1600w`].join(", ") },
   [asset2.url]: { width: 414, height: 900, srcSet: [`${asset2.url} 414w`].join(", ") },
-  [asset3.url]: { width: 414, height: 900, srcSet: [`${asset3.url} 414w`].join(", ") },
+  [asset3.url]: { width: 1600, height: 900, srcSet: [`${asset3.url} 1600w`].join(", ") },
   [asset4.url]: { width: 910, height: 1287, srcSet: [`${asset4v0.url} 480w`, `${asset4v1.url} 600w`, `${asset4.url} 910w`].join(", ") },
   [asset5.url]: { width: 935, height: 1210, srcSet: [`${asset5v0.url} 480w`, `${asset5v1.url} 600w`, `${asset5.url} 935w`].join(", ") },
   [asset6.url]: { width: 910, height: 1287, srcSet: [`${asset6v0.url} 480w`, `${asset6v1.url} 600w`, `${asset6.url} 910w`].join(", ") },

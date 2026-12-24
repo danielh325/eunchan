@@ -59,7 +59,7 @@ import paperKspaceAsset from "@/assets/paper-kspace-page1-png.webp.asset.json";
 import paperMixstyleAsset from "@/assets/paper-mixstyle-page1-png.webp.asset.json";
 import paperWolframHandAsset from "@/assets/paper-wolfram-hand-page1-png.webp.asset.json";
 import paperWolframFemAsset from "@/assets/paper-wolfram-fem-page1-png.webp.asset.json";
-import kairosInsightsAsset from "@/assets/kairos-insights-png.webp.asset.json";
+import kairosScreensAsset from "@/assets/kairos-screens.webp.asset.json";
 import logoDiana from "@/assets/logos/diana.webp.asset.json";
 import logoRsna from "@/assets/logos/rsna.webp.asset.json";
 import logoConrad from "@/assets/logos/conrad.webp.asset.json";
@@ -109,7 +109,7 @@ const paperKspace = paperKspaceAsset.url;
 const paperMixstyle = paperMixstyleAsset.url;
 const paperWolframHand = paperWolframHandAsset.url;
 const paperWolframFem = paperWolframFemAsset.url;
-const kairosInsights = kairosInsightsAsset.url;
+const kairosScreens = kairosScreensAsset.url;
 
 export type LinkItem = { label: string; href: string };
 export type Metric = { label: string; value: string };
@@ -315,8 +315,8 @@ export function toBibtex(p: Publication) {
 
 export const projects: Project[] = [
   {
-    title: "Kairos", area: "Software", tag: "Hackathon project · iOS", image: kairosInsights,
-    imageAlt: "Kairos Insights screen showing predicted pickup times",
+    title: "Kairos", area: "Software", tag: "Hackathon project · iOS", image: kairosScreens,
+    imageAlt: "Three Kairos screens: the shared free-time timeline, the best time to call the family, and a dial of when you pick up",
     problem: "Families across time zones miss each other's calls.",
     approach: "Learns pickup patterns and uses Thompson sampling to schedule family calls fairly across time zones.",
     result: "In simulation, 34–36% all-answer calls versus 29% for the typed schedule.",
