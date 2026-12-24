@@ -1,3 +1,32 @@
+import photoChiPoster from "@/assets/gallery/chi-poster-jpeg.webp.asset.json";
+import photoChiBooth from "@/assets/gallery/chi-booth-jpeg.webp.asset.json";
+import photoHandProsthetic from "@/assets/gallery/hand-prosthetic-jpeg.webp.asset.json";
+import photoOrthosisSuite from "@/assets/gallery/orthosis-suite-png.webp.asset.json";
+import photoCast from "@/assets/gallery/cast-png.webp.asset.json";
+import photoFingerSplints from "@/assets/gallery/finger-splints-png.webp.asset.json";
+import photoWristBraceBrown from "@/assets/gallery/wrist-brace-brown-png.webp.asset.json";
+import photoProstheticHandTan from "@/assets/gallery/prosthetic-hand-tan-png.webp.asset.json";
+import photoThumbSplint from "@/assets/gallery/thumb-splint-png.webp.asset.json";
+import photoGreenSplint from "@/assets/gallery/green-splint-png.webp.asset.json";
+import photoYellowVoronoiBrace from "@/assets/gallery/yellow-voronoi-brace-jpeg.webp.asset.json";
+import photoFittingPatient from "@/assets/gallery/fitting-patient-jpeg.webp.asset.json";
+import photoPrintingMakerbot from "@/assets/gallery/printing-makerbot-jpeg.webp.asset.json";
+import photoSlicerPreview from "@/assets/gallery/slicer-preview-jpeg.webp.asset.json";
+import photoFittingCloseup from "@/assets/gallery/fitting-closeup-png.webp.asset.json";
+import photoCadHousing from "@/assets/gallery/cad-housing-png.webp.asset.json";
+import photoCadHandMesh from "@/assets/gallery/cad-hand-mesh-png.webp.asset.json";
+import photo5KmRunPoster from "@/assets/gallery/5km-run-poster-png.webp.asset.json";
+import photoHospitalScan from "@/assets/gallery/hospital-scan-png.webp.asset.json";
+import photoChristmasConcert from "@/assets/gallery/christmas-concert-jpg.webp.asset.json";
+import photoEthiopiaComputerLab from "@/assets/gallery/ethiopia-computer-lab-jpg.webp.asset.json";
+import photoEthiopiaClassroom from "@/assets/gallery/ethiopia-classroom-jpg.webp.asset.json";
+import photoViolinSolo from "@/assets/gallery/violin-solo-jpg.webp.asset.json";
+import photoPianoPerformance from "@/assets/gallery/piano-performance-jpg.webp.asset.json";
+import photoEthiopiaTeam from "@/assets/gallery/ethiopia-team-jpg.webp.asset.json";
+import photoChildhoodPortrait from "@/assets/gallery/childhood-portrait-png.webp.asset.json";
+import photoVrWorkshop from "@/assets/gallery/vr-workshop-jpg.webp.asset.json";
+import photoMuralPainting from "@/assets/gallery/mural-painting-jpg.webp.asset.json";
+import photoVexRobot from "@/assets/gallery/vex-robot-jpeg.webp.asset.json";
 import logo3dcureAsset from "@/assets/logos/3dcure-png.webp.asset.json";
 import logoAhriAsset from "@/assets/logos/ahri-png.webp.asset.json";
 import logoAsanAsset from "@/assets/logos/asan-png.webp.asset.json";
@@ -94,53 +123,51 @@ export type WorkItem = {
 };
 export type Publication = {
   key: string; authors: string[]; title: string; venue: string; series?: string; publisher?: string; year?: number;
-  chip?: string; chips?: string[]; summary?: string; note?: string; citedBy?: number; image?: string;
+  results?: Metric[]; summary?: string; note?: string; citedBy?: number; image?: string;
   status: "published" | "in-prep"; bibType?: "inproceedings" | "misc"; links: LinkItem[];
 };
+export const projectAreas = ["AI & imaging", "Hardware", "Software", "Data science"] as const;
+export type ProjectArea = (typeof projectAreas)[number];
 export type Project = {
-  title: string; tag: string; image?: string;
+  title: string; tag: string; area: ProjectArea; image?: string;
   imageAlt?: string;
+  illustration?: "lungs" | "sites" | "genome" | "qubit" | "screening" | "basketball" | "earth" | "journal" | "web";
   summary?: string; problem?: string; approach?: string; result?: string;
   tags: string[]; links: LinkItem[];
 };
 
 export const site = {
   name: "Eunchan Hwang",
-  positioning: "I build medical-imaging AI and prosthetics that people can trust.",
-  tagline: "I build medical-imaging AI and prosthetics that people can trust.",
-  credentials: "BME + CS @ Duke · Karsh International Scholar",
+  positioning: "I build AI for medical scans and design lower-cost prosthetics.",
+  credentials: "Biomedical engineering & computer science at Duke · Karsh International Scholar",
   email: "eunchan.hwang@duke.edu",
   github: "https://github.com/danielh325",
   linkedin: "https://www.linkedin.com/in/eunchan-hwang",
   scholar: "https://scholar.google.com/citations?user=YrZVmdQAAAAJ",
   resume: `${import.meta.env.BASE_URL}Eunchan_Hwang_Resume_CV.pdf`,
-  url: import.meta.env.VITE_SITE_URL ?? "https://eunchan.lovable.app",
+  url: import.meta.env.VITE_SITE_URL ?? "https://danielh325.github.io/eunchan",
   profilePhoto,
 };
 
 export const chapters: Chapter[] = [
   {
-    id: "noise", name: "Noise", t: 1000, kicker: "t = 1000 · pure noise",
+    id: "noise", name: "Noise", t: 1000, kicker: "Signal from noise",
     heading: site.name, body: [site.positioning], metrics: [
       { label: "degree", value: "BME + CS" }, { label: "MICCAI 2026", value: "2 papers" }, { label: "scholarship", value: "Karsh" },
     ],
   },
   {
-    id: "origins", name: "Origins", t: 860, kicker: "t = 860 · origins",
-    heading: "Raised across Seoul, Sri Lanka, Tanzania and Ethiopia.",
-    body: ["I grew up in Seoul, Sri Lanka, Tanzania and Addis Ababa, and speak English and Korean fluently, with elementary Spanish and Amharic."],
-    metrics: [{ label: "IB diploma", value: "44/45" }, { label: "places", value: "6" }, { label: "languages", value: "4" }],
+    id: "origins", name: "Origins", t: 860, kicker: "Origins",
+    heading: "I grew up across Sri Lanka, Tanzania, and Ethiopia.",
+    body: ["Addis Ababa is where I began building devices for people who struggled to afford a prosthesis."],
+    metrics: [{ label: "places", value: "6" }, { label: "languages", value: "4" }],
   },
   {
-    id: "hands", name: "Hands", t: 715, kicker: "t = 715 · 3D CURE",
-    heading: "I print hands and braces for patients who can't afford them.",
-    body: [
-      "I founded 3D CURE in March 2024 to build 3D-printed prosthetic hands and braces.",
-      "The project has served 150+ patients at about 60% lower cost, with MOUs with 5 hospitals and 2 med-tech firms.",
-      "It raised $5,000 with the NGO Dumari and is an NVIDIA Inception member.",
-    ],
-    metrics: [{ label: "patients fitted", value: "150+" }, { label: "cost reduction", value: "~60%" }, { label: "hospital MOUs", value: "5" }],
-    links: [{ label: "3d-cure.vercel.app ↗", href: "https://3d-cure.vercel.app/" }],
+    id: "hands", name: "Hands", t: 715, kicker: "3D CURE",
+    heading: "A prosthetic hand people could afford.",
+    body: ["I founded 3D CURE in 2024 to make 3D-printed hands and braces. We partnered with hospitals to fit the devices and have served more than 150 patients at about 60% lower cost."],
+    metrics: [{ label: "patients served", value: "150+" }, { label: "cost reduction", value: "~60%" }, { label: "hospital agreements", value: "5" }],
+    links: [{ label: "Visit 3D CURE ↗", href: "https://3d-cure.vercel.app/" }],
     thumbs: [
       { src: imgVoronoi, alt: "Yellow 3D-printed Voronoi mesh hand brace" },
       { src: imgHand, alt: "Fitted 3D-printed prosthetic hand" },
@@ -148,54 +175,35 @@ export const chapters: Chapter[] = [
     ],
   },
   {
-    id: "lungs", name: "Lungs", t: 570, kicker: "t = 570 · chest X-ray + MRI",
-    heading: "I test my models on hospitals they have never seen.",
-    body: [
-      "For TB screening, I adapted a frozen RAD-DINO chest X-ray foundation model with LoRA (rank 16, alpha 16) on attention and MLP linear layers.",
-      "Leave-one-imaging-modality-out validation, lung-field cropping, random convolutions and Fourier amplitude perturbation address domain shift; F1 reached 0.99 internally, 0.90 on Shenzhen and Montgomery, and 0.83 on the held-out multi-country challenge set.",
-      "For 0.064 T pediatric brain MRI quality assessment (LISA 2026 Task 1a, 244 patients, seven artifact types), physics-based 2-D k-space synthesis, orientation-aware classification, attention-based slice aggregation and MambaOut-Small at 256×256 reached 0.83 micro-F1 on validation.",
-    ],
-    metrics: [
-      { label: "internal F1", value: "0.99" }, { label: "external F1", value: "0.90" },
-      { label: "challenge F1", value: "0.83" }, { label: "RSNA 2026", value: "top 1%" },
-    ],
-  },
-  {
-    id: "genome", name: "Genome", t: 430, kicker: "t = 430 · M. tuberculosis",
-    heading: "Which mutations let tuberculosis survive the drugs?",
-    body: [
-      "At AHRI, I analyzed about 100 M. tuberculosis isolates and matched variants against the WHO mutation catalogue.",
-      "Jaccard-distance K-Modes clustering identified 3 candidate resistance genes: Rv3785, Rv0750 and ppsA.",
-    ],
-    metrics: [{ label: "isolates", value: "~100" }, { label: "novel candidates", value: "3" }],
-  },
-  {
-    id: "uncertainty", name: "Uncertainty", t: 285, kicker: "t = 285 · conformal prediction",
-    heading: "A CT model should flag its own uncertain cases.",
-    body: [
-      "At Duke CVIT with Prof. Joseph Lo, I work on domain generalization for CT AI with conformal prediction.",
-      "GAN and diffusion counterfactuals probe the race signal in Merlin CT embeddings.",
-    ],
-    metrics: [{ label: "lab", value: "Duke CVIT" }, { label: "method", value: "conformal" }],
-  },
-  {
-    id: "mouse", name: "Mouse", t: 140, kicker: "t = 140 · preclinical imaging",
-    heading: "I designed and printed the beds that hold the mice still.",
-    body: [
-      "At Stanford SCI³ with Dr. Frezghi Habte, I developed CT/PET segmentation and presented the work as a WMIC 2026 poster.",
-      "I also built DICOM compression and a PACS pipeline for BiRAT, and designed 3D-printed mouse beds for imaging.",
-    ],
-    metrics: [{ label: "lab", value: "Stanford SCI³" }, { label: "poster", value: "WMIC 2026" }, { label: "pipeline", value: "DICOM → PACS" }],
+    id: "mouse", name: "Mouse", t: 570, kicker: "Preclinical imaging",
+    heading: "From building devices to working with scans.",
+    body: ["At Stanford’s preclinical imaging lab, I developed software to segment CT and PET scans and built a pipeline to compress and archive the images."],
+    metrics: [{ label: "imaging lab", value: "Stanford SCI³" }, { label: "poster", value: "WMIC 2026" }],
     links: [{ label: "Stanford SCI³ ↗", href: "https://med.stanford.edu/sci3.html" }],
   },
   {
-    id: "signal", name: "Signal", t: 0, kicker: "t = 0 · signal",
-    heading: "What I've built so far.",
-    body: [
-      "Two MICCAI 2026 workshop papers evaluate TB screening and MRI quality under domain shift.",
-      "3D CURE combines 3D printing and clinical partnerships to deliver prosthetics and braces at lower cost.",
-    ],
-    metrics: [{ label: "papers", value: "2" }, { label: "patients", value: "150+" }, { label: "isolates", value: "~100" }],
+    id: "lungs", name: "Lungs", t: 430, kicker: "Chest X-rays",
+    heading: "Will a model hold up at a different hospital?",
+    body: ["I adapted a chest X-ray model to screen for tuberculosis. Its F1 score fell from 0.99 on internal data to 0.83 on a held-out multi-country challenge set."],
+    metrics: [{ label: "internal F1", value: "0.99" }, { label: "external F1", value: "0.90" }, { label: "challenge F1", value: "0.83" }],
+  },
+  {
+    id: "genome", name: "Genome", t: 285, kicker: "Genomics",
+    heading: "What can genetics tell us about drug resistance?",
+    body: ["At the Armauer Hansen Research Institute, I studied genetic patterns associated with tuberculosis drug resistance. The work drew me toward a broader question of how computation can support biological research."],
+    metrics: [],
+  },
+  {
+    id: "uncertainty", name: "Uncertainty", t: 140, kicker: "Duke CVIT",
+    heading: "When should a CT model ask for a second look?",
+    body: ["At Duke, I study how conformal prediction can flag uncertain CT predictions. I also examine what demographic information imaging models encode."],
+    metrics: [],
+  },
+  {
+    id: "signal", name: "Signal", t: 0, kicker: "Signal",
+    heading: "What it takes to work in a clinic.",
+    body: ["Two MICCAI workshop papers test how screening and scan quality models behave when the data changes. 3D CURE tests a different kind of constraint: what a hospital can make and a patient can afford."],
+    metrics: [],
   },
 ];
 
@@ -208,8 +216,7 @@ export const experienceGroups: ExperienceGroup[] = [
     { org: "MI2RL, Asan Medical Center", role: "AI Engineering Research Intern", dates: "Jun 2026–Present", location: "Seoul", pi: "Namkug Kim", logo: logoAsan, impact: "Thyroid ultrasound pipeline over ~240,000 images.", bullets: ["Foundation-model embeddings, Attentional CNN + FiLM, and active learning.", "Two sole-author MICCAI 2026 workshop papers; top 1% in RSNA 2026 Knee."], tags: [] },
     { org: "MIT Critical Data", role: "Student Researcher", dates: "May 2026–Present", employment: "Part-time", logo: logoMitCriticalData, impact: "Bias in HIV therapy guidelines.", bullets: ["Reducing large clinical datasets via coreset selection."], tags: [] },
     { org: "Bioinformatics Dept., Armauer Hansen Research Institute", role: "Visiting Researcher", dates: "Feb 2026–Present", location: "Addis Ababa", logo: logoAhri, impact: "Pipeline on ~100 M. tuberculosis isolates using WHO catalogue + Jaccard K-Modes.", bullets: ["Three novel resistance candidates: Rv3785, Rv0750, ppsA; manuscript in preparation."], tags: [] },
-    { org: "Stanford Center for Innovation in In-Vivo Imaging (SCi3), Stanford School of Medicine", role: "Research Assistant", dates: "Aug 2024–Oct 2026", location: "Remote", pi: "Frezghi Habte", logo: logoStanfordMedicine, impact: "CT/PET segmentation in Imalytics and a novel MRI mouse bed.", bullets: ["DICOM compression/PACS pipelines for BiRAT; poster at WMIC 2026."], tags: [] },
-    { org: "Molecular Imaging Techniques, Stanford School of Medicine", role: "Summer Fellow", dates: "Jun–Aug 2025", logo: logoStanfordMedicine, impact: "Symposium talk on AI-driven medical image analysis.", bullets: [], tags: [] },
+    { org: "Stanford School of Medicine", role: "Research Assistant & Summer Fellow", dates: "Aug 2024–Oct 2026", logo: logoStanfordMedicine, impact: "CT/PET segmentation in Imalytics and a novel MRI mouse bed.", bullets: ["Research Assistant, Center for Innovation in In-Vivo Imaging (SCi3), remote, PI Frezghi Habte: DICOM compression/PACS pipelines for BiRAT; poster at WMIC 2026.", "Summer Fellow, Molecular Imaging Techniques (Jun–Aug 2025): symposium talk on AI-driven medical image analysis."], tags: [] },
     { org: "Wolfram", role: "Wolfram High School Summer Research Fellow", dates: "Jun–Jul 2025", location: "Boston", logo: logoWolframSummer, impact: "Prosthetic-hand grasp maps and inverse kinematics.", bullets: ["Below-knee prosthetic FEM + gait simulation; presented at WTC 2025."], tags: [] },
     { org: "ThinkNeuro", role: "Student Researcher", dates: "Jun–Aug 2025", impact: "Bibliometric study of neural-interface technology for neuroprosthetics.", bullets: [], tags: [] },
   ] },
@@ -225,6 +232,18 @@ export const experienceGroups: ExperienceGroup[] = [
     { org: "Developers Ethiopia", role: "President & Lead Developer", dates: "Aug 2023–May 2025", logo: logoDevelopersEthiopia, impact: "Refurbished and donated 40+ computers to under-resourced schools.", bullets: [], tags: [] },
   ] },
 ];
+/** Places named in the record, for the globe on the Work page. */
+export const workPlaces: { name: string; match: RegExp; lat: number; lon: number }[] = [
+  { name: "Addis Ababa", match: /Addis/, lat: 9.03, lon: 38.74 },
+  { name: "Durham", match: /Durham|Duke/, lat: 35.99, lon: -78.9 },
+  { name: "Seoul", match: /Seoul/, lat: 37.57, lon: 126.98 },
+  { name: "Boston", match: /Boston/, lat: 42.36, lon: -71.06 },
+  { name: "Prague", match: /Prague/, lat: 50.08, lon: 14.44 },
+  { name: "Dar es Salaam", match: /Dar es Salaam/, lat: -6.79, lon: 39.21 },
+];
+/** The place an entry states, or null when it was remote or names none. */
+export const placeOf = (...text: (string | undefined)[]) => workPlaces.find((place) => place.match.test(text.join(" ")))?.name ?? null;
+
 export const work: WorkItem[] = experienceGroups.flatMap((g) => g.items);
 
 export type EducationItem = { institution: string; degree: string; dates: string; detail?: string; activities?: string[]; logo?: string };
@@ -239,8 +258,7 @@ export const publications: Publication[] = [
     key: "hwang2026tb", authors: ["Hwang, E."], year: 2026, status: "published", bibType: "inproceedings",
     title: "Domain-Aware Tuberculosis Screening with a LoRA-Adapted Chest X-Ray Foundation Model",
     venue: "MICCAI 2026 Workshops (TREAT-MMTB)", series: "LNCS 17265", publisher: "Springer", image: paperTbLora,
-    chip: "F1 0.99 internal · 0.90 external · 0.83 challenge set",
-    chips: ["F1 0.99 internal", "0.90 external", "0.83 challenge set"],
+    results: [{ label: "Internal F1", value: "0.99" }, { label: "External F1", value: "0.90" }, { label: "Challenge-set F1", value: "0.83" }],
     summary: "A frozen RAD-DINO chest X-ray foundation model was adapted with LoRA (rank 16, alpha 16) on attention and MLP linear layers. Leave-one-imaging-modality-out validation, lung-field cropping, random convolutions and Fourier amplitude perturbation address domain shift. F1 reached 0.99 internally, 0.90 on the external Shenzhen and Montgomery sets and 0.83 on the held-out multi-country challenge set.",
     links: [],
   },
@@ -248,8 +266,7 @@ export const publications: Publication[] = [
     key: "hwang2026kspace", authors: ["Hwang, E."], year: 2026, status: "published", bibType: "inproceedings",
     title: "Physics-Aware k-Space Artifact Simulation for Quality Assessment of Ultra-Low-Field Pediatric Brain MRI",
     venue: "MICCAI 2026 Workshops (LISA)", series: "LNCS 17257", publisher: "Springer", image: paperKspace,
-    chip: "0.83 micro-F1 · 0.064 T MRI · 244 patients",
-    chips: ["0.83 micro-F1", "0.064 T MRI", "244 patients"],
+    results: [{ label: "Micro-F1", value: "0.83" }, { label: "MRI field strength", value: "0.064 T" }, { label: "Patients", value: "244" }],
     summary: "This study assesses 0.064 T pediatric brain MRI quality for LISA 2026 Task 1a across 244 patients and seven artifact types. Physics-based synthesis creates zipper, motion and banding artifacts in 2-D k-space. An orientation-aware classifier with attention-based slice aggregation and fine-tuned MambaOut-Small at 256×256 achieved 0.83 micro-F1 on validation.",
     links: [],
   },
@@ -262,7 +279,7 @@ export const publications: Publication[] = [
   {
     key: "hwang2025mixstyle", authors: ["Hwang, E."], year: 2025, status: "published", bibType: "inproceedings",
     title: "Domain Generalization of Tuberculosis Detection in Chest X-Rays through MixStyle and Multi-Level Augmentation",
-    venue: "MDPI Diagnostics Sci-Forum / SSRN", chip: "Shenzhen acc 66% → 89%", image: paperMixstyle,
+    venue: "MDPI Diagnostics Sci-Forum / SSRN", results: [{ label: "Shenzhen accuracy", value: "66% → 89%" }], image: paperMixstyle,
     note: "IRIS CS Research Fellowship, mentored by Prof. Eric Sakk (Cornell)", citedBy: 3,
     links: [
       { label: "Paper", href: "https://sciforum.net/paper/33925" },
@@ -298,7 +315,7 @@ export function toBibtex(p: Publication) {
 
 export const projects: Project[] = [
   {
-    title: "Kairos", tag: "Hackathon project · iOS", image: kairosInsights,
+    title: "Kairos", area: "Software", tag: "Hackathon project · iOS", image: kairosInsights,
     imageAlt: "Kairos Insights screen showing predicted pickup times",
     problem: "Families across time zones miss each other's calls.",
     approach: "Learns pickup patterns and uses Thompson sampling to schedule family calls fairly across time zones.",
@@ -307,15 +324,15 @@ export const projects: Project[] = [
     links: [{ label: "GitHub →", href: "https://github.com/Loph8/kairo" }],
   },
   {
-    title: "3D CURE", tag: "Social impact · Hardware", image: project3dcure,
+    title: "3D CURE", area: "Hardware", tag: "Social impact · Hardware", image: project3dcure,
     problem: "Prosthetics are unaffordable for most amputees in Ethiopia.",
     approach: "Scan-to-print workflow for prosthetics and braces, partnered with hospitals for fitting.",
     result: "150+ patients fitted at ~60% lower cost; 5 hospital MOUs.",
     tags: ["Fusion 360", "3D printing", "Clinical partnerships"],
-    links: [{ label: "Website ↗", href: "https://3d-cure.vercel.app/" }],
+    links: [{ label: "Website ↗", href: "https://3d-cure.vercel.app/" }, { label: "GitHub →", href: "https://github.com/danielh325/3D-CURE-website" }],
   },
   {
-    title: "Prosthetic Hand Kinematics", tag: "Wolfram · Computational", image: projectWolfram,
+    title: "Prosthetic Hand Kinematics", area: "Hardware", tag: "Wolfram · Computational", image: projectWolfram,
     problem: "Wrist-driven prosthetic hands need predictable grasps.",
     approach: "Modeled wrist-driven kinematics, grasp maps and force-closure in Wolfram Language.",
     result: "Published on Wolfram Community.",
@@ -323,15 +340,15 @@ export const projects: Project[] = [
     links: [{ label: "Wolfram Community ↗", href: "https://community.wolfram.com/groups/-/m/t/3503134" }],
   },
   {
-    title: "BiRAT DICOM / PACS pipeline", tag: "Stanford SCI3 · Infra", image: projectStanford,
+    title: "BiRAT DICOM / PACS pipeline", area: "AI & imaging", tag: "Stanford SCI3 · Infra", image: projectStanford,
     problem: "Preclinical CT/PET studies produce large DICOM volumes that are slow to store and share.",
     approach: "Wrote DICOM compression software and PACS backup pipelines, plus CV-based CT/PET segmentation.",
     result: "Presented at WMIC 2026 (poster) and Rice Innovation for Healthcare Access 2025.",
     tags: ["Python", "pydicom", "PACS", "Segmentation"],
-    links: [{ label: "Stanford SCI3 ↗", href: "https://med.stanford.edu/sci3.html" }],
+    links: [{ label: "Stanford SCI3 ↗", href: "https://med.stanford.edu/sci3.html" }, { label: "GitHub →", href: "https://github.com/danielh325/BiRAT-Compression" }],
   },
   {
-    title: "Below-Knee Prosthetic: FEM + SLIP", tag: "Biomechanics", image: projectSpringmass,
+    title: "Below-Knee Prosthetic: FEM + SLIP", area: "Hardware", tag: "Biomechanics", image: projectSpringmass,
     problem: "A below-knee prosthesis must be strong enough for body weight yet compliant enough for natural gait.",
     approach: "FEM stress/strain under stance-phase load + a spring-loaded inverted pendulum (SLIP) model extended to a two-segment hip–knee system.",
     result: "Derived how effective leg stiffness varies with joint stiffness and knee angle across a stride.",
@@ -339,9 +356,76 @@ export const projects: Project[] = [
     links: [{ label: "Wolfram Community ↗", href: "https://community.wolfram.com/groups/-/m/t/3641221" }],
   },
   {
-    title: "EatAway", tag: "Startup · YES Fellowship", image: projectEataway,
+    title: "EatAway", area: "Software", tag: "Startup · YES Fellowship", image: projectEataway,
     summary: "Entrepreneur-in-residence, Yale Entrepreneurial Society Fellowship 2026 — building an AI-driven food platform.",
-    tags: [], links: [],
+    tags: ["TypeScript", "React", "Supabase", "Gemini vision"], links: [{ label: "GitHub →", href: "https://github.com/danielh325/eataway-nutriscan" }],
+  },
+  {
+    title: "TB detection with foundation models", area: "AI & imaging", tag: "MICCAI 2026 · TREAT-MMTB", illustration: "lungs",
+    problem: "Tuberculosis screening models must find disease and cavities on chest X-rays from many hospitals.",
+    approach: "LoRA-adapted RAD-DINO, CheXFound and EVA-X for detection, nnU-Net for cavity segmentation, run with Docker and SLURM.",
+    result: "F1 0.993 on TB detection.",
+    tags: ["PyTorch", "LoRA", "nnU-Net", "SLURM"],
+    links: [{ label: "GitHub →", href: "https://github.com/danielh325/eunchan_tb" }],
+  },
+  {
+    title: "TB screening across hospitals", area: "AI & imaging", tag: "Domain generalization", illustration: "sites",
+    problem: "A chest X-ray model trained at one site loses accuracy at another.",
+    approach: "DenseNet-121 with MixStyle and multi-level augmentation.",
+    result: "External Shenzhen accuracy rose from 0.66 to 0.90.",
+    tags: ["PyTorch", "DenseNet", "MixStyle"],
+    links: [{ label: "GitHub →", href: "https://github.com/danielh325/TB-CNN-model" }],
+  },
+  {
+    title: "Rare disease diagnosis", area: "Data science", tag: "MVA Hackathon 2026", illustration: "genome",
+    problem: "Find the genetic cause of a child's rare disease and suggest treatments.",
+    approach: "Variant analysis and Exomiser, then drug-repurposing candidates ranked with TxGNN knowledge graphs.",
+    result: "Solved the BUB1B diagnosis, scoring 100/100 against the clinical answer key.",
+    tags: ["Python", "Exomiser", "TxGNN"],
+    links: [{ label: "GitHub →", href: "https://github.com/danielh325/EVA_MVA2026" }],
+  },
+  {
+    title: "Cat qubit simulation", area: "Data science", tag: "DuQuantum 2026 · Alice & Bob", illustration: "qubit",
+    problem: "Characterize dissipatively stabilized cat qubits.",
+    approach: "Simulated bit- and phase-flip times, buffer readout and state preparation with dynamiqs.",
+    result: "Backed by 400+ tests.",
+    tags: ["Python", "dynamiqs", "Quantum"],
+    links: [{ label: "GitHub →", href: "https://github.com/danielh325/Alice-Bob-Challenge-BSE" }],
+  },
+  {
+    title: "Malnutrition screening", area: "AI & imaging", tag: "Child health", illustration: "screening",
+    problem: "Screen children for severe acute malnutrition.",
+    approach: "Tabular risk models (XGBoost, random forest, SVM) with class-imbalance handling, plus a ResNet-50 image classifier.",
+    tags: ["Python", "XGBoost", "ResNet-50"],
+    links: [{ label: "GitHub →", href: "https://github.com/danielh325/SAM-Malnutrition" }],
+  },
+  {
+    title: "College basketball prediction", area: "Data science", tag: "UPenn data science", illustration: "basketball",
+    problem: "Predict college basketball game outcomes.",
+    approach: "Custom Elo ratings, regression, a PyMC Bayesian model and an attention-LSTM.",
+    result: "Evaluated with Brier score and log loss.",
+    tags: ["Python", "PyMC", "LSTM"],
+    links: [{ label: "GitHub →", href: "https://github.com/danielh325/UPENN-Data-Science" }],
+  },
+  {
+    title: "GeoNDC Monitor", area: "Data science", tag: "Teens in AI challenge", illustration: "earth",
+    problem: "Track air quality across Africa.",
+    approach: "Climate dashboard for 54 African countries built with Leaflet and Chart.js, with LightGBM NO₂ anomaly detection.",
+    tags: ["JavaScript", "Leaflet", "LightGBM"],
+    links: [{ label: "GitHub →", href: "https://github.com/danielh325/Teens-in-AI-challenge" }],
+  },
+  {
+    title: "Teen Research Association", area: "Software", tag: "Web platform", illustration: "journal",
+    problem: "Students need a place to find research opportunities and publish.",
+    approach: "Opportunities board, a Supabase-backed student journal and a conference hub.",
+    tags: ["TypeScript", "React", "Supabase", "Tailwind"],
+    links: [{ label: "GitHub →", href: "https://github.com/danielh325/teenresearchassociation" }],
+  },
+  {
+    title: "Early websites", area: "Software", tag: "HTML & CSS · 2022–2023", illustration: "web",
+    summary: "My first websites: a personal homepage (2022) and a multi-page school site (2023), written in plain HTML and CSS.",
+    tags: ["HTML", "CSS"],
+    links: [{ label: "Homepage →", href: "https://github.com/danielh325/danielh325.github.io" }, { label: "School site →", href: "https://github.com/danielh325/IST-website" }],
   },
 ];
 
@@ -355,61 +439,65 @@ export const skills: SkillGroup[] = [
   { group: "Spoken", items: ["English and Korean (fluent)", "Spanish and Amharic (elementary)"] },
 ];
 
-export const about =
-  "I study biomedical engineering and computer science at Duke as a Karsh International Scholar. My work spans medical-imaging AI, domain generalization, tuberculosis genomics and 3D-printed prosthetics, including two MICCAI 2026 workshop papers and 3D CURE. I also play violin and piano.";
+export const aboutWork =
+  "I’m a Karsh International Scholar studying biomedical engineering and computer science at Duke. My current research focuses on how imaging models behave when the patients, scanners, or hospitals change.";
+export const aboutAside = "I also play violin and piano.";
+export const about = `${aboutWork} ${aboutAside}`;
 
-export type Honor = { year: string; title: string; issuer?: string; note?: string; description?: string; logo?: string };
+export type AwardKind = "scholarship" | "competition" | "award" | "program";
+export const awardKinds: Record<AwardKind, string> = { scholarship: "Scholarship", competition: "Competition", award: "Award", program: "Program" };
+export type Honor = { kind: AwardKind; year: string; title: string; issuer?: string; note?: string; description?: string; logo?: string };
 export const awards: Honor[] = [
   {
-    year: "2026", title: "Karsh International Scholarship", issuer: "Duke University", note: "Full-merit", logo: logoDuke,
+    kind: "scholarship", year: "2026", title: "Karsh International Scholarship", issuer: "Duke University", note: "Full-merit", logo: logoDuke,
     description: "Duke's merit scholarship for international students. Covers tuition, room, board and fees, plus three funded summers. Nine Karsh scholars were named in the Class of 2030.",
   },
   {
-    year: "2026", title: "Diana Award", logo: logoDiana.url,
+    kind: "award", year: "2026", title: "Diana Award", logo: logoDiana.url,
     description: "Established in 1999 in memory of Diana, Princess of Wales, to recognise young people for social action and humanitarian work. The 2026 roll of honour named 198 recipients from 44 countries.",
   },
   {
-    year: "2026", title: "RSNA Knee Abnormality Detection AI Challenge", issuer: "RSNA", note: "Top 1% of 6,000+ teams", logo: logoRsna.url,
+    kind: "competition", year: "2026", title: "RSNA Knee Abnormality Detection AI Challenge", issuer: "RSNA", note: "Top 1% of 6,000+ teams", logo: logoRsna.url,
     description: "The Radiological Society of North America's annual medical-imaging machine-learning competition, hosted on Kaggle.",
   },
   {
-    year: "2026", title: "Conrad Challenge Innovator & Finalist", note: "Health & Nutrition (Conrad)", logo: logoConrad.url,
+    kind: "competition", year: "2026", title: "Conrad Challenge Innovator & Finalist", note: "Health & Nutrition (Conrad)", logo: logoConrad.url,
     description: "Global innovation and entrepreneurship competition for teams aged 13 to 18, run by Space Center Houston. Finalists are the judges' top teams in each category, invited to pitch at the Innovation Summit at Space Center Houston.",
   },
   {
-    year: "2026", title: "AISA Award for Excellence", issuer: "Association of International Schools in Africa", logo: logoAisa.url,
+    kind: "award", year: "2026", title: "AISA Award for Excellence", issuer: "Association of International Schools in Africa", logo: logoAisa.url,
     description: "Given by the Association of International Schools in Africa to a final-year student for academic achievement, leadership, integrity and service.",
   },
   {
-    year: "2026", title: "Young Planet Leader", note: "April · for 3D CURE",
+    kind: "program", year: "2026", title: "Young Planet Leader", note: "April · for 3D CURE",
     description: "Youth programme of the nonprofit Heal The Planet that features young environmental leaders.",
   },
   {
-    year: "2026", title: "AISA Connie Buford Community Engagement Student Leader Award", issuer: "AISA", note: "$1,500 grant", logo: logoAisa.url,
+    kind: "award", year: "2026", title: "AISA Connie Buford Community Engagement Student Leader Award", issuer: "AISA", note: "$1,500 grant", logo: logoAisa.url,
     description: "AISA's award for outstanding service-learning leadership, with a US$1,500 project grant.",
   },
   {
-    year: "2026", title: "Diamond Challenge Semi-Finalist", logo: logoDiamond.url,
+    kind: "competition", year: "2026", title: "Diamond Challenge Semi-Finalist", logo: logoDiamond.url,
     description: "University of Delaware Horn Entrepreneurship's global high-school entrepreneurship competition, with $100,000 in annual awards. More than 7,400 teams from 137 countries have taken part.",
   },
   {
-    year: "2026", title: "UNESCO BeChangeMaker Top 30", logo: logoWorldskills.url,
+    kind: "program", year: "2026", title: "UNESCO BeChangeMaker Top 30", logo: logoWorldskills.url,
     description: "Social-entrepreneurship accelerator run by WorldSkills and the HP Foundation, supported by UNESCO-UNEVOC. 30 teams were selected from 700 applications across 77 countries in 2026.",
   },
   {
-    year: "2026", title: "LaunchX AwardX 3rd Place", logo: logoLaunchx.url,
+    kind: "competition", year: "2026", title: "LaunchX AwardX 3rd Place", logo: logoLaunchx.url,
     description: "Pitch competition run by LaunchX, the entrepreneurship programme that began at MIT in 2012.",
   },
   {
-    year: "2025", title: "International Engineering Olympiad Gold Distinction", note: "Represented Ethiopia", logo: logoEngineeringOlympiad.url,
+    kind: "competition", year: "2025", title: "International Engineering Olympiad Gold Distinction", note: "Represented Ethiopia", logo: logoEngineeringOlympiad.url,
     description: "Online individual engineering exam for high-school students, with gold, silver and bronze medals.",
   },
   {
-    year: "2025", title: "IRIS NextGen Scholar", note: "1 of 10 global full-scholarship recipients",
+    kind: "scholarship", year: "2025", title: "IRIS NextGen Scholar", note: "1 of 10 global full-scholarship recipients",
     description: "Indigo Research scholarship funding six weeks of professor-mentored research toward a paper.",
   },
   {
-    year: "2024–25", title: "ISSEA STEAM Tournament Silver Medal", note: "MVP 2024 & 2025 · team captain",
+    kind: "competition", year: "2024–25", title: "ISSEA STEAM Tournament Silver Medal", note: "MVP 2024 & 2025 · team captain",
     description: "Annual STEAM championship of the eight-school International Schools of Southern and Eastern Africa conference.",
   },
 ];
@@ -432,13 +520,19 @@ export const programs: Program[] = [
   { title: "Wolfram Technology Conference Presenter", year: 2025, logo: logoWolfram },
 ];
 export type HeroAction = LinkItem & { primary: boolean };
+const heroFacts = [
+  { value: "2", label: "MICCAI 2026 papers", href: "/research" },
+  { value: "Top 1%", label: "RSNA 2026 (6,000+ teams)", href: "/awards" },
+  { value: "150+", label: "patients served by 3D CURE", href: "/projects?project=3d-cure" },
+];
 export const hero = {
-  kicker: "BME + CS @ Duke · Karsh International Scholar",
+  facts: heroFacts,
+  kicker: site.credentials,
   actions: [
     { label: "View work", href: "/work", primary: true },
     { label: "Résumé", href: site.resume, primary: false },
   ] satisfies HeroAction[],
-  stats: ["2 MICCAI 2026 papers", "Top 1% RSNA 2026 (6,000+ teams)", "150+ patients served by 3D CURE"],
+  stats: heroFacts.map((fact) => `${fact.value} ${fact.label}`),
 };
 export const socialLinks: (LinkItem & { icon: "github" | "linkedin" | "scholar" | "email" })[] = [
   { label: "GitHub", href: site.github, icon: "github" },
@@ -448,28 +542,102 @@ export const socialLinks: (LinkItem & { icon: "github" | "linkedin" | "scholar" 
 ];
 
 export type PageId = "story" | "work" | "research" | "projects" | "awards" | "gallery";
-export const pages: { id: PageId; path: string; title: string; intro: string; preview: string }[] = [
-  { id: "story", path: "/", title: "Story", intro: "Signal from Noise", preview: "Medical-imaging AI, 3D-printed prosthetics and technical research." },
-  { id: "work", path: "/work", title: "Work", intro: "Research and engineering, from clinical imaging to accessible prosthetics.", preview: "Duke CVIT, Asan MI2RL, AHRI, Stanford SCI³" },
-  { id: "research", path: "/research", title: "Research", intro: "Medical-imaging AI, domain generalization and computational biomechanics.", preview: "MICCAI papers, TB screening, prosthetic biomechanics" },
-  { id: "projects", path: "/projects", title: "Projects", intro: "Technical systems for medical imaging, prosthetics and family communication.", preview: "Kairos, 3D CURE, hand kinematics, BiRAT" },
-  { id: "awards", path: "/awards", title: "Awards", intro: "Recognition for research, engineering and social impact.", preview: "Karsh Scholar, Diana Award, RSNA, Conrad Challenge" },
-  { id: "gallery", path: "/gallery", title: "Gallery", intro: "Prosthetics, research, outreach, music and the people behind the work.", preview: "Photos from 3D CURE, research, outreach and performances" },
+export const pages: { id: PageId; path: string; title: string; intro: string; preview: string; kicker: string }[] = [
+  { id: "story", path: "/", title: "Story", intro: "From a prosthetics workshop in Addis Ababa to medical imaging research at Duke.", preview: "Follow the story from prosthetics to medical imaging.", kicker: "Signal from noise" },
+  { id: "work", path: "/work", title: "Work", intro: "Research appointments, engineering work, and education across Duke, Stanford, South Korea, and Ethiopia.", preview: "Research appointments, engineering, and education", kicker: "Experience & education" },
+  { id: "research", path: "/research", title: "Research", intro: "How well do imaging models hold up when the patients, hospitals, or scanners change? Papers on TB screening, MRI quality, and prosthetic biomechanics.", preview: "Papers on chest X-rays, MRI quality, and biomechanics", kicker: "Publications & presentations" },
+  { id: "projects", path: "/projects", title: "Projects", intro: "Fifteen projects across medical AI, 3D-printed prosthetics, software and data science, with links to the code where it is public.", preview: "Prototypes, clinical tools, and software", kicker: "Engineering & design" },
+  { id: "awards", path: "/awards", title: "Awards", intro: "Scholarships, competition results, and recognition for research, engineering, and service.", preview: "Scholarships, honors, and programs", kicker: "Honors & programs" },
+  { id: "gallery", path: "/gallery", title: "Gallery", intro: "Patient fittings, prototypes, classrooms, and performances.", preview: "Photos from clinics, workshops, and concerts", kicker: "Photo archive" },
 ];
-export const workSubnav = experienceGroups.map((g) => ({ href: `#${g.id}`, label: g.id === "service" ? "Service" : g.title }));
+export const workSubnav = [
+  ...experienceGroups.map((group) => ({ href: `#${group.id}`, label: group.id === "service" ? "Service" : group.title })),
+  { href: "#education", label: "Education" },
+  { href: "#skills", label: "Toolkit" },
+];
 export const awardsSubnav = [{ href: "#honors", label: "Honors" }, { href: "#certifications", label: "Certifications" }];
+/** URL-safe id for list selections. */
+export const slug = (text: string) => text.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
 export const ui = {
-  skipStory: "Skip story →", cv: "CV", notFound: "Not found", resume: "Résumé", resumePdf: "Résumé PDF ↗", menu: "Open menu", navigation: "Navigation",
+  handClose: "Close the hand", handOpen: "Open the hand", handHint: "Drag to turn it.",
+  search: "Search the site", details: "Details", places: "Places", everywhere: "All places",
+  globeHint: "Pick a place, or drag the globe.",
+  exhibitHint: "Drag to turn it. Click to close the hand.", helixHint: "Drag to turn it.", wordsHint: "Drag the words, or pick a group.",
+  slice: "Slice", window: "Window", windows: { lung: "Lung", soft: "Soft tissue", bone: "Bone" },
+  volumeHint: "A public, de-identified research CT. Drag to turn it.",
+  shelfHint: "Drag the cards or use the arrow keys.",
+  galleryViews: { fly: "Fly through", grid: "Grid" }, layout: "Layout", photos: "Photos",
+  onThisPage: "On this page",
+  timeLabel: "t", noiseLabel: "σ", emailCopied: `Copied ${site.email}`,
+  missingCode: "404", loading: "Loading…", authorCredit: "Hwang, E.",
+  particleDescription: "How the particle animation follows your scroll",
+  particleExplanation: [
+    "The hand is a 3D model built in your browser: a thin shell cut into a Voronoi lattice, like a printed brace, with jointed fingers. Drag to turn it and click to close it. The story uses one cloud of 12,000 points, or 5,000 on smaller screens and lower-powered devices. Each chapter gives those points a new destination, from a globe to a prosthetic hand to a chest X-ray.",
+    "The mouse, the X-ray and the CT are real research scans, drawn by casting rays through the scan data. The X-ray is computed from the same CT, and its box marks a nodule outlined by the dataset's radiologists, not a model's output. The mouse's tail and imaging bed are modelled for illustration.",
+    "As you scroll, the timestep t counts down from 1000 to 0. The noise level σ rises as the old shape breaks apart. As it falls, the new silhouette emerges first. Bright structures come into focus while fainter details are still settling.",
+    "The GPU moves the points in a shader. The effect illustrates diffusion without running a trained model. Lite mode uses static illustrations of the same targets.",
+  ],
+  scanCreditsLabel: "Scan data, resampled for the web",
+  scanCredits: [
+    { text: "Chest: Armato et al., LIDC-IDRI, The Cancer Imaging Archive", href: "https://doi.org/10.7937/K9/TCIA.2015.LO9QL9SX", license: "CC BY 3.0", licenseHref: "https://creativecommons.org/licenses/by/3.0/" },
+    { text: "Mouse: Dogdas et al., Digimouse, University of Southern California", href: "https://neuroimage.usc.edu/neuro/Digimouse", license: "CC BY-SA 4.0", licenseHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  ],
+  skipStory: "Skip story →", cv: "CV", notFound: "Page not found", returnHome: "Back to the story", resume: "Résumé", resumePdf: "Résumé PDF ↗", menu: "Open menu", navigation: "Navigation",
   education: "Education", educationKicker: "Academic path", activities: "Activities", experience: "Experience", current: "Current", pi: "PI:",
   honors: "Honors & awards", honorsKicker: "Recognition", certifications: "Certifications & programs", programsKicker: "Learning & exchange", toolkit: "Toolkit", toolkitKicker: "Methods & tools",
-  interactive: "← interactive version", print: "Print", publications: "Publications", projects: "Projects", next: "Next:", about: "About", skills: "Skills", gallery: "Gallery", viewWork: "View work →",
+  interactive: "← interactive version", print: "Print", publications: "Publications", projects: "Projects", next: "Next:", continueTo: "Up next", about: "About", skills: "Skills", gallery: "Gallery", viewWork: "View work →",
   email: "Email", copied: "Copied ✓", github: "GitHub", linkedin: "LinkedIn", scholar: "Scholar",
   inPreparation: "In preparation",
   bibtex: "BibTeX", bibtexCopied: "BibTeX copied", presentations: "presentations ·", citedBy: "Cited by",
   commandPlaceholder: "Jump to a page or run an action…", noResults: "No results.", pages: "Pages",
   story: "Story", actions: "Actions", openResume: "Open résumé (PDF)", openScholar: "Open Google Scholar",
   copyEmail: "Copy email", liteOn: "Turn lite mode on", liteOff: "Turn lite mode off", textVersion: "Text version (/cv)", howItWorks: "How this works", howItWorksLink: "how this works ↗", textVersionLink: "text version", liteMode: "lite mode",
-  exploreKicker: "EXPLORE", exploreTitle: "Where to go next",
+  exploreTitle: "Explore the work", all: "All", projectProblem: "Problem", projectApproach: "Approach", projectResult: "Result",
+  projectImage: "project image", previousPhoto: "Previous photo", nextPhoto: "Next photo", close: "Close",
+  storyChapters: "Story chapters", chapter: "Chapter", skipContent: "Skip to content",
   firstPage: "First page of", viewFirstPage: "View first page of",
-  contact: "Contact", googleScholar: "Google Scholar", modeOn: "on", modeOff: "off", copyright: "© 2026 Eunchan Hwang",
+  contact: "Contact", contactTitle: "Let\u2019s talk.", contactLead: "Email me about research, collaborations, or any of the work here.", copyEmailCta: "Click to copy", googleScholar: "Google Scholar", modeOn: "on", modeOff: "off", copyright: "© 2026 Eunchan Hwang",
 };
+
+export const galleryCategories = ["All", "3D CURE", "Research", "Outreach", "Design", "Music", "Robotics", "Personal"] as const;
+export type GalleryCategory = (typeof galleryCategories)[number];
+export type Photo = { src: string; caption: string; category: Exclude<GalleryCategory, "All"> };
+
+export const galleryPhotos: Photo[] = [
+  { src: photoHandProsthetic.url, caption: "Fitted prosthetic hand", category: "3D CURE" },
+  { src: photoChristmasConcert.url, caption: "Christmas concert — piano & violin", category: "Music" },
+  { src: photoOrthosisSuite.url, caption: "Orthosis & brace lineup", category: "3D CURE" },
+  { src: photoEthiopiaComputerLab.url, caption: "Computer lab outreach, Addis Ababa", category: "Outreach" },
+  { src: photoFittingPatient.url, caption: "Patient fitting session", category: "3D CURE" },
+  { src: photoChiPoster.url, caption: "Conference poster presentation", category: "Research" },
+  { src: photoProstheticHandTan.url, caption: "Tan prosthetic hand assembly", category: "3D CURE" },
+  { src: photoViolinSolo.url, caption: "Violin solo performance", category: "Music" },
+  { src: photoCadHandMesh.url, caption: "CAD — articulated hand mesh", category: "Design" },
+  { src: photoPrintingMakerbot.url, caption: "MakerBot printing in progress", category: "3D CURE" },
+  { src: photoEthiopiaClassroom.url, caption: "Classroom session, Ethiopia", category: "Outreach" },
+  { src: photoWristBraceBrown.url, caption: "Custom wrist brace", category: "3D CURE" },
+  { src: photoVrWorkshop.url, caption: "VR workshop with students", category: "Outreach" },
+  { src: photoCadHousing.url, caption: "CAD — prosthesis housing", category: "Design" },
+  { src: photoGreenSplint.url, caption: "Green dynamic splint", category: "3D CURE" },
+  { src: photoChiBooth.url, caption: "3D CURE booth", category: "3D CURE" },
+  { src: photoPianoPerformance.url, caption: "Piano performance", category: "Music" },
+  { src: photoYellowVoronoiBrace.url, caption: "Voronoi-patterned brace", category: "Design" },
+  { src: photoFittingCloseup.url, caption: "Fitting closeup", category: "3D CURE" },
+  { src: photoHospitalScan.url, caption: "Hospital scan review", category: "Research" },
+  { src: photoEthiopiaTeam.url, caption: "Team in Ethiopia", category: "Outreach" },
+  { src: photoMuralPainting.url, caption: "Mural painting with students", category: "Outreach" },
+  { src: photoFingerSplints.url, caption: "Finger splints batch", category: "3D CURE" },
+  { src: photoVexRobot.url, caption: "VEX robotics build", category: "Robotics" },
+  { src: photoSlicerPreview.url, caption: "Slicer preview", category: "Design" },
+  { src: photo5KmRunPoster.url, caption: "5K charity run poster", category: "Outreach" },
+  { src: photoCast.url, caption: "Cast prototype", category: "3D CURE" },
+  { src: photoThumbSplint.url, caption: "Thumb splint", category: "3D CURE" },
+  { src: photoChildhoodPortrait.url, caption: "Younger years", category: "Personal" },
+];
+
+export const storyCities: [string, number, number][] = [
+  ["Addis Ababa", 9.03, 38.74], ["Tanzania", -6.79, 39.21], ["Sri Lanka", 6.93, 79.86], ["Boston", 42.36, -71.06], ["Seoul", 37.57, 126.98], ["Durham", 35.99, -78.9],
+];
+
+export const mutationLabels: [string, number, number][] = [["rv3785", 1.15, 0], ["rv0750", -0.15, 1], ["ppsA", -1.35, 0]];

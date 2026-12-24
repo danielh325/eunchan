@@ -1,7 +1,6 @@
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
-import { componentTagger } from "lovable-tagger";
 
 const ASSET_POINTER_SUFFIX = ".asset.json";
 
@@ -27,18 +26,12 @@ function assetPointerBase(basePath: string): Plugin {
 }
 
 // https://vitejs.dev/config/
-export default defineConfig(({ mode }) => {
+export default defineConfig(() => {
   const basePath = resolveBasePath();
   return {
     base: basePath,
-    server: {
-      host: "::",
-      port: 8080,
-      hmr: {
-        overlay: false,
-      },
-    },
-    plugins: [assetPointerBase(basePath), react(), mode === "development" && componentTagger()].filter(Boolean),
+    server: { port: 8080, strictPort: true },
+    plugins: [assetPointerBase(basePath), react()],
     resolve: {
       alias: {
         "@": path.resolve(__dirname, "./src"),

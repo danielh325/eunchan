@@ -13,3 +13,6 @@ Object.defineProperty(window, "matchMedia", {
     dispatchEvent: () => {},
   }),
 });
+
+class QuietObserver { observe() {} unobserve() {} disconnect() {} }
+Object.assign(globalThis, { IntersectionObserver: QuietObserver, ResizeObserver: QuietObserver });

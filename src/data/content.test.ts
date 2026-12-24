@@ -14,13 +14,14 @@ describe("résumé-backed chapter metrics", () => {
   });
   it("contains no phone number in public content", () => {
     const phone = /(?<!\d)(?:\+\d{1,3}[\s.-]?)?(?:\(\d{3}\)|\d{3})[\s.-]?\d{3}[\s.-]?\d{4}(?!\d)/;
-    expect(phone.test(JSON.stringify(content))).toBe(false);
+    const publicText = JSON.stringify(content).replace(/\/__l5e\/assets-v1\/[^"]+/g, "");
+    expect(phone.test(publicText)).toBe(false);
   });
   it("keeps only Duke, ICS and IST in education", () => {
     expect(content.education.map((e) => e.institution.split(",")[0])).toEqual(["Duke University", "International Community School of Addis Ababa", "International School of Tanganyika"]);
   });
   it("uses the supplied counts for each experience group", () => {
-    expect(content.experienceGroups.map((g) => g.items.length)).toEqual([10, 4, 3]);
+    expect(content.experienceGroups.map((g) => g.items.length)).toEqual([9, 4, 3]);
   });
   it.each([
     ["Illumina Health Lab", "Nov 2026–Present"],
@@ -59,7 +60,7 @@ describe("résumé-backed chapter metrics", () => {
     expect(content.awards.find((award) => award.title === "AISA Award for Excellence")?.logo).toBe(content.awards.find((award) => award.title.includes("Connie Buford"))?.logo);
   });
   it("keeps all eight chapter timesteps in the requested order", () => {
-    expect(chapters.map((c) => c.id)).toEqual(["noise", "origins", "hands", "lungs", "genome", "uncertainty", "mouse", "signal"]);
+    expect(chapters.map((c) => c.id)).toEqual(["noise", "origins", "hands", "mouse", "lungs", "genome", "uncertainty", "signal"]);
     expect(chapters.map((c) => c.t)).toEqual([1000, 860, 715, 570, 430, 285, 140, 0]);
   });
   it("reports the supplied TB and MRI validation results", () => {
@@ -69,8 +70,14 @@ describe("résumé-backed chapter metrics", () => {
       { label: "external F1", value: "0.90" },
       { label: "challenge F1", value: "0.83" },
     ]));
-    expect(publications.find((p) => p.key === "hwang2026tb")?.chips).toEqual(["F1 0.99 internal", "0.90 external", "0.83 challenge set"]);
-    expect(publications.find((p) => p.key === "hwang2026kspace")?.chips).toEqual(["0.83 micro-F1", "0.064 T MRI", "244 patients"]);
+    expect(publications.find((p) => p.key === "hwang2026tb")?.results?.map((result) => result.value)).toEqual(["0.99", "0.90", "0.83"]);
+    expect(publications.find((p) => p.key === "hwang2026kspace")?.results?.map((result) => result.value)).toEqual(["0.83", "0.064 T", "244"]);
+  });
+  it("gives every project exactly one visual in the shared card layout", () => {
+    expect(content.projects).toHaveLength(15);
+    for (const project of content.projects) {
+      expect([project.image, project.illustration].filter(Boolean)).toHaveLength(1);
+    }
   });
   it("puts Kairos first with its supplied repository", () => {
     expect(content.projects[0]).toMatchObject({
@@ -88,8 +95,8 @@ describe("résumé-backed chapter metrics", () => {
       expect(content.awards.find((award) => award.title.includes(title))?.description).toBeTruthy();
     }
   });
-  it("uses technical chapter bodies and the requested positioning line", () => {
+  it("uses short chapter bodies and the portfolio positioning line", () => {
     expect(chapters.every((chapter) => chapter.body.length > 0 && chapter.body.length <= 3)).toBe(true);
-    expect(content.site.positioning).toBe("I build medical-imaging AI and prosthetics that people can trust.");
+    expect(content.site.positioning).toBe("I build AI for medical scans and design lower-cost prosthetics.");
   });
 });

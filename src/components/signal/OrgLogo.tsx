@@ -18,7 +18,7 @@ export default function OrgLogo({ name, src, icon: Icon }: OrgLogoProps) {
 
   if (!src && Icon) {
     return (
-      <span role="img" aria-label={name} className={`${tile} bg-primary-foreground text-[#012169]`}>
+      <span role="img" aria-label={name} className={`${tile} bg-elevated text-signal`}>
         <Icon aria-hidden="true" className="h-full w-full" strokeWidth={1.75} />
       </span>
     );
@@ -26,14 +26,14 @@ export default function OrgLogo({ name, src, icon: Icon }: OrgLogoProps) {
 
   if (!src) {
     return (
-      <span role="img" aria-label={name} className={`${tile} bg-elevated font-mono text-[10px] font-semibold text-supporting md:text-xs`}>
+      <span role="img" aria-label={name} className={`${tile} bg-elevated text-[11px] font-bold text-supporting md:text-xs`}>
         <span aria-hidden="true">{monogram(name)}</span>
       </span>
     );
   }
 
   return (
-    <span className={`${tile} bg-primary-foreground`}>
+    <span className={`${tile} bg-heading`}>
       <AssetImage src={src} alt={name} sizes="40px" className="h-full w-full object-contain" />
     </span>
   );

@@ -25,6 +25,23 @@ describe("diffusion schedule", () => {
     expect(mid.sigma).toBeCloseTo(0.75, 5);
     expect(mid.mix).toBeCloseTo(0.5, 5);
   });
+  it("settles the silhouette before fine detail and reverses symmetrically", () => {
+    const at = (fraction: number) => computeState(6.3 + 0.7 * fraction);
+    expect(at(0.89).mix).toBe(1);
+    expect(at(0.89).detail).toBeGreaterThan(0);
+    expect(at(0.89).sigma).toBeCloseTo(0.12 * at(0.89).detail);
+    let previous = at(0.5);
+    for (let i = 51; i <= 100; i++) {
+      const state = at(i / 100);
+      const reverse = at(1 - i / 100);
+      expect(state.mix).toBeGreaterThanOrEqual(previous.mix);
+      expect(state.sigma).toBeLessThanOrEqual(previous.sigma);
+      expect(state.sigma).toBeCloseTo(reverse.sigma);
+      expect(state.mix + reverse.mix).toBeCloseTo(1);
+      previous = state;
+    }
+    expect(previous.detail).toBe(0);
+  });
   it("shape weights always sum to 1", () => {
     const s = computeState(4.8);
     expect(weightOf(4, s) + weightOf(5, s)).toBeCloseTo(1, 6);

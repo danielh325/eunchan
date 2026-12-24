@@ -1,24 +1,16 @@
-import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { Link } from "react-router-dom";
+import StageSlot from "@/components/stage/StageSlot";
+import { ui } from "@/data/content";
 
-const NotFound = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    console.error("404 Error: User attempted to access non-existent route:", location.pathname);
-  }, [location.pathname]);
-
+export default function NotFound() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-muted">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">404</h1>
-        <p className="mb-4 text-xl text-muted-foreground">Oops! Page not found</p>
-        <a href="/" className="text-signal underline hover:text-foreground">
-          Return to Home
-        </a>
+    <main id="main-content" tabIndex={-1} className="wrap grid min-h-screen items-center gap-8 py-24 md:grid-cols-2">
+      <div className="grid justify-items-start gap-5">
+      <p className="hero-title" aria-hidden>{ui.missingCode}</p>
+      <h1 className="section-title">{ui.notFound}</h1>
+      <Link to="/" className="action action-primary">{ui.returnHome}</Link>
       </div>
-    </div>
+      <StageSlot view={{ kind: "hand" }} className="h-[46svh] md:h-[78svh]" />
+    </main>
   );
-};
-
-export default NotFound;
+}

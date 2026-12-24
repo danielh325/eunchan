@@ -30,13 +30,8 @@ Every push to `main` runs `.github/workflows/deploy.yml`, which tests, builds an
 
 With a custom domain, GitHub Pages serves from `/` and both values adjust on their own.
 
-## Images added in Lovable
+## Images
 
-Lovable stores uploaded images in its own storage and commits only a pointer file.
-After adding images there, pull and run:
-
-```sh
-bun run sync-assets
-```
-
-This downloads any missing image into `public/__l5e/assets-v1/`. Commit the result.
+Store new WebP files in `public/__l5e/assets-v1/` and add their pointers under `src/assets/`.
+Run `bun run sync-assets` to verify the local files against the pointers.
+Set `ASSET_HOST` to an asset origin when restoring missing files from an existing mirror.

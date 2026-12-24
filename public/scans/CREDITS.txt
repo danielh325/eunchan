@@ -1,0 +1,8 @@
+Both files are resampled and repacked from open research scans by scripts/bake-scans.py.
+
+chest.webp  LIDC-IDRI, patient LIDC-IDRI-0001. Armato III et al., Data From LIDC-IDRI, The Cancer Imaging Archive, 2015.
+            https://doi.org/10.7937/K9/TCIA.2015.LO9QL9SX   CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+
+mouse.webp  Digimouse. Dogdas, Stout, Chatziioannou, Leahy, Phys. Med. Biol. 52:577-587, 2007.
+            https://neuroimage.usc.edu/neuro/Digimouse      CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+            This adapted file is shared under the same CC BY-SA 4.0 licence.

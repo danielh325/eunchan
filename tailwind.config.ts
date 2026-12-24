@@ -15,8 +15,8 @@ export default {
     extend: {
       screens: { md: "769px" },
       fontFamily: {
-        sans: ['Geist', 'system-ui', 'sans-serif'],
-        mono: ['"Geist Mono"', 'ui-monospace', 'monospace'],
+        sans: ['Archivo', 'system-ui', 'sans-serif'],
+        mono: ['"DM Mono"', 'ui-monospace', 'monospace'],
       },
       colors: {
         surface: "hsl(var(--surface))", elevated: "hsl(var(--elevated))", band: "hsl(var(--band))", kicker: "hsl(var(--kicker))", supporting: "hsl(var(--supporting))", heading: "hsl(var(--heading))", "cta-border": "hsl(var(--cta-border))",

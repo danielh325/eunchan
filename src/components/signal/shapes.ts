@@ -1,10 +1,10 @@
 /** Target point clouds for each chapter. Each builder returns N points fit to radius ≈ 2.2. */
+import { site, storyCities as CITIES, mutationLabels as MUTATIONS } from "@/data/content";
 import { fitRadiograph } from "./framing";
 import { particlePalette, type Shape } from "./speckle";
+export { CITIES };
 export type { Shape } from "./speckle";
 export type Anchor = { chapter: number; pos: [number, number, number]; text: string; tone: "amber" | "blue" | "signal"; align?: "left" };
-
-
 
 function mulberry32(seed: number) {
   return () => {
@@ -35,15 +35,27 @@ function make(n: number) {
 
 export function noiseShape(n: number, seed = 1): Shape {
   const r = mulberry32(seed); const { pos, col, lum, put } = make(n);
-  for (let i = 0; i < n; i++) put(i, gauss(r) * 0.95, gauss(r) * 0.95, gauss(r) * 0.95, undefined, 0.35 + r() * 0.5);
+  // A diffuse volume with denser, curling filaments, also used by the closing.
+  const colors = particlePalette();
+  for (let i = 0; i < n; i++) {
+    if (r() < 0.46) {
+      put(i, gauss(r), gauss(r), gauss(r), undefined, 0.3 + r() * 0.55);
+      continue;
+    }
+    const a = r() * Math.PI * 2;
+    const strand = Math.floor(r() * 4) * Math.PI / 2;
+    const phase = 2 * a + strand + gauss(r) * 0.24;
+    const radius = 1.22 + 0.48 * Math.cos(phase) + gauss(r) * 0.09;
+    const x = radius * Math.cos(a), y = radius * Math.sin(a);
+    const z = 0.76 * Math.sin(phase) + gauss(r) * 0.11;
+    put(i, x, 0.68 * y + 0.73 * z, 0.73 * y - 0.68 * z,
+      strand === 0 && r() < 0.46 ? colors.highlight : colors.base, 0.45 + r() * 0.55);
+  }
   return { pos, col, lum };
 }
 
 // ── 1 · globe ────────────────────────────────────────────────
-const GLOBE_R = 1.9;
-export const CITIES: [string, number, number][] = [
-  ["Addis Ababa", 9.03, 38.74], ["Tanzania", -6.79, 39.21], ["Sri Lanka", 6.93, 79.86], ["Boston", 42.36, -71.06], ["Seoul", 37.57, 126.98], ["Durham", 35.99, -78.9],
-];
+export const GLOBE_R = 1.9;
 const ll = (lat: number, lon: number, R = GLOBE_R): [number, number, number] => {
   const a = (lat * Math.PI) / 180, o = (lon * Math.PI) / 180;
   return [R * Math.cos(a) * Math.cos(o), R * Math.sin(a), -R * Math.cos(a) * Math.sin(o)];
@@ -159,11 +171,10 @@ export function xrayShape(n: number): Shape {
 }
 
 // ── 4 · DNA helix ───────────────────────────────────────────
-const helixAt = (y: number, strand: number): [number, number, number] => {
+export const helixAt = (y: number, strand: number): [number, number, number] => {
   const th = ((y + 2) / 4) * 2.5 * Math.PI * 2 + strand * Math.PI;
   return [0.85 * Math.cos(th), y, 0.85 * Math.sin(th)];
 };
-const MUTATIONS: [string, number, number][] = [["rv3785", 1.15, 0], ["rv0750", -0.15, 1], ["ppsA", -1.35, 0]];
 export function helixShape(n: number): Shape {
   const r = mulberry32(5); const { pos, col, lum, put } = make(n);
   for (let i = 0; i < n; i++) {
@@ -201,6 +212,11 @@ export function ctShape(n: number): Shape {
 }
 
 // ── 6 · name ────────────────────────────────────────────────
+export function nameFont() {
+  const face = getComputedStyle(document.documentElement).getPropertyValue("--font-display").trim();
+  return `900 168px ${face || "sans-serif"}`;
+}
+
 export function nameShape(n: number): Shape {
   const r = mulberry32(7); const { pos, col, lum, put } = make(n);
   const W = 1024, H = 360;
@@ -208,9 +224,10 @@ export function nameShape(n: number): Shape {
   const g = c.getContext("2d");
   if (!g) return noiseShape(n, 7);
   g.fillStyle = "#fff"; g.textAlign = "center"; g.textBaseline = "middle";
-  g.font = "800 158px 'Bricolage Grotesque', 'Arial Black', sans-serif";
-  g.fillText("EUNCHAN", W / 2, 100);
-  g.fillText("HWANG", W / 2, 265);
+  g.font = nameFont();
+  site.name.toUpperCase().split(" ").forEach((line, index) => {
+    g.fillText(line, W / 2, 100 + index * 165, W - 20);
+  });
   const data = g.getImageData(0, 0, W, H).data, pts: number[] = [];
   for (let y = 0; y < H; y += 2) for (let x = 0; x < W; x += 2) if (data[(y * W + x) * 4 + 3] > 128) pts.push(x, y);
   const m = pts.length / 2, scale = 4.4 / W;
@@ -235,7 +252,7 @@ export function mouseShape(n: number): Shape {
 }
 
 export function buildShapes(n: number): Shape[] {
-  return [noiseShape(n), globeShape(n), handShape(n), fitRadiograph(xrayShape(n)), helixShape(n), ctShape(n), mouseShape(n), nameShape(n)];
+  return [noiseShape(n), globeShape(n), handShape(n), mouseShape(n), fitRadiograph(xrayShape(n)), helixShape(n), ctShape(n), nameShape(n)];
 }
 
 /** Reuse the opening cloud's exact extent, count, colors and luminance in the closing. */
@@ -247,6 +264,6 @@ export const ANCHORS: Anchor[] = [
   ...CITIES.map(([name, la, lo]) => ({ chapter: 1, pos: ll(la, lo, GLOBE_R * 1.06), text: name, tone: "amber" as const })),
   ...MUTATIONS.map(([t, y, s]) => {
     const p = helixAt(y, s);
-    return { chapter: 4, pos: [p[0] * 1.25, p[1], p[2] * 1.25] as [number, number, number], text: t, tone: "blue" as const };
+    return { chapter: 5, pos: [p[0] * 1.25, p[1], p[2] * 1.25] as [number, number, number], text: t, tone: "blue" as const };
   }),
 ];

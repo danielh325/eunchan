@@ -1,21 +1,22 @@
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useLayoutEffect, useState, type ReactNode } from "react";
 
 const KEY = "signal-lite-mode";
-type Ctx = { lite: boolean; setLite: (v: boolean) => void; toggle: () => void; webglFailed: () => void };
+type Ctx = { lite: boolean; motionEnabled: boolean; setLite: (v: boolean) => void; toggle: () => void; webglFailed: () => void };
 const LiteCtx = createContext<Ctx | null>(null);
 
 function hasWebGL() {
   try {
     const c = document.createElement("canvas");
-    return !!(c.getContext("webgl2") || c.getContext("webgl"));
+    const context = c.getContext("webgl2");
+    context?.getExtension("WEBGL_lose_context")?.loseContext();
+    return !!context;
   } catch {
     return false;
   }
 }
 function autoLite() {
-  const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   const lowEnd = (navigator.hardwareConcurrency ?? 8) <= 2;
-  return reduced || lowEnd || !hasWebGL();
+  return lowEnd || !hasWebGL();
 }
 function readStored(): boolean | null {
   try {
@@ -27,15 +28,27 @@ function readStored(): boolean | null {
 }
 
 export function LiteProvider({ children }: { children: ReactNode }) {
-  const [lite, setLiteState] = useState<boolean>(() => readStored() ?? autoLite());
+  const [media] = useState(() => window.matchMedia?.("(prefers-reduced-motion: reduce)"));
+  const [reduced, setReduced] = useState(!!media?.matches);
+  const [override, setLiteState] = useState(readStored);
+  const [automatic, setAutomatic] = useState(() => override === null && !reduced && autoLite());
+  const lite = override ?? (reduced || automatic);
+  useLayoutEffect(() => {
+    const onChange = () => {
+      if (!media?.matches && override === null) setAutomatic(autoLite());
+      setReduced(!!media?.matches);
+    };
+    media?.addEventListener("change", onChange);
+    return () => media?.removeEventListener("change", onChange);
+  }, [media, override]);
   const setLite = useCallback((v: boolean) => {
     setLiteState(v);
     try { localStorage.setItem(KEY, v ? "1" : "0"); } catch { /* storage unavailable */ }
   }, []);
   const toggle = useCallback(() => setLite(!lite), [lite, setLite]);
   const webglFailed = useCallback(() => setLiteState(true), []);
-  useEffect(() => { document.documentElement.dataset.lite = lite ? "on" : "off"; }, [lite]);
-  return <LiteCtx.Provider value={{ lite, setLite, toggle, webglFailed }}>{children}</LiteCtx.Provider>;
+  useLayoutEffect(() => { document.documentElement.dataset.lite = lite ? "on" : "off"; }, [lite]);
+  return <LiteCtx.Provider value={{ lite, motionEnabled: !lite && !reduced, setLite, toggle, webglFailed }}>{children}</LiteCtx.Provider>;
 }
 
 export function useLite() {

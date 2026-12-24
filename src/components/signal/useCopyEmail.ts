@@ -1,6 +1,8 @@
 import { useCallback, useState } from "react";
-import { toast } from "sonner";
-import { site } from "@/data/content";
+import { site, ui } from "@/data/content";
+
+/** The toast library loads with the overlays, not with the page. */
+export const notify = (message: string) => { void import("sonner").then(({ toast }) => toast.success(message)); };
 
 export async function copyText(text: string) {
   try {
@@ -18,7 +20,7 @@ export function useCopyEmail() {
   const [copied, setCopied] = useState(false);
   const copy = useCallback(async () => {
     const ok = await copyText(site.email);
-    if (ok) { setCopied(true); toast.success(`Copied ${site.email}`); setTimeout(() => setCopied(false), 1800); }
+    if (ok) { setCopied(true); notify(ui.emailCopied); setTimeout(() => setCopied(false), 1800); }
     else window.location.href = `mailto:${site.email}`;
   }, []);
   return { copied, copy };

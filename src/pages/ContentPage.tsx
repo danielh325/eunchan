@@ -1,36 +1,35 @@
-import { pages, site, workSubnav, awardsSubnav, type PageId } from "@/data/content";
 import { lazy, Suspense } from "react";
-const Research = lazy(() => import("@/components/signal/Sections").then((module) => ({ default: module.Research })));
-const Projects = lazy(() => import("@/components/signal/Sections").then((module) => ({ default: module.Projects })));
-import { AwardSections, Education, Experience } from "@/components/signal/RecordSections";
-const GallerySection = lazy(() => import("@/components/GallerySection"));
+import { pages, workSubnav, awardsSubnav, ui, type PageId } from "@/data/content";
 import SiteFooter from "@/components/signal/SiteFooter";
+import PageHandoff from "@/components/signal/PageHandoff";
+import { sectionImports } from "./sections";
+
+const sections = {
+  work: lazy(sectionImports.work), research: lazy(sectionImports.research), projects: lazy(sectionImports.projects),
+  awards: lazy(sectionImports.awards), gallery: lazy(sectionImports.gallery),
+};
 
 export default function ContentPage({ pageId }: { pageId: Exclude<PageId, "story"> }) {
-  const index = pages.findIndex((p) => p.id === pageId);
+  const index = pages.findIndex((page) => page.id === pageId);
   const page = pages[index];
   const next = pages[(index + 1) % pages.length];
-  if (!page || !next) return null;
   const subnav = pageId === "work" ? workSubnav : pageId === "awards" ? awardsSubnav : [];
+  const Section = sections[pageId];
 
   return (
-    <div className="page-dots min-h-screen bg-background">
-      <div className="bg-background px-5 pb-12 pt-28 md:px-10 md:pb-16 md:pt-36"><div className="mx-auto max-w-[1100px]">
-        <p className="mb-3 font-mono text-sm uppercase text-kicker">{site.name}</p>
-        <h1 className="text-5xl md:text-7xl">{page.title}</h1>
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">{page.intro}</p>
-      </div></div>
-      {subnav.length > 0 && <nav aria-label={page.title} className="sticky top-[60px] z-30 border-b border-border bg-background/85 px-5 backdrop-blur-xl md:px-10"><div className="mx-auto flex max-w-[1100px] flex-wrap gap-x-6 gap-y-2 py-4">{subnav.map((link) => <a key={link.href} href={link.href} className="text-sm text-signal hover:underline">{link.label}</a>)}</div></nav>}
-      <main className="mx-auto max-w-[1180px] px-5 md:px-10">
-        <Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
-        {pageId === "work" && <><Education /><Experience /></>}
-        {pageId === "research" && <Research />}
-        {pageId === "projects" && <Projects />}
-        {pageId === "awards" && <AwardSections />}
-        {pageId === "gallery" && <section className="record-section"><GallerySection /></section>}
-        </Suspense>
+    <div className="min-h-screen">
+      <main id="main-content" key={pageId} tabIndex={-1} className="wrap pb-14">
+        <header className="page-head">
+          <h1 className="page-title">{page.title}</h1>
+          <div>
+            <p className="max-w-[58ch] text-pretty text-[17px] leading-relaxed text-supporting">{page.intro}</p>
+            {subnav.length > 0 && <nav aria-label={ui.onThisPage} className="mt-3 flex flex-wrap gap-x-5 gap-y-1">{subnav.map((link) => <a key={link.href} href={link.href} className="text-link">{link.label}</a>)}</nav>}
+          </div>
+        </header>
+        <Suspense fallback={<div className="min-h-[60svh] text-signal" role="status">{ui.loading}</div>}><Section /></Suspense>
       </main>
-      <SiteFooter next={next} />
+      <PageHandoff next={next} />
+      <SiteFooter />
     </div>
   );
 }

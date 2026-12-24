@@ -3,11 +3,11 @@ import { MemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { pages, site } from "@/data/content";
 import SiteFooter from "./SiteFooter";
-import { openHowItWorks } from "./HowItWorks";
+import { openHowItWorks } from "./overlayEvents";
 
 const { toggle } = vi.hoisted(() => ({ toggle: vi.fn() }));
 vi.mock("./lite", () => ({ useLite: () => ({ lite: true, toggle }) }));
-vi.mock("./HowItWorks", () => ({ openHowItWorks: vi.fn() }));
+vi.mock("./overlayEvents", () => ({ openHowItWorks: vi.fn() }));
 
 describe("shared footer actions", () => {
   beforeEach(() => vi.clearAllMocks());

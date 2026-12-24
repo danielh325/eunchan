@@ -10,7 +10,8 @@ export type SamplerState = {
   /** chapter we are leaving */ k: number;
   /** raw fraction through the span k → k+1 */ f: number;
   /** eased interpolation weight from shape k to shape k+1 */ mix: number;
-  /** noise amplitude σ = 0.75·sin(π·f')^0.7 */ sigma: number;
+  /** large-scale scatter, followed by a lower-amplitude detail pass */ sigma: number;
+  /** residual noise after the silhouette has settled */ detail: number;
   /** DDIM timestep, linear in story progress: 1000 → 0 */ t: number;
   /** chapter whose shape currently dominates */ active: number;
 };
@@ -18,16 +19,26 @@ export type SamplerState = {
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 export const smooth = (x: number) => x * x * (3 - 2 * x);
 
+// Quintic ramps have zero velocity and acceleration at both ends. The targets
+// exchange while hidden in noise, leaving time at either end for fine detail.
+function ramp(start: number, end: number, value: number) {
+  const x = clamp01((value - start) / (end - start));
+  return clamp01(x * x * x * (x * (x * 6 - 15) + 10));
+}
+
 export function computeState(P: number): SamplerState {
   const max = CHAPTER_COUNT - 1;
   const p = Math.min(max, Math.max(0, P));
   const k = Math.min(Math.floor(p), max - 1);
   const f = p - k;
   const tf = clamp01((f - HOLD) / (1 - HOLD));
-  const mix = smooth(tf);
-  const sigma = 0.75 * Math.pow(Math.sin(Math.PI * tf), 0.7);
+  const mix = ramp(0.16, 0.84, tf);
+  const distance = Math.abs(tf - 0.5) * 2;
+  const scatter = 1 - ramp(0, 0.76, distance);
+  const detail = 1 - ramp(0.38, 1, distance);
+  const sigma = 0.63 * scatter + 0.12 * detail;
   const t = Math.round(TOTAL_STEPS * (1 - p / max));
-  return { k, f, mix, sigma, t, active: mix < 0.5 ? k : k + 1 };
+  return { k, f, mix, sigma, detail, t, active: mix < 0.5 ? k : k + 1 };
 }
 
 /** How strongly chapter c's shape is present in state s (0..1). */

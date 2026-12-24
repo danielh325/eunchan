@@ -1,6 +1,4 @@
-// Copies every image referenced by a src/**/*.asset.json pointer into public/,
-// so the site does not depend on Lovable's asset storage.
-// Run: npm run sync-assets   (only needed after adding images inside Lovable)
+// Verifies local image pointers and optionally restores missing assets from ASSET_HOST.
 import { mkdir, readFile, readdir, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -8,7 +6,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SOURCE_DIR = path.join(ROOT, "src");
 const PUBLIC_DIR = path.join(ROOT, "public");
-const ASSET_HOST = process.env.ASSET_HOST ?? "https://eunchan.lovable.app";
+const ASSET_HOST = process.env.ASSET_HOST;
 const POINTER_SUFFIX = ".asset.json";
 const ASSET_URL_PREFIX = "/__l5e/assets-v1/";
 const CONCURRENCY = 8;
@@ -41,7 +39,8 @@ async function syncOne(pointerPath) {
   const target = path.join(PUBLIC_DIR, pointer.url);
   if (await hasExpectedSize(target, pointer.size)) return "kept";
 
-  const response = await fetch(ASSET_HOST + pointer.url);
+  if (!ASSET_HOST) throw new Error(`Missing or incomplete local asset: ${pointer.url}`);
+  const response = await fetch(new URL(pointer.url, ASSET_HOST));
   if (!response.ok) throw new Error(`${response.status} for ${pointer.url}`);
   const bytes = Buffer.from(await response.arrayBuffer());
   if (bytes.length !== pointer.size) {

@@ -4,7 +4,7 @@ import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, C
 import { chapters, pages, site, ui } from "@/data/content";
 import { scrollToChapter } from "./store";
 import { useLite } from "./lite";
-import { openHowItWorks } from "./HowItWorks";
+import { openHowItWorks } from "./overlayEvents";
 import { useCopyEmail } from "./useCopyEmail";
 
 export default function CommandPalette({ open, setOpen }: { open: boolean; setOpen: (v: boolean) => void }) {

@@ -1,67 +1,96 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect, useState, type ReactNode } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
-import { Menu } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { Menu, Search } from "lucide-react";
 import { pages, site, ui } from "@/data/content";
+import { whenIdle } from "@/lib/idle";
+import { preloadPages } from "@/pages/sections";
+import { useLite } from "./lite";
 import Hud from "./Hud";
-import HowItWorksDialog from "./HowItWorks";
-import CommandPalette from "./CommandPalette";
 import Wordmark from "./Wordmark";
-import { updateFromScroll } from "./store";
 
+const Stage = lazy(() => import("@/components/stage/Stage"));
+const Overlays = lazy(() => import("./Overlays"));
+const PRELOAD_AFTER_MS = 4000;
 const navigationPages = pages.filter((page) => page.id !== "story");
 
+function PageNavLink({ to, mobile, onNavigate, children }: { to: string; mobile: boolean; onNavigate: () => void; children: ReactNode }) {
+  return (
+    <NavLink
+      to={to}
+      onClick={onNavigate}
+      className={`primary-navigation ${mobile ? "py-2 text-2xl" : ""}`}
+    >
+      {children}
+    </NavLink>
+  );
+}
+
 export default function SiteLayout() {
-  const { pathname } = useLocation();
+  const { pathname: path, hash } = useLocation();
+  const pathname = path.replace(/\/+$/, "") || "/";
+  const page = pages.find((p) => p.path === pathname);
+  const pageId = page?.id ?? (pathname === "/cv" ? "cv" : "missing");
+  const { lite, motionEnabled } = useLite();
   const [menuOpen, setMenuOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
-
+  const [settled, setSettled] = useState(false);
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "instant" });
-    document.title = `${pages.find((p) => p.path === pathname)?.title ?? (pathname === "/cv" ? ui.cv : ui.notFound)} · ${site.name}`;
+    const cancel = whenIdle(() => setSettled(true));
+    // Other pages wait until this one has had the connection to itself.
+    const preload = window.setTimeout(preloadPages, PRELOAD_AFTER_MS);
+    return () => { cancel(); window.clearTimeout(preload); };
+  }, []);
+
+  useLayoutEffect(() => {
+    document.documentElement.dataset.page = pageId;
+    document.title = `${page?.title ?? (pageId === "cv" ? ui.cv : ui.notFound)} · ${site.name}`;
+    if (!hash) window.scrollTo({ top: 0, behavior: "instant" });
     setMenuOpen(false);
-    const frame = requestAnimationFrame(updateFromScroll);
-    return () => cancelAnimationFrame(frame);
-  }, [pathname]);
+  }, [pathname, pageId, page, hash]);
 
   const links = (mobile = false) => navigationPages.map((page) => (
-    <NavLink
-      key={page.id}
-      to={page.path}
-      onClick={() => setMenuOpen(false)}
-      className={`primary-navigation w-fit text-sm text-muted-foreground transition-colors hover:text-foreground ${mobile ? "py-2 text-base" : "flex h-[60px] items-center"}`}
-    >
-      {page.title}
-    </NavLink>
+    <PageNavLink key={page.id} to={page.path} mobile={mobile} onNavigate={() => setMenuOpen(false)}>{page.title}</PageNavLink>
   ));
 
   const resumeLink = <a href={site.resume} target="_blank" rel="noopener noreferrer">{ui.resume}</a>;
 
   return (
     <>
-      <header className="top-navigation fixed inset-x-0 top-0 z-50 h-[60px] border-b border-border backdrop-blur-xl print:hidden">
-        <div className="mx-auto flex h-full max-w-[1180px] items-center justify-between gap-4 px-5 md:px-10">
+      <div aria-hidden className="ambient print:hidden" />
+      {!lite && <Suspense fallback={null}><Stage page={pageId} /></Suspense>}
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-[60] focus:rounded focus:bg-background focus:px-4 focus:py-2">{ui.skipContent}</a>
+      <header className="top-navigation print:hidden">
+        <div className="wrap flex h-full items-center justify-between gap-4">
           <Wordmark onNavigate={() => setMenuOpen(false)} />
-          <nav aria-label={ui.navigation} className="hidden items-center gap-6 min-[769px]:flex">{links()}</nav>
-          <div className="flex items-center">
-            <Button asChild variant="outline" size="sm" className="hidden border-cta-border bg-transparent text-sm text-foreground hover:bg-elevated hover:text-foreground min-[769px]:inline-flex">{resumeLink}</Button>
-            <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
-              <SheetTrigger asChild><Button variant="ghost" size="icon" aria-label={ui.menu} className="min-[769px]:hidden"><Menu /></Button></SheetTrigger>
-              <SheetContent side="top" className="w-full gap-0 border-border bg-background px-5 pb-7 pt-5" aria-describedby={undefined}>
-                <SheetTitle className="sr-only">{ui.navigation}</SheetTitle>
-                <Wordmark onNavigate={() => setMenuOpen(false)} />
-                <nav aria-label={ui.navigation} className="my-6 flex flex-col items-start gap-3">{links(true)}</nav>
-                <Button asChild variant="outline" className="w-full border-cta-border bg-transparent text-foreground hover:bg-elevated hover:text-foreground">{resumeLink}</Button>
-              </SheetContent>
-            </Sheet>
+          <nav aria-label={ui.navigation} className="hidden items-center gap-1 min-[900px]:flex">{links()}</nav>
+          <div className="flex items-center gap-1">
+            <button type="button" className="icon-link" aria-label={ui.search} title={`${ui.search} (⌘K)`} onClick={() => setPaletteOpen(true)}><Search aria-hidden size={18} /></button>
+            <span className="primary-navigation hidden min-[900px]:block">{resumeLink}</span>
+            <button type="button" className="icon-link min-[900px]:hidden" aria-label={ui.menu} aria-haspopup="dialog" aria-expanded={menuOpen} onClick={() => setMenuOpen(true)}><Menu aria-hidden size={20} /></button>
           </div>
         </div>
       </header>
       {pathname === "/" && <Hud />}
-      <Outlet />
-      <HowItWorksDialog />
-      <CommandPalette open={paletteOpen} setOpen={setPaletteOpen} />
+      <Suspense fallback={<div role="status" className="grid min-h-screen place-items-center text-signal">{ui.loading}</div>}>
+        <RouteSurface key={pathname} home={pageId === "story"} animate={motionEnabled} hash={hash} />
+      </Suspense>
+      {(settled || menuOpen || paletteOpen) && <Suspense fallback={null}>
+        <Overlays menuOpen={menuOpen} setMenuOpen={setMenuOpen} paletteOpen={paletteOpen} setPaletteOpen={setPaletteOpen} links={links(true)} resume={<span className="action">{resumeLink}</span>} />
+      </Suspense>}
     </>
+  );
+}
+
+// Replace immediately on navigation. Only dissolve the incoming outlet, so
+// interrupted routes never retain a second focus tree or an old story canvas.
+function RouteSurface({ home, animate, hash }: { home: boolean; animate: boolean; hash: string }) {
+  useLayoutEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+  }, [hash]);
+
+  return (
+    <div className={home ? undefined : `relative z-10 ${animate && !hash ? "page-enter" : ""}`}>
+      <Outlet />
+    </div>
   );
 }

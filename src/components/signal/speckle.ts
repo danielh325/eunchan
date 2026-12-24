@@ -2,7 +2,7 @@ import { fitRadiograph } from "./framing";
 /** Binary point-cloud atlas. Never resize, color-correct, or display this PNG. */
 export type Shape = { pos: Float32Array; col: Float32Array; lum: Float32Array };
 export type ParticlePalette = { base: number[]; light: number[]; highlight: number[]; emphasis: number[] };
-export const SCAN_CHAPTERS = [2, 3, 5, 6] as const;
+export const SCAN_CHAPTERS = [2, 4, 6, 3] as const;
 export const SCAN_POINTS = 12000;
 export const SCAN_SCALE = 2.1;
 
@@ -46,7 +46,7 @@ export async function loadSpeckleShapes(count: number): Promise<Shape[] | null> 
   atlas ??= (async () => {
     let bitmap: ImageBitmap | undefined;
     try {
-      const response = await fetch(`${import.meta.env.BASE_URL}speckle-shapes.png`);
+      const response = await fetch(`${import.meta.env.BASE_URL}speckle-shapes.webp`);
       if (!response.ok) throw new Error("Point cloud unavailable");
       bitmap = await createImageBitmap(await response.blob(), { colorSpaceConversion: "none", premultiplyAlpha: "none" });
       if (bitmap.width !== 200 || bitmap.height !== 480) throw new Error("Invalid point cloud dimensions");
@@ -66,6 +66,6 @@ export async function loadSpeckleShapes(count: number): Promise<Shape[] | null> 
   if (!scans) return null;
   return scans.map((shape, i) => {
     const sampled = { pos: shape.pos.slice(0, count * 3), col: shape.col.slice(0, count * 3), lum: shape.lum.slice(0, count) };
-    return SCAN_CHAPTERS[i] === 3 ? fitRadiograph(sampled) : sampled;
+    return SCAN_CHAPTERS[i] === 4 ? fitRadiograph(sampled) : sampled;
   });
 }

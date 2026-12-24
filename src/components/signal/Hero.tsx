@@ -1,26 +1,39 @@
-import { Github, Linkedin, GraduationCap, Mail } from "lucide-react";
+import { ArrowUpRight, Github, GraduationCap, Hand, Linkedin, Mail } from "lucide-react";
 import { Link } from "react-router-dom";
-import { Button } from "@/components/ui/button";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { hero, site, socialLinks } from "@/data/content";
+import { hero, site, socialLinks, ui } from "@/data/content";
+import { useLite } from "./lite";
 
 const icons = { github: Github, linkedin: Linkedin, scholar: GraduationCap, email: Mail };
+type Props = { gripped: boolean; onGrip: () => void };
 
-export default function Hero() {
-  return <div className="hero-scrim flex min-h-[100svh] items-center px-6 pb-24 pt-32 md:px-12 md:pt-28 lg:px-20">
-    <div className="relative w-full max-w-2xl">
-      <p className="max-w-lg font-mono text-sm uppercase tracking-[0.12em] text-kicker">{hero.kicker}</p>
-      <h1 id="ch-noise" className="mt-5 font-sans text-6xl font-semibold leading-none tracking-[-0.04em] text-heading md:text-8xl">{site.name}</h1>
-      <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-supporting md:max-w-xl md:text-xl">{site.positioning}</p>
-      <div className="mt-8 flex flex-wrap gap-3" data-hero-actions>
-        {hero.actions.map((action) => <Button key={action.label} asChild size="lg" variant={action.primary ? "default" : "outline"} className={action.primary ? "text-base" : "border-cta-border bg-transparent text-base text-foreground hover:bg-elevated"}>
-          {action.primary ? <Link to={action.href}>{action.label}</Link> : <a href={action.href} target="_blank" rel="noopener noreferrer">{action.label}</a>}
-        </Button>)}
+/** The name sits behind the canvas, so the printed hand passes in front of the letters. */
+export default function Hero({ gripped, onGrip }: Props) {
+  const { lite } = useLite();
+  return (
+    <div className="hero">
+      <h1 id="ch-noise" className="hero-title" translate="no">{site.name.replace(" ", "\n")}</h1>
+      <div className="hero-copy">
+        <p className="hero-line">{site.positioning}</p>
+        <p className="mt-3 max-w-[44ch] text-muted-foreground">{hero.kicker}</p>
+        <div className="mt-7 flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap gap-3" data-hero-actions>
+            {hero.actions.map((action) => action.primary
+              ? <Link key={action.label} to={action.href} className="action action-primary">{action.label}<ArrowUpRight aria-hidden size={18} /></Link>
+              : <a key={action.label} href={action.href} target="_blank" rel="noopener noreferrer" className="action">{action.label}</a>)}
+          </div>
+          <ul className="flex items-center">{socialLinks.map((social) => {
+            const Icon = icons[social.icon];
+            return <li key={social.icon}><a href={social.href} title={social.label} aria-label={social.label} target={social.icon === "email" ? undefined : "_blank"} rel="noopener noreferrer" className="icon-link"><Icon size={20} aria-hidden /></a></li>;
+          })}</ul>
+        </div>
       </div>
-      <div className="mt-7 flex items-center gap-5">{socialLinks.map((social) => {
-        const Icon = icons[social.icon];
-        return <Tooltip key={social.icon}><TooltipTrigger asChild><a href={social.href} target={social.icon === "email" ? undefined : "_blank"} rel="noopener noreferrer" aria-label={social.label} className="inline-flex h-10 w-8 items-center justify-center text-muted-foreground transition-colors hover:text-signal"><Icon size={20} aria-hidden /></a></TooltipTrigger><TooltipContent>{social.label}</TooltipContent></Tooltip>;
-      })}</div>
+      <ul className="hero-facts">{hero.facts.map((fact) => (
+        <li key={fact.label}><Link to={fact.href}><strong>{fact.value}</strong><span>{fact.label}</span></Link></li>
+      ))}</ul>
+      {!lite && <div className="hero-grip">
+        <button type="button" className="chip" aria-pressed={gripped} onClick={onGrip}><Hand aria-hidden size={16} />{gripped ? ui.handOpen : ui.handClose}</button>
+        <span className="stage-hint">{ui.handHint}</span>
+      </div>}
     </div>
-  </div>;
+  );
 }

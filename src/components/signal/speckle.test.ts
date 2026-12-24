@@ -9,8 +9,8 @@ const palette: ParticlePalette = {
 afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); });
 
 describe("packed scan data", () => {
-  it("maps hand, X-ray, abdominal CT and mouse to chapters 2, 3, 5 and 6", () => {
-    expect(SCAN_CHAPTERS).toEqual([2, 3, 5, 6]);
+  it("maps hand, X-ray, abdominal CT and mouse to chapters 2, 4, 6 and 3", () => {
+    expect(SCAN_CHAPTERS).toEqual([2, 4, 6, 3]);
     expect(SCAN_POINTS).toBe(12000);
   });
 
