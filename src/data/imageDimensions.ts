@@ -162,6 +162,20 @@ import asset91 from "@/assets/logos/jhu.webp.asset.json";
 import asset92 from "@/assets/logos/matsuo.webp.asset.json";
 import asset93 from "@/assets/logos/roote.webp.asset.json";
 import asset94 from "@/assets/logos/revision-village.webp.asset.json";
+import asset95 from "@/assets/logos/awareness-360.webp.asset.json";
+import asset96 from "@/assets/logos/issea.webp.asset.json";
+import asset97 from "@/assets/logos/thinkneuro.webp.asset.json";
+import asset98 from "@/assets/logos/indigo-research.webp.asset.json";
+import asset99 from "@/assets/logos/heal-the-planet.webp.asset.json";
+import asset100 from "@/assets/project-tb-detection.webp.asset.json";
+import asset101 from "@/assets/project-tb-hospitals.webp.asset.json";
+import asset102 from "@/assets/project-rare-disease.webp.asset.json";
+import asset103 from "@/assets/project-cat-qubit.webp.asset.json";
+import asset104 from "@/assets/project-malnutrition.webp.asset.json";
+import asset105 from "@/assets/project-basketball.webp.asset.json";
+import asset106 from "@/assets/project-geondc.webp.asset.json";
+import asset107 from "@/assets/project-teen-research.webp.asset.json";
+import asset108 from "@/assets/project-early-websites.webp.asset.json";
 
 export const imageDimensions: Record<string, { width: number; height: number; srcSet: string }> = {
   [asset0.url]: { width: 1920, height: 1080, srcSet: [`${asset0.url} 1920w`].join(", ") },
@@ -179,12 +193,12 @@ export const imageDimensions: Record<string, { width: number; height: number; sr
   [asset12.url]: { width: 800, height: 512, srcSet: [`${asset12.url} 800w`].join(", ") },
   [asset13.url]: { width: 800, height: 512, srcSet: [`${asset13.url} 800w`].join(", ") },
   [asset14.url]: { width: 1100, height: 629, srcSet: [`${asset14.url} 1100w`].join(", ") },
-  [asset15.url]: { width: 1100, height: 619, srcSet: [`${asset15.url} 1100w`].join(", ") },
+  [asset15.url]: { width: 1600, height: 900, srcSet: [`${asset15.url} 1600w`].join(", ") },
   [asset16.url]: { width: 1024, height: 768, srcSet: [`${asset16.url} 1024w`].join(", ") },
   [asset17.url]: { width: 1100, height: 367, srcSet: [`${asset17.url} 1100w`].join(", ") },
   [asset18.url]: { width: 800, height: 512, srcSet: [`${asset18.url} 800w`].join(", ") },
   [asset19.url]: { width: 1024, height: 768, srcSet: [`${asset19.url} 1024w`].join(", ") },
-  [asset20.url]: { width: 1100, height: 619, srcSet: [`${asset20.url} 1100w`].join(", ") },
+  [asset20.url]: { width: 1600, height: 900, srcSet: [`${asset20.url} 1600w`].join(", ") },
   [asset21.url]: { width: 800, height: 512, srcSet: [`${asset21.url} 800w`].join(", ") },
   [asset22.url]: { width: 1106, height: 1380, srcSet: [`${asset22v0.url} 320w`, `${asset22v1.url} 640w`, `${asset22v2.url} 1024w`, `${asset22.url} 1106w`].join(", ") },
   [asset23.url]: { width: 1024, height: 1044, srcSet: [`${asset23v0.url} 320w`, `${asset23v1.url} 640w`, `${asset23.url} 1024w`].join(", ") },
@@ -225,7 +239,7 @@ export const imageDimensions: Record<string, { width: number; height: number; sr
   [asset58.url]: { width: 80, height: 80, srcSet: [`${asset58.url} 80w`].join(", ") },
   [asset59.url]: { width: 80, height: 80, srcSet: [`${asset59.url} 80w`].join(", ") },
   [asset60.url]: { width: 80, height: 80, srcSet: [`${asset60.url} 80w`].join(", ") },
-  [asset61.url]: { width: 80, height: 80, srcSet: [`${asset61.url} 80w`].join(", ") },
+  [asset61.url]: { width: 400, height: 400, srcSet: [`${asset61.url} 400w`].join(", ") },
   [asset62.url]: { width: 80, height: 80, srcSet: [`${asset62.url} 80w`].join(", ") },
   [asset63.url]: { width: 73, height: 74, srcSet: [`${asset63.url} 73w`].join(", ") },
   [asset64.url]: { width: 80, height: 80, srcSet: [`${asset64.url} 80w`].join(", ") },
@@ -243,14 +257,14 @@ export const imageDimensions: Record<string, { width: number; height: number; sr
   [asset76.url]: { width: 80, height: 80, srcSet: [`${asset76.url} 80w`].join(", ") },
   [asset77.url]: { width: 80, height: 80, srcSet: [`${asset77.url} 80w`].join(", ") },
   [asset78.url]: { width: 80, height: 80, srcSet: [`${asset78.url} 80w`].join(", ") },
-  [asset79.url]: { width: 80, height: 80, srcSet: [`${asset79.url} 80w`].join(", ") },
-  [asset80.url]: { width: 80, height: 80, srcSet: [`${asset80.url} 80w`].join(", ") },
-  [asset81.url]: { width: 57, height: 57, srcSet: [`${asset81.url} 57w`].join(", ") },
-  [asset82.url]: { width: 75, height: 80, srcSet: [`${asset82.url} 75w`].join(", ") },
-  [asset83.url]: { width: 68, height: 67, srcSet: [`${asset83.url} 68w`].join(", ") },
-  [asset84.url]: { width: 80, height: 80, srcSet: [`${asset84.url} 80w`].join(", ") },
-  [asset85.url]: { width: 80, height: 80, srcSet: [`${asset85.url} 80w`].join(", ") },
-  [asset86.url]: { width: 80, height: 80, srcSet: [`${asset86.url} 80w`].join(", ") },
+  [asset79.url]: { width: 400, height: 400, srcSet: [`${asset79.url} 400w`].join(", ") },
+  [asset80.url]: { width: 400, height: 400, srcSet: [`${asset80.url} 400w`].join(", ") },
+  [asset81.url]: { width: 400, height: 400, srcSet: [`${asset81.url} 400w`].join(", ") },
+  [asset82.url]: { width: 400, height: 400, srcSet: [`${asset82.url} 400w`].join(", ") },
+  [asset83.url]: { width: 400, height: 400, srcSet: [`${asset83.url} 400w`].join(", ") },
+  [asset84.url]: { width: 400, height: 400, srcSet: [`${asset84.url} 400w`].join(", ") },
+  [asset85.url]: { width: 400, height: 400, srcSet: [`${asset85.url} 400w`].join(", ") },
+  [asset86.url]: { width: 400, height: 400, srcSet: [`${asset86.url} 400w`].join(", ") },
   [asset87.url]: { width: 80, height: 63, srcSet: [`${asset87.url} 80w`].join(", ") },
   [asset88.url]: { width: 80, height: 80, srcSet: [`${asset88.url} 80w`].join(", ") },
   [asset89.url]: { width: 80, height: 80, srcSet: [`${asset89.url} 80w`].join(", ") },
@@ -259,4 +273,18 @@ export const imageDimensions: Record<string, { width: number; height: number; sr
   [asset92.url]: { width: 80, height: 80, srcSet: [`${asset92.url} 80w`].join(", ") },
   [asset93.url]: { width: 72, height: 72, srcSet: [`${asset93.url} 72w`].join(", ") },
   [asset94.url]: { width: 80, height: 80, srcSet: [`${asset94.url} 80w`].join(", ") },
+  [asset95.url]: { width: 400, height: 400, srcSet: [`${asset95.url} 400w`].join(", ") },
+  [asset96.url]: { width: 400, height: 400, srcSet: [`${asset96.url} 400w`].join(", ") },
+  [asset97.url]: { width: 400, height: 400, srcSet: [`${asset97.url} 400w`].join(", ") },
+  [asset98.url]: { width: 400, height: 400, srcSet: [`${asset98.url} 400w`].join(", ") },
+  [asset99.url]: { width: 400, height: 400, srcSet: [`${asset99.url} 400w`].join(", ") },
+  [asset100.url]: { width: 1600, height: 900, srcSet: [`${asset100.url} 1600w`].join(", ") },
+  [asset101.url]: { width: 1600, height: 900, srcSet: [`${asset101.url} 1600w`].join(", ") },
+  [asset102.url]: { width: 1600, height: 900, srcSet: [`${asset102.url} 1600w`].join(", ") },
+  [asset103.url]: { width: 1600, height: 900, srcSet: [`${asset103.url} 1600w`].join(", ") },
+  [asset104.url]: { width: 1600, height: 900, srcSet: [`${asset104.url} 1600w`].join(", ") },
+  [asset105.url]: { width: 1600, height: 900, srcSet: [`${asset105.url} 1600w`].join(", ") },
+  [asset106.url]: { width: 1600, height: 900, srcSet: [`${asset106.url} 1600w`].join(", ") },
+  [asset107.url]: { width: 1600, height: 900, srcSet: [`${asset107.url} 1600w`].join(", ") },
+  [asset108.url]: { width: 1600, height: 900, srcSet: [`${asset108.url} 1600w`].join(", ") },
 };

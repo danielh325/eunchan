@@ -17,6 +17,8 @@ const rim = {
   fragmentShader: "varying vec3 vN; varying vec3 vV; void main(){ float f = clamp(-dot(vN, vV) / 0.47, 0.0, 1.0); gl_FragColor = vec4(0.18, 0.84, 0.75, f * f * f * 0.5); }",
 };
 
+const pinAt = new THREE.Vector3();
+
 function label(text: string) {
   const canvas = document.createElement("canvas");
   canvas.width = 512; canvas.height = 96;
@@ -80,6 +82,9 @@ export default function Globe({ el, active, onPick, motion }: { el: HTMLElement;
       const on = workPlaces[i].name === active;
       const pulse = on && motion ? 1 + 0.12 * Math.sin(clock.elapsedTime * 4) : 1;
       pin.scale.setScalar(ease(pin.scale.x, (on ? 1.7 : 1) * pulse, 8, dt));
+      // A name is drawn whole or not at all: it fades as its place turns past the edge.
+      const facing = (pin.getWorldPosition(pinAt).z - root.current!.position.z) / root.current!.scale.x;
+      (pin.children[1] as THREE.Sprite).material.opacity = Math.max(0, Math.min(1, facing * 8));
     });
   });
 
@@ -92,7 +97,7 @@ export default function Globe({ el, active, onPick, motion }: { el: HTMLElement;
         {workPlaces.map((place, i) => (
           <group key={place.name} ref={(node) => (pins.current[i] = node)} position={onSphere(place.lat, place.lon, 1.02)}>
             <mesh><sphereGeometry args={[0.032, 20, 16]} /><meshPhysicalMaterial color={palette.coral} emissive={palette.coral} emissiveIntensity={0.7} roughness={0.3} /></mesh>
-            <sprite position={[0, 0.075, 0]} scale={[0.6, 0.1125, 1]} center={[0.04, 0.5] as unknown as THREE.Vector2}><spriteMaterial map={labels[i]} transparent depthWrite={false} /></sprite>
+            <sprite position={[0, 0.075, 0]} scale={[0.6, 0.1125, 1]} center={[0.04, 0.5] as unknown as THREE.Vector2}><spriteMaterial map={labels[i]} transparent depthWrite={false} depthTest={false} /></sprite>
           </group>
         ))}
       </group>

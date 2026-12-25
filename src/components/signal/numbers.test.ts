@@ -5,7 +5,7 @@ const stats = (text: string) => numberSegments(text).filter((s) => s.stat).map((
 
 describe("award number highlighting", () => {
   it("leaves years, class years, name digits and ages unhighlighted", () => {
-    expect(stats("Nine Karsh scholars were named in the Class of 2030.")).toEqual([]);
+    expect(stats("Ten Karsh scholars were named in the Class of 2030.")).toEqual([]);
     expect(stats("Established in 1999 in memory of Diana. The 2026 roll of honour named 198 recipients from 44 countries.")).toEqual(["198", "44"]);
     expect(stats("April · for 3D CURE")).toEqual([]);
     expect(stats("competition for teams aged 13 to 18, run by Space Center Houston")).toEqual([]);

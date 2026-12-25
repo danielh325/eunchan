@@ -8,8 +8,8 @@ import Dust from "./Dust";
 import Exhibit from "./Exhibit";
 import Flight from "./Flight";
 import Globe from "./Globe";
+import Medals from "./Medals";
 import ParticleStory from "./ParticleStory";
-import Tokens from "./Tokens";
 import Volume from "./Volume";
 import Words from "./Words";
 import { createRoot } from "./glRoot";
@@ -58,7 +58,7 @@ function Scene({ entry, motion, children }: { entry: Entry; motion: boolean; chi
     {(view.kind === "hand" || view.kind === "helix") && <Exhibit el={el} object={view.kind} motion={motion} />}
     {view.kind === "words" && <Words el={el} words={view.words} active={view.active} onPick={view.onPick} motion={motion} />}
     {view.kind === "flight" && <Flight key={view.photos.map((photo) => photo.id).join()} el={el} photos={view.photos} onPick={view.onPick} onActive={view.onActive} motion={motion} />}
-    {view.kind === "tokens" && <Tokens el={el} layout={view.layout} items={view.items} selected={view.selected} onPick={view.onPick} motion={motion} />}
+    {view.kind === "medals" && <Medals el={el} items={view.items} selected={view.selected} onPick={view.onPick} motion={motion} />}
   </Warm>;
 }
 
@@ -127,7 +127,7 @@ export default function Stage({ page }: { page: string }) {
         <Governor scene={page} onLevel={setLevel} />
         {!story && <Dust stir={page} motion={motion} />}
         {entries.map((entry) => (
-          <Scene key={`${entry.id}-${entry.view.kind}-${"layout" in entry.view ? entry.view.layout : ""}`} entry={entry} motion={motion}>
+          <Scene key={`${entry.id}-${entry.view.kind}`} entry={entry} motion={motion}>
             {entry.view.kind === "story" && <ParticleStory el={entry.el} shown={entry.onScreen && !covered} count={count} gripped={entry.view.gripped} onGrip={entry.view.onGrip} motionEnabled={motion} wrap={wrap} labels={labels} />}
           </Scene>
         ))}

@@ -1,39 +1,8 @@
-import type { LucideIcon } from "lucide-react";
 import AssetImage from "@/components/AssetImage";
 
-type OrgLogoProps = {
-  name: string;
-  src?: string;
-  icon?: LucideIcon;
-};
-
-function monogram(name: string) {
-  const capitals = name.match(/[A-Z]/g)?.join("");
-  if (capitals && capitals.length >= 2) return capitals.slice(0, 2);
-  return name.split(/\s+/).map((word) => word[0]).join("").slice(0, 2).toUpperCase();
-}
-
-export default function OrgLogo({ name, src, icon: Icon }: OrgLogoProps) {
-  const tile = "flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-border p-1 md:h-10 md:w-10";
-
-  if (!src && Icon) {
-    return (
-      <span role="img" aria-label={name} className={`${tile} bg-elevated text-signal`}>
-        <Icon aria-hidden="true" className="h-full w-full" strokeWidth={1.75} />
-      </span>
-    );
-  }
-
-  if (!src) {
-    return (
-      <span role="img" aria-label={name} className={`${tile} bg-elevated text-[11px] font-bold text-supporting md:text-xs`}>
-        <span aria-hidden="true">{monogram(name)}</span>
-      </span>
-    );
-  }
-
+export default function OrgLogo({ name, src }: { name: string; src: string }) {
   return (
-    <span className={`${tile} bg-heading`}>
+    <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-md bg-heading p-1">
       <AssetImage src={src} alt={name} sizes="40px" className="h-full w-full object-contain" />
     </span>
   );

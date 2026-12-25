@@ -1,7 +1,7 @@
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
-import { pages, projects, site, ui } from "@/data/content";
+import { awards, pages, projects, site, ui } from "@/data/content";
 import ContentPage from "@/pages/ContentPage";
 import { sectionImports } from "@/pages/sections";
 import Cv from "@/pages/Cv";
@@ -64,20 +64,41 @@ describe("archive routes", () => {
   it("restores a project filter from the URL and resets without replacing the page", async () => {
     const { container } = visit("/projects?area=Hardware");
     const filter = await screen.findByRole("group", { name: ui.projects });
-    const rows = () => container.querySelectorAll(".project-list > li");
-    expect(rows()).toHaveLength(projects.filter((p) => p.area === "Hardware").length);
+    const cards = () => container.querySelectorAll(".project-grid > li");
+    expect(cards()).toHaveLength(projects.filter((p) => p.area === "Hardware").length);
     const main = screen.getByRole("main");
     fireEvent.click(within(filter).getByRole("button", { name: /^All / }));
-    expect(await screen.findByRole("heading", { name: projects[0].title })).toBeVisible();
+    await waitFor(() => expect(cards()).toHaveLength(projects.length));
     expect(screen.getByRole("main")).toBe(main);
-    expect(rows()).toHaveLength(projects.length);
   });
 
-  it("opens the project named in the URL and moves through the list with arrow keys", async () => {
-    visit("/projects?project=3d-cure");
-    expect(await screen.findByRole("heading", { name: "3D CURE" })).toBeVisible();
-    fireEvent.keyDown(screen.getByRole("button", { name: /^3D CURE/ }), { key: "ArrowDown" });
-    expect(await screen.findByRole("heading", { name: projects[2].title })).toBeVisible();
+  it("shows only a name and one line on a card, and everything in its details", async () => {
+    visit("/projects");
+    const card = await screen.findByRole("button", { name: new RegExp(`^${projects[0].title}`) });
+    expect(card).toHaveTextContent(projects[0].line);
+    expect(screen.queryByText(projects[0].approach ?? "")).toBeNull();
+    fireEvent.click(card);
+    const details = within(await screen.findByRole("dialog", { name: projects[0].title }));
+    for (const text of [projects[0].problem, projects[0].approach, projects[0].result]) expect(details.getByText(text ?? "")).toBeVisible();
+    expect(details.getByRole("link", { name: projects[0].links[0].label })).toHaveAttribute("href", projects[0].links[0].href);
+    fireEvent.click(details.getByRole("button", { name: ui.close }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  });
+
+  it("opens the project named in the URL, even outside the chosen area, and steps with arrow keys", async () => {
+    visit("/projects?area=Software&project=3d-cure");
+    fireEvent.keyDown(await screen.findByRole("dialog", { name: "3D CURE" }), { key: "ArrowRight" });
+    expect(await screen.findByRole("dialog", { name: projects[2].title })).toBeVisible();
+  });
+
+  it("features the award picked from the list, and falls back to the first when a filter hides it", async () => {
+    const { container } = visit("/awards");
+    fireEvent.click(await screen.findByRole("button", { name: /^Diana Award/ }));
+    const featured = () => container.querySelector(".honor-story");
+    expect(featured()).toHaveTextContent(/1 of 198.*Diana Award/);
+    fireEvent.click(screen.getByRole("button", { name: /^Scholarship/ }));
+    expect(featured()).toHaveTextContent("Karsh International Scholarship");
+    expect(container.querySelectorAll(".honor-list > li")).toHaveLength(awards.filter((award) => award.kind === "scholarship").length);
   });
 
   it("highlights only the roles at the chosen place", async () => {

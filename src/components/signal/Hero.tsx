@@ -27,9 +27,6 @@ export default function Hero({ gripped, onGrip }: Props) {
           })}</ul>
         </div>
       </div>
-      <ul className="hero-facts">{hero.facts.map((fact) => (
-        <li key={fact.label}><Link to={fact.href}><strong>{fact.value}</strong><span>{fact.label}</span></Link></li>
-      ))}</ul>
       {!lite && <div className="hero-grip">
         <button type="button" className="chip" aria-pressed={gripped} onClick={onGrip}><Hand aria-hidden size={16} />{gripped ? ui.handOpen : ui.handClose}</button>
         <span className="stage-hint">{ui.handHint}</span>

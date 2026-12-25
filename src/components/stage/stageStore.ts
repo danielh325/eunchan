@@ -1,10 +1,9 @@
 import { useSyncExternalStore } from "react";
-import type { Project } from "@/data/content";
 
 export type ScanWindow = "lung" | "bone" | "soft";
-export type TokenItem = { id: string; label: string; image?: string; illustration?: Project["illustration"]; faceDown?: boolean };
+export type FaceItem = { id: string; image: string };
 export type Word = { label: string; group: string };
-export type FlightPhoto = TokenItem & { aspect: number };
+export type FlightPhoto = FaceItem & { label: string; aspect: number };
 export type StageView =
   | { kind: "story"; gripped: boolean; onGrip: () => void }
   | { kind: "globe"; active: string | null; onPick: (place: string) => void }
@@ -13,7 +12,7 @@ export type StageView =
   | { kind: "helix" }
   | { kind: "words"; words: Word[]; active: string | null; onPick: (group: string) => void }
   | { kind: "flight"; photos: FlightPhoto[]; onPick: (id: string) => void; onActive: (index: number) => void }
-  | { kind: "tokens"; layout: "shelf" | "coins"; items: TokenItem[]; selected: string | null; onPick: (id: string) => void };
+  | { kind: "medals"; items: FaceItem[]; selected: string; onPick: (id: string) => void };
 
 export type Entry = { id: number; el: HTMLElement; view: StageView; onScreen: boolean };
 let entries: readonly Entry[] = [];

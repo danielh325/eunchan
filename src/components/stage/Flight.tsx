@@ -3,7 +3,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { AHEAD, BEHIND, photoAt, photoPose, photoSize } from "./flightPath";
 import { isHeld, onTap, pointer, takeDrag, type FlightPhoto } from "./stageStore";
-import { loadFace } from "./tokenTexture";
+import { loadPhoto } from "./tokenTexture";
 import { ease, fitToSlot, frameTime, useAppear } from "./studio";
 
 const TEXTURE_PX = 720;
@@ -90,7 +90,7 @@ export default function Flight({ el, photos, onPick, onActive, motion }: Props) 
   function request(i: number) {
     if (asked.current.has(i)) return;
     asked.current.add(i);
-    loadFace(photos[i], false, photos[i].aspect, TEXTURE_PX, (texture) => {
+    loadPhoto(photos[i].image, photos[i].aspect, TEXTURE_PX, (texture) => {
       if (!alive.current) { texture.dispose(); return; }
       sheets[i].uniforms.uMap.value = texture;
       moods.current[i] = moodOf(texture);

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { chapters, publications, honors, pages } from "./content";
 import * as content from "./content";
+import { imageDimensions } from "./imageDimensions";
 
 describe("résumé-backed chapter metrics", () => {
   it("excludes the removed research organization from all content", () => {
@@ -37,9 +38,8 @@ describe("résumé-backed chapter metrics", () => {
   it("has six distinct page destinations including the gallery", () => {
     expect(pages.map((p) => p.path)).toEqual(["/", "/work", "/research", "/projects", "/awards", "/gallery"]);
   });
-  it("assigns an official logo to every organization except the ThinkNeuro monogram", () => {
-    expect(content.work.filter((item) => !item.logo).map((item) => item.org)).toEqual(["ThinkNeuro"]);
-    expect(content.education.every((item) => Boolean(item.logo))).toBe(true);
+  it("assigns an official logo to every organization", () => {
+    for (const item of [...content.work, ...content.education]) expect(imageDimensions[item.logo], item.logo).toBeDefined();
     expect(content.work.find((item) => item.role === "Wolfram High School Summer Research Fellow")?.logo).not.toBe(content.work.find((item) => item.role === "Wolfram|Alpha Student Ambassador")?.logo);
   });
   it("keeps awards unique including the four existing 3D CURE awards", () => {
@@ -52,11 +52,9 @@ describe("résumé-backed chapter metrics", () => {
     expect(content.awards.some((award) => award.title === "Presenter, Innovation for Healthcare Access")).toBe(false);
     expect(content.projects.find((project) => project.title === "BiRAT DICOM / PACS pipeline")?.result).toContain("Rice Innovation for Healthcare Access 2025");
   });
-  it("assigns the verified marks and retains the four unverified fallbacks", () => {
-    expect(content.awards.filter((award) => !award.logo).map((award) => award.title)).toEqual([
-      "Young Planet Leader", "IRIS NextGen Scholar", "ISSEA STEAM Tournament Silver Medal",
-    ]);
-    expect(content.programs.filter((program) => !program.logo).map((program) => program.title)).toEqual(["Awareness 360 Fellowship"]);
+  it("ships a logo file big enough for a medal for every award, and one for every program", () => {
+    for (const award of content.awards) expect(imageDimensions[award.logo]?.width, award.title).toBeGreaterThanOrEqual(400);
+    for (const program of content.programs) expect(imageDimensions[program.logo], program.title).toBeDefined();
     expect(content.awards.find((award) => award.title === "AISA Award for Excellence")?.logo).toBe(content.awards.find((award) => award.title.includes("Connie Buford"))?.logo);
   });
   it("keeps all eight chapter timesteps in the requested order", () => {
@@ -73,10 +71,12 @@ describe("résumé-backed chapter metrics", () => {
     expect(publications.find((p) => p.key === "hwang2026tb")?.results?.map((result) => result.value)).toEqual(["0.99", "0.90", "0.83"]);
     expect(publications.find((p) => p.key === "hwang2026kspace")?.results?.map((result) => result.value)).toEqual(["0.83", "0.064 T", "244"]);
   });
-  it("gives every project exactly one visual in the shared card layout", () => {
+  it("gives every project its own real picture and one short line", () => {
     expect(content.projects).toHaveLength(15);
+    expect(new Set(content.projects.map((project) => project.image)).size).toBe(15);
     for (const project of content.projects) {
-      expect([project.image, project.illustration].filter(Boolean)).toHaveLength(1);
+      expect(imageDimensions[project.image], project.title).toBeDefined();
+      expect(project.line.length, project.title).toBeLessThanOrEqual(50);
     }
   });
   it("puts Kairos first with its supplied repository", () => {

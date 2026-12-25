@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { hero, pages, site, ui, type PageId } from "@/data/content";
+import { pages, site, ui, type PageId } from "@/data/content";
 import { useLite } from "./lite";
 import { openHowItWorks } from "./overlayEvents";
 
@@ -29,9 +29,6 @@ export default function SiteFooter({ next }: SiteFooterProps) {
           <div className="min-w-0">
             <p className="text-xl font-extrabold tracking-[-0.03em] text-heading">{site.name}</p>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">{site.positioning}</p>
-            <ul className="mt-5 space-y-2 text-sm leading-relaxed text-muted-foreground">
-              {hero.stats.map((stat) => <li key={stat}>{stat}</li>)}
-            </ul>
           </div>
           <nav aria-label={ui.pages} className="min-w-0 text-[15px]">
             <h2 className="mb-3 text-sm font-semibold tracking-normal text-muted-foreground">{ui.pages}</h2>

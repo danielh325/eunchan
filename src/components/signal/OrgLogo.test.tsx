@@ -7,9 +7,4 @@ describe("organization logos", () => {
     render(<OrgLogo name="Duke University" src="/duke.png" />);
     expect(screen.getByRole("img", { name: "Duke University" })).toHaveAttribute("src", "/duke.png");
   });
-
-  it("renders the ThinkNeuro monogram when no image is supplied", () => {
-    render(<OrgLogo name="ThinkNeuro" />);
-    expect(screen.getByRole("img", { name: "ThinkNeuro" })).toHaveTextContent("TN");
-  });
 });
