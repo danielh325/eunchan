@@ -34,7 +34,10 @@ export default function SiteLayout() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [settled, setSettled] = useState(false);
+  // The canvas is not in the pre-rendered HTML, so it joins after the first render.
+  const [mounted, setMounted] = useState(false);
   useEffect(() => {
+    setMounted(true);
     const cancel = whenIdle(() => setSettled(true));
     // Other pages wait until this one has had the connection to itself.
     const preload = window.setTimeout(preloadPages, PRELOAD_AFTER_MS);
@@ -57,7 +60,7 @@ export default function SiteLayout() {
   return (
     <>
       <div aria-hidden className="ambient print:hidden" />
-      {!lite && <Suspense fallback={null}><Stage page={pageId} /></Suspense>}
+      {mounted && !lite && <Suspense fallback={null}><Stage page={pageId} /></Suspense>}
       <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-[60] focus:rounded focus:bg-background focus:px-4 focus:py-2">{ui.skipContent}</a>
       <header className="top-navigation print:hidden">
         <div className="wrap flex h-full items-center justify-between gap-4">

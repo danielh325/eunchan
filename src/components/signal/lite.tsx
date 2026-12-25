@@ -4,7 +4,11 @@ const KEY = "signal-lite-mode";
 type Ctx = { lite: boolean; motionEnabled: boolean; setLite: (v: boolean) => void; toggle: () => void; webglFailed: () => void };
 const LiteCtx = createContext<Ctx | null>(null);
 
+let webgl: boolean | undefined;
 function hasWebGL() {
+  return webgl ??= testWebGL();
+}
+function testWebGL() {
   try {
     const c = document.createElement("canvas");
     const context = c.getContext("webgl2");
@@ -27,11 +31,15 @@ function readStored(): boolean | null {
   }
 }
 
+const motionQuery = () => typeof window === "undefined" ? undefined : window.matchMedia?.("(prefers-reduced-motion: reduce)");
+/** Whether this visitor starts without 3D. The pre-rendered pages are always built with it. */
+export const startsLite = () => typeof window !== "undefined" && (readStored() ?? (!!motionQuery()?.matches || autoLite()));
+
 export function LiteProvider({ children }: { children: ReactNode }) {
-  const [media] = useState(() => window.matchMedia?.("(prefers-reduced-motion: reduce)"));
+  const [media] = useState(motionQuery);
   const [reduced, setReduced] = useState(!!media?.matches);
   const [override, setLiteState] = useState(readStored);
-  const [automatic, setAutomatic] = useState(() => override === null && !reduced && autoLite());
+  const [automatic, setAutomatic] = useState(() => override === null && !reduced && startsLite());
   const lite = override ?? (reduced || automatic);
   useLayoutEffect(() => {
     const onChange = () => {

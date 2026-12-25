@@ -1,26 +1,63 @@
+// Writes each page's finished HTML, so text and layout show before any JavaScript arrives.
 // GitHub Pages serves dist/work.html at /work with a 200, where the 404.html fallback answers 404.
 // Each copy gets its own title, description and canonical address for search and link previews.
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, rmSync, writeFileSync } from "node:fs";
 import { pages, site, ui } from "../src/data/content";
 
-const home = readFileSync("dist/index.html", "utf8");
-writeFileSync("dist/404.html", home);
+type Chunk = { file: string; imports?: string[]; isEntry?: boolean };
+const { render } = await import("../dist-ssr/entry-server.js") as { render: (path: string) => Promise<string> };
+const manifest: Record<string, Chunk> = JSON.parse(readFileSync("dist/.vite/manifest.json", "utf8"));
+const base = (process.env.BASE_PATH ?? "/").replace(/\/*$/, "/");
 
 const escape = (text: string) => text.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
-function setAttribute(html: string, tag: RegExp, change: (value: string) => string) {
-  if (!tag.test(html)) throw new Error(`index.html has no match for ${tag}`);
-  return html.replace(tag, (_, before: string, value: string, after: string) => before + change(value) + after);
+function replaceOnce(html: string, tag: string | RegExp, change: (...match: string[]) => string) {
+  if (typeof tag === "string" ? !html.includes(tag) : !tag.test(html)) throw new Error(`index.html has no match for ${tag}`);
+  return html.replace(tag, change);
+}
+const setAttribute = (html: string, tag: RegExp, change: (value: string) => string) =>
+  replaceOnce(html, tag, (_, before, value, after) => before + change(value) + after);
+
+/** A lazy module's file and everything it needs beyond the entry script. */
+function filesFor(source: string): string[] {
+  const chunk = manifest[source];
+  if (!chunk) throw new Error(`The build has no chunk for ${source}`);
+  return chunk.isEntry ? [] : [chunk.file, ...(chunk.imports ?? []).flatMap(filesFor)];
+}
+const preload = (source: string, priority: string) => [...new Set(filesFor(source))]
+  .map((file) => `<link rel="modulepreload" crossorigin href="${base}${file}" fetchpriority="${priority}">`).join("");
+
+const sectionSource: Record<string, string> = {
+  work: "src/components/signal/WorkSections.tsx", research: "src/components/signal/ResearchSections.tsx",
+  projects: "src/components/signal/ProjectSections.tsx", awards: "src/components/signal/AwardSections.tsx", gallery: "src/components/GallerySection.tsx",
+};
+
+// The styles go inside the page: one request fewer, and a cached copy never loses them.
+const shell = replaceOnce(readFileSync("dist/index.html", "utf8"), /<link rel="stylesheet" crossorigin href="([^"]*)">/,
+  (_, href) => `<style>${readFileSync(`dist/${href.slice(base.length)}`, "utf8")}</style>`);
+
+async function finish(html: string, path: string, id: string) {
+  const body = await render(path);
+  if (body.includes(`>${ui.loading}<`)) throw new Error(`${path} was written before its content loaded`);
+  const own = sectionSource[id] ? preload("src/pages/ContentPage.tsx", "high") + preload(sectionSource[id], "high") : "";
+  const cloud = id === "story" ? `<link rel="preload" as="fetch" crossorigin href="${base}speckle-shapes.webp" fetchpriority="low">` : "";
+  html = replaceOnce(html, "<html ", () => `<html data-page="${id}" `);
+  html = replaceOnce(html, "</head>", () => `${own}${preload("src/components/stage/Stage.tsx", "low")}${cloud}</head>`);
+  return replaceOnce(html, '<div id="root"></div>', () => `<div id="root">${body}</div>`);
 }
 
-const routes = [...pages.filter((page) => page.path !== "/"), { path: "/cv", title: ui.cv, intro: "" }];
-for (const { path, title, intro } of routes) {
+writeFileSync("dist/index.html", await finish(shell, "/", "story"));
+writeFileSync("dist/404.html", await finish(shell, "/404", "missing"));
+
+const routes = [...pages.filter((page) => page.path !== "/"), { id: "cv", path: "/cv", title: ui.cv, intro: "" }];
+for (const { id, path, title, intro } of routes) {
   const name = () => escape(`${title} · ${site.name}`);
   const address = (url: string) => url.replace(/\/$/, "") + path;
-  let html = setAttribute(home, /(<title>)([^<]*)(<\/title>)/, name);
+  let html = setAttribute(shell, /(<title>)([^<]*)(<\/title>)/, name);
   html = setAttribute(html, /(<link rel="canonical" href=")([^"]*)(")/, address);
   html = setAttribute(html, /(<meta property="og:url" content=")([^"]*)(")/, address);
   for (const key of ['property="og:title"', 'name="twitter:title"']) html = setAttribute(html, new RegExp(`(<meta ${key} content=")([^"]*)(")`), name);
   if (intro) for (const key of ['name="description"', 'property="og:description"', 'name="twitter:description"']) html = setAttribute(html, new RegExp(`(<meta ${key} content=")([^"]*)(")`), () => escape(intro));
-  writeFileSync(`dist${path}.html`, html);
+  writeFileSync(`dist${path}.html`, await finish(html, path, id));
 }
+rmSync("dist/.vite", { recursive: true });

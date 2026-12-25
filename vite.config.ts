@@ -26,10 +26,11 @@ function assetPointerBase(basePath: string): Plugin {
 }
 
 // https://vitejs.dev/config/
-export default defineConfig(() => {
+export default defineConfig(({ isSsrBuild }) => {
   const basePath = resolveBasePath();
   return {
     base: basePath,
+    build: { manifest: !isSsrBuild, copyPublicDir: !isSsrBuild },
     server: { port: 8080, strictPort: true },
     plugins: [assetPointerBase(basePath), react()],
     resolve: {

@@ -12,6 +12,20 @@
     <link rel="canonical" href="%VITE_SITE_URL%/" />
     <link rel="preload" href="/src/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
     <style>html{background:#07161a}</style>
+    <script>
+      // A cached page can name files that a newer release removed. Reload once to get the current one.
+      (function () {
+        function refresh() {
+          try {
+            if (Date.now() - Number(sessionStorage.getItem("refreshed")) < 60000) return;
+            sessionStorage.setItem("refreshed", String(Date.now()));
+          } catch (e) { return; }
+          location.reload();
+        }
+        addEventListener("error", function (event) { if (event.target.tagName === "SCRIPT") refresh(); }, true);
+        addEventListener("vite:preloadError", refresh);
+      })();
+    </script>
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content="%VITE_SITE_URL%/" />

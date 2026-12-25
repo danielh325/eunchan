@@ -160,7 +160,7 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/eunchan-hwang",
   scholar: "https://scholar.google.com/citations?user=YrZVmdQAAAAJ",
   resume: `${import.meta.env.BASE_URL}Eunchan_Hwang_Resume_CV.pdf`,
-  url: import.meta.env.VITE_SITE_URL ?? "https://danielh325.github.io/eunchan",
+  url: import.meta.env.VITE_SITE_URL ?? "https://eunchan.dev",
   profilePhoto,
 };
 

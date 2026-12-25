@@ -10,7 +10,7 @@
 <img alt="Three.js" src="https://img.shields.io/badge/Three.js-000000?style=flat-square&logo=threedotjs&logoColor=white">
 <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white">
 
-[Live site](https://danielh325.github.io/eunchan/) · [Résumé](https://danielh325.github.io/eunchan/Eunchan_Hwang_Resume_CV.pdf)
+[Live site](https://eunchan.dev/) · [Résumé](https://eunchan.dev/Eunchan_Hwang_Resume_CV.pdf)
 
 <img src="docs/home.webp" alt="Home page: the name Eunchan Hwang beside a 3D-printed prosthetic hand" width="100%">
 
@@ -59,6 +59,8 @@ Every push to `main` runs `.github/workflows/deploy.yml`, which tests, builds an
 
 With a custom domain, GitHub Pages serves from `/` and both values adjust on their own.
 
+`bun run build:pages` also writes the finished HTML of every page, so text shows before the JavaScript arrives.
+
 ## Images
 
 Store new WebP files in `public/__l5e/assets-v1/` and add their pointers under `src/assets/`.
@@ -71,6 +73,6 @@ Set `ASSET_HOST` to an asset origin when restoring missing files from an existin
 
 **Eunchan (Daniel) Hwang** · BME + CS at Duke
 
-[Portfolio](https://danielh325.github.io/eunchan/) · [GitHub](https://github.com/danielh325) · [LinkedIn](https://www.linkedin.com/in/eunchan-hwang) · [Google Scholar](https://scholar.google.com/citations?user=YrZVmdQAAAAJ) · [Email](mailto:eunchan.hwang@duke.edu)
+[Portfolio](https://eunchan.dev/) · [GitHub](https://github.com/danielh325) · [LinkedIn](https://www.linkedin.com/in/eunchan-hwang) · [Google Scholar](https://scholar.google.com/citations?user=YrZVmdQAAAAJ) · [Email](mailto:eunchan.hwang@duke.edu)
 
 </div>
