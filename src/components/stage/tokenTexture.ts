@@ -1,9 +1,8 @@
 import * as THREE from "three";
 import { avifSizes } from "@/data/avif";
 import { imageDimensions } from "@/data/imageDimensions";
-import type { FaceItem } from "./stageStore";
 
-const SEAL_PX = 640;
+const SEAL_PX = 768;
 const LOGO_SHARE = 0.68; // of the face, so a wide mark clears the round rim
 
 function painted(width: number, height: number, paint: (g: CanvasRenderingContext2D) => void) {
@@ -32,7 +31,7 @@ function cover(texture: THREE.Texture, aspect: number) {
 }
 
 /** A logo struck on a round face. Marks with their own background fill it; cut-outs sit on cream. */
-export function loadSeal({ image: src }: FaceItem, ready: (texture: THREE.Texture) => void) {
+export function loadSeal(src: string, ready: (texture: THREE.Texture) => void) {
   const image = new Image();
   image.onload = () => ready(painted(SEAL_PX, SEAL_PX, (g) => {
     g.drawImage(image, 0, 0, SEAL_PX, SEAL_PX);

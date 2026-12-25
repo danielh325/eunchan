@@ -4,11 +4,12 @@ import * as THREE from "three";
 import { ANCHORS } from "@/components/signal/shapes";
 import { particleCountForDevice } from "@/components/signal/schedule";
 import { useLite } from "@/components/signal/lite";
+import Career from "./Career";
 import Dust from "./Dust";
 import Exhibit from "./Exhibit";
 import Flight from "./Flight";
 import Globe from "./Globe";
-import Medals from "./Medals";
+import Medal from "./Medal";
 import ParticleStory from "./ParticleStory";
 import Volume from "./Volume";
 import Words from "./Words";
@@ -53,12 +54,13 @@ function Scene({ entry, motion, children }: { entry: Entry; motion: boolean; chi
   const { el, view, onScreen } = entry;
   if (view.kind === "story") return <>{children}</>;
   return <Warm show={onScreen}>
+    {view.kind === "career" && <Career el={el} selected={view.selected} time={view.time} onPick={view.onPick} motion={motion} />}
     {view.kind === "globe" && <Globe el={el} active={view.active} onPick={view.onPick} motion={motion} />}
     {view.kind === "volume" && <Volume el={el} slice={view.slice} window={view.window} motion={motion} />}
     {(view.kind === "hand" || view.kind === "helix") && <Exhibit el={el} object={view.kind} motion={motion} />}
     {view.kind === "words" && <Words el={el} words={view.words} active={view.active} onPick={view.onPick} motion={motion} />}
     {view.kind === "flight" && <Flight key={view.photos.map((photo) => photo.id).join()} el={el} photos={view.photos} onPick={view.onPick} onActive={view.onActive} motion={motion} />}
-    {view.kind === "medals" && <Medals el={el} items={view.items} selected={view.selected} onPick={view.onPick} motion={motion} />}
+    {view.kind === "medal" && <Medal el={el} image={view.image} motion={motion} />}
   </Warm>;
 }
 
@@ -118,6 +120,7 @@ export default function Stage({ page }: { page: string }) {
         frameloop: !awake ? "never" : live ? "always" : "demand",
         camera: { position: [0, 0, CAMERA_Z], fov: FOV, near: 1, far: 40 },
         gl: { antialias: true, alpha: true, powerPreference: "high-performance" },
+        shadows: "soft",
         onCreated: ({ gl }) => { gl.toneMapping = THREE.NeutralToneMapping; gl.setClearColor(0x000000, 0); },
       });
     } catch { webglFailed(); return; }
@@ -125,7 +128,7 @@ export default function Stage({ page }: { page: string }) {
       <GLBoundary onFail={webglFailed}>
         <Studio />
         <Governor scene={page} onLevel={setLevel} />
-        {!story && <Dust stir={page} motion={motion} />}
+        {!story && page !== "awards" && <Dust stir={page} motion={motion} />}
         {entries.map((entry) => (
           <Scene key={`${entry.id}-${entry.view.kind}`} entry={entry} motion={motion}>
             {entry.view.kind === "story" && <ParticleStory el={entry.el} shown={entry.onScreen && !covered} count={count} gripped={entry.view.gripped} onGrip={entry.view.onGrip} motionEnabled={motion} wrap={wrap} labels={labels} />}

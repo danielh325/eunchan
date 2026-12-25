@@ -5,9 +5,10 @@ import { ANCHORS, buildShapes, nameFont, nameShape, closingNoiseShape } from "@/
 import { CHAPTER_COUNT, computeState, closingState, weightOf, smooth } from "@/components/signal/schedule";
 import { signal } from "@/components/signal/store";
 import { loadSpeckleShapes, SCAN_CHAPTERS, SCAN_SCALE } from "@/components/signal/speckle";
-import { isStacked, objectZone, radiographLayout } from "@/components/signal/framing";
+import { radiographLayout } from "@/components/signal/framing";
 import { whenIdle } from "@/lib/idle";
 import Hand, { type HandPose } from "./Hand";
+import { handStand, storyStand } from "./handPoster";
 import { CHAPTER, PrintedInCloud, presence, useBuiltParts, type Stand } from "./StorySolids";
 import StoryScans, { type Arrived } from "./StoryScans";
 import type { PrintHead } from "./printed";
@@ -17,7 +18,6 @@ import { CAMERA_Z, WORLD_H, ease, frameTime } from "./studio";
 const AUTO_ROTATE = 0.08; // rad/s
 const PARALLAX = 0.15; // rad
 const GLOBE_START = -Math.PI / 2 - (30 * Math.PI) / 180; // East Africa faces the reader first
-const HERO_SHIFT = 0.3; // the opening hand stands a little right of the later shapes; .hero-grip moves with it
 const POINT_SIZE = 28 * (CAMERA_Z / 6); // keeps the authored dot size at the longer lens
 const PRINT_SPEED = 0.35; // layer height units / s
 
@@ -26,7 +26,7 @@ attribute vec3 aFrom; attribute vec3 aTo; attribute vec3 aColFrom; attribute vec
 attribute vec3 aNoise; attribute float aSeed; attribute float aLumFrom; attribute float aLumTo;
 uniform float uDetail; uniform float uMix; uniform float uSigma; uniform float uTime; uniform float uSize;
 uniform float uPixelRatio; uniform float uLayer; uniform float uHand; uniform float uDensity;
-uniform vec3 uPointer; uniform vec3 uShock;
+uniform vec3 uPointer; uniform vec3 uShock; uniform float uBehind;
 varying vec3 vColor; varying float vAlpha;
 void main() {
   // Spread the hand-off across seeds inside the high-noise part of the span.
@@ -57,6 +57,7 @@ void main() {
   vec2 blast = mv.xy - uShock.xy;
   float ring = length(blast) - uShock.z * 3.4;
   mv.xyz += vec3(normalize(blast + 1e-4), 0.8) * exp(-ring * ring * 10.0) * 0.5 * exp(-uShock.z * 1.7);
+  vAlpha *= 1.0 - uBehind * smoothstep(-0.5, 0.0, mv.z + ${CAMERA_Z.toFixed(3)}); // keeps the front of the hand clean
   gl_Position = projectionMatrix * mv;
   gl_PointSize = uSize * uPixelRatio * (0.25 + 0.75 * sqrt(luminance)) * (0.8 + 0.2 * fract(aSeed * 7.31)) / -mv.z;
 }`;
@@ -90,7 +91,6 @@ export default function ParticleStory({ el, shown, count, gripped, onGrip, motio
   const angle = useRef(GLOBE_START);
   const solid = useRef<THREE.Group>(null);
   const head = useMemo<PrintHead>(() => ({ value: -10 }), []);
-  const printing = useRef(0);
   const turn = useRef({ yaw: -0.5, speed: 0 });
   const stand = useRef<Stand>({ x: 0, y: 0, scale: 1, yaw: 0, fit: 1 });
   const arrived = useRef<Arrived>({});
@@ -129,7 +129,7 @@ export default function ParticleStory({ el, shown, count, gripped, onGrip, motio
         blending: THREE.AdditiveBlending,
         uniforms: {
           uDetail: { value: 0 }, uMix: { value: 0 }, uSigma: { value: 0 }, uTime: { value: 0 }, uSize: { value: POINT_SIZE },
-          uPixelRatio: { value: Math.min(window.devicePixelRatio, 1.75) }, uLayer: { value: 0 }, uHand: { value: 0 }, uDensity: { value: 1 },
+          uPixelRatio: { value: Math.min(window.devicePixelRatio, 1.75) }, uLayer: { value: 0 }, uHand: { value: 0 }, uDensity: { value: 1 }, uBehind: { value: 0 },
           uPointer: { value: new THREE.Vector3(99, 99, 0) }, uShock: { value: new THREE.Vector3(0, 0, 9) },
         },
       }),
@@ -175,6 +175,7 @@ export default function ParticleStory({ el, shown, count, gripped, onGrip, motio
   }, [count, shapes]);
 
   useEffect(() => () => { geometry.dispose(); material.dispose(); }, [geometry, material]);
+  useEffect(() => () => { delete document.documentElement.dataset.hand; }, []); // the still picture stands in again
 
   const toWorld = (x: number, y: number): [number, number] => {
     const unit = WORLD_H / size.height;
@@ -203,6 +204,7 @@ export default function ParticleStory({ el, shown, count, gripped, onGrip, motio
     const solids = signal.fade > 0 ? 0 : Math.max(signal.P > 1 ? present : 0, ...[CHAPTER.globe, CHAPTER.helix].map((chapter) => presence(chapter, signal.P)),
       ...[CHAPTER.mouse, CHAPTER.xray, CHAPTER.chest].map((chapter) => presence(chapter, signal.P) * (arrived.current[chapter] ?? 0) * 1.2)); // no stray points around a scan
     u.uDensity.value = closing.density * (1 - Math.max(solids * 0.93, signal.P > 1 ? 0 : present * 0.62));
+    u.uBehind.value = present;
     u.uPixelRatio.value = state.gl.getPixelRatio();
 
     const [px, py] = toWorld(pointer.x, pointer.y);
@@ -238,15 +240,9 @@ export default function ParticleStory({ el, shown, count, gripped, onGrip, motio
       o.rotation.y += ((motionEnabled ? (pointer.x > -1e3 ? (pointer.x / size.width) * 2 - 1 : 0) : 0) * PARALLAX * (1 - flat) - o.rotation.y) * Math.min(1, dt * 2);
       o.rotation.x += ((motionEnabled ? (pointer.x > -1e3 ? (pointer.y / size.height) * 2 - 1 : 0) : 0) * PARALLAX * 0.6 * (1 - flat) - o.rotation.x) * Math.min(1, dt * 2);
       // Fit the ~4.6-unit-wide shapes into the free area: right ~56% side by side, the band above the card when stacked.
-      const stacked = isStacked(size.width, size.height);
-      const zone = objectZone(size.width, size.height);
-      const worldH = WORLD_H;
-      const worldW = worldH * (size.width / size.height);
-      const area = stacked ? 0.92 : 0.56;
-      const tall = stacked ? (zone.bottom - zone.top) / size.height : Math.min(0.9, 1 - 84 / size.height);
-      const drop = !stacked && size.height < 520 ? (30 / size.height) * worldH : 0; // a landscape phone's header takes a real share of the height
-      const sc = Math.min(0.9, (worldW * area) / 4.6, (worldH * tall) / 4.6) * (1 - (stacked ? 0.04 : 0.16) * globe);
-      o.position.set(stacked ? 0 : worldW * (0.47 - area / 2), stacked ? worldH * (0.5 - (zone.top + zone.bottom) / 2 / size.height) : -drop, 0);
+      const place = storyStand(size.width, size.height);
+      const sc = place.scale * (1 - (place.stacked ? 0.04 : 0.16) * globe);
+      o.position.set(place.x, place.y, 0);
       const fit = radiographLayout(size.width, size.height);
       const xray = weightOf(4, s);
       o.position.x += (fit.x - o.position.x) * xray;
@@ -257,16 +253,13 @@ export default function ParticleStory({ el, shown, count, gripped, onGrip, motio
       // The solid hand shares the cloud's place and is printed from the cuff up.
       if (solid.current) {
         const h = solid.current;
-        const centre = stacked ? o.position.y : 0.13 - drop;
-        const hs = stacked ? sc : sc * 1.08;
-        const hx = o.position.x + (stacked || signal.P > 1 ? 0 : HERO_SHIFT * present);
+        const { x: hx, y: hy, scale: hs, centre } = handStand({ ...place, scale: sc, x: o.position.x, y: o.position.y }, signal.P > 1 ? 0 : present);
         h.visible = present > 0.002;
-        h.position.set(hx, centre + 0.14 * hs, 0);
+        h.position.set(hx, hy, 0);
         h.scale.setScalar(hs);
-        h.rotation.set(0.1, t.yaw + (motionEnabled ? Math.sin(state.clock.elapsedTime * 0.45) * 0.14 : 0) + (1 - present) * 1.2, -0.1);
-        if (pose.current.ready) printing.current = motionEnabled ? Math.min(1, printing.current + dt / 2.6) : 1;
-        head.value = centre + (-2.2 + 4.4 * Math.min(present, smooth(printing.current))) * hs;
-        if (present > 0.995 && printing.current === 1) head.value = 99;
+        h.rotation.set(0.1, t.yaw + (motionEnabled ? Math.sin((pose.current.age ?? 0) * 0.45) * 0.14 : 0) + (1 - present) * 1.2, -0.1);
+        if (pose.current.ready) document.documentElement.dataset.hand = "live";
+        head.value = present > 0.995 ? 99 : centre + (-2.2 + 4.4 * present) * hs;
         pose.current.near = pointer.over === el ? (px - hx) / (0.8 * hs) * Math.sign(Math.cos(t.yaw) || 1) : 9;
       }
     }

@@ -45,7 +45,8 @@ export function Studio() {
     };
   }, [gl, scene]);
   return <>
-    <directionalLight position={[-3, 5, 6]} intensity={2.1} color="#fff1e2" />
+    <directionalLight position={[-3, 5, 6]} intensity={2.1} color="#fff1e2" castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-normalBias={0.012} shadow-radius={5}
+      shadow-camera-left={-5} shadow-camera-right={5} shadow-camera-top={3.2} shadow-camera-bottom={-3.2} shadow-camera-near={1} shadow-camera-far={16} />
     <directionalLight position={[5, 1, -3]} intensity={2.4} color="#46e9d2" />
   </>;
 }
@@ -78,7 +79,7 @@ function drawOnce(gl: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.Cam
 }
 
 /** Prepare a scene's shaders in the background and show it when they are ready, so it never stalls a scroll. */
-export function Warm({ children, show = true }: { children: ReactNode; show?: boolean }) {
+export function Warm({ children, show = true, onReady }: { children: ReactNode; show?: boolean; onReady?: () => void }) {
   const group = useRef<THREE.Group>(null);
   const compiled = useRef(false);
   const [ready, setReady] = useState(false);
@@ -95,6 +96,7 @@ export function Warm({ children, show = true }: { children: ReactNode; show?: bo
     compiled.current = false;
     drawOnce(gl, scene, camera, group.current);
     setReady(true);
+    onReady?.();
   });
   return <group ref={group} visible={ready && show}>{children}</group>;
 }

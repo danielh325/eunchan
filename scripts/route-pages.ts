@@ -2,6 +2,7 @@
 // GitHub Pages serves dist/work.html at /work with a 200, where the 404.html fallback answers 404.
 // Each copy gets its own title, description and canonical address for search and link previews.
 import { readFileSync, rmSync, writeFileSync } from "node:fs";
+import { STACKED } from "../src/components/signal/framing";
 import { pages, site, ui } from "../src/data/content";
 
 type Chunk = { file: string; imports?: string[]; isEntry?: boolean };
@@ -38,13 +39,17 @@ const pageSources: Record<string, string[]> = {
 const shell = replaceOnce(readFileSync("dist/index.html", "utf8"), /<link rel="stylesheet" crossorigin href="([^"]*)">/,
   (_, href) => `<style>${readFileSync(`dist/${href.slice(base.length)}`, "utf8")}</style>`);
 
+// The opening hand's picture is asked for before anything else, one file per layout.
+const handPicture = [["stacked", STACKED], ["wide", "(min-width: 1101px), (min-width: 769px) and (orientation: landscape)"]].map(([name, media]) =>
+  `<link rel="preload" as="image" type="image/avif" href="${base}hero-hand-${name}.avif" media="${media}" fetchpriority="high">`).join("");
+
 async function finish(html: string, path: string, id: string) {
   const body = await render(path);
   if (body.includes(`>${ui.loading}<`)) throw new Error(`${path} was written before its content loaded`);
   const own = (pageSources[id] ?? []).map((source) => preload(source, "high")).join("");
-  const cloud = id === "story" ? `<link rel="preload" as="fetch" crossorigin href="${base}speckle-shapes.webp" fetchpriority="low">` : "";
   html = replaceOnce(html, "<html ", () => `<html data-page="${id}" `);
-  html = replaceOnce(html, "</head>", () => `${own}${preload("src/components/stage/Stage.tsx", "low")}${cloud}</head>`);
+  if (id === "story") html = replaceOnce(html, "<style>", () => `${handPicture}<style>`);
+  html = replaceOnce(html, "</head>", () => `${own}${preload("src/components/stage/Stage.tsx", "low")}</head>`);
   return replaceOnce(html, '<div id="root"></div>', () => `<div id="root">${body}</div>`);
 }
 

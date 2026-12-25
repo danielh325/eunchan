@@ -1,81 +1,61 @@
-import { useRef, type KeyboardEvent } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useState } from "react";
+import { Plus } from "lucide-react";
 import AssetImage from "@/components/AssetImage";
 import StageSlot from "@/components/stage/StageSlot";
-import { awardKinds, awards, programs, slug, ui, type AwardKind, type Honor } from "@/data/content";
-import { useLite } from "./lite";
+import { awardKinds, awards, programs, ui, type Honor } from "@/data/content";
 import { numberSegments } from "./numbers";
 import OrgLogo from "./OrgLogo";
-import Segmented from "./Segmented";
-import { useFilter } from "./useFilter";
 
-const ALL = "all";
-type Kind = AwardKind | typeof ALL;
-const kinds = Object.keys(awardKinds) as AwardKind[];
-const kindOptions: { id: Kind; label: string; count: number }[] = [
-  { id: ALL, label: ui.all, count: awards.length },
-  ...kinds.map((id) => ({ id, label: awardKinds[id], count: awards.filter((award) => award.kind === id).length })),
-];
-const idOf = (award: Honor) => slug(award.title);
-const awardIds = awards.map(idOf);
+const LEADING = 3;
 const sourceOf = (award: Honor) => [award.issuer ?? awardKinds[award.kind], award.year].join(" · ");
 
 function NumberedText({ text }: { text: string }) {
-  return <>{numberSegments(text).map((segment, index) => segment.stat ? <span key={index} className="font-semibold text-foreground">{segment.text}</span> : segment.text)}</>;
+  return <>{numberSegments(text).map((segment, index) => segment.stat ? <strong key={index} className="font-bold">{segment.text}</strong> : segment.text)}</>;
+}
+
+/** A leading award: a block of colour with its medal standing in front. */
+function LeadingAward({ award }: { award: Honor }) {
+  return (
+    <li className="lead-award">
+      <div className="lead-text">
+        <h2 className="lead-title">{award.title}</h2>
+        <p className="lead-source">{sourceOf(award)}</p>
+        <p className="lead-figure">{award.figure}</p>
+        <p className="lead-label">{award.figureLabel}</p>
+        <p className="lead-about"><NumberedText text={award.description} /></p>
+      </div>
+      <StageSlot className="lead-medal" view={{ kind: "medal", image: award.logo }} fallback={<AssetImage src={award.logo} alt="" className="lead-flat" />} />
+    </li>
+  );
+}
+
+/** Result first. A click turns the tile over to say what the award is. */
+function AwardTile({ award }: { award: Honor }) {
+  const [turned, setTurned] = useState(false);
+  return (
+    <li className="award-tile" data-turned={turned || undefined}>
+      <div className="award-card">
+        <div className="award-face">
+          <div className="award-top"><OrgLogo name="" src={award.logo} />{award.year}</div>
+          <p className="award-figure">{award.figure}</p>
+          <p className="award-label">{award.figureLabel}</p>
+          <h3 className="award-name">{award.title}</h3>
+        </div>
+        <div className="award-face award-back">
+          <p className="award-source">{sourceOf(award)}</p>
+          <p className="award-about"><NumberedText text={award.description} /></p>
+        </div>
+      </div>
+      <button type="button" className="award-turn" aria-pressed={turned} aria-label={`${ui.details}: ${award.title}`} onClick={() => setTurned(!turned)}><Plus aria-hidden size={18} /></button>
+    </li>
+  );
 }
 
 export default function AwardSections() {
-  const { lite } = useLite();
-  const [kind, setKind] = useFilter<Kind>("kind", [ALL, ...kinds], ALL);
-  const [chosen, setChosen] = useFilter("award", awardIds, awardIds[0]);
-  const list = useRef<HTMLOListElement>(null);
-  const shown = kind === ALL ? awards : awards.filter((award) => award.kind === kind);
-  const current = shown.find((award) => idOf(award) === chosen) ?? shown[0];
-  const at = shown.indexOf(current);
-  const neighbour = (by: number) => idOf(shown[(at + by + shown.length) % shown.length]);
-
-  function onArrow(event: KeyboardEvent) {
-    const by = event.key === "ArrowDown" ? 1 : event.key === "ArrowUp" ? -1 : 0;
-    if (!by) return;
-    event.preventDefault();
-    const next = neighbour(by);
-    setChosen(next);
-    list.current?.querySelector<HTMLButtonElement>(`[data-award="${next}"]`)?.focus({ preventScroll: true });
-  }
-
   return <>
     <section id="honors" aria-label={ui.honors}>
-      <Segmented<Kind> label={ui.honors} options={kindOptions} value={kind} onChange={setKind} />
-      <div className="honors">
-        <div className="honor-view">
-          <StageSlot className="honor-stage" view={{ kind: "medals", selected: idOf(current), onPick: setChosen, items: shown.map((award) => ({ id: idOf(award), image: award.logo })) }}
-            fallback={<AssetImage src={current.logo} alt="" className="honor-flat" />} />
-          <div className="honor-steps">
-            <button type="button" className="icon-link" aria-label={ui.previousAward} onClick={() => setChosen(neighbour(-1))}><ChevronLeft aria-hidden size={22} /></button>
-            <span>{at + 1} / {shown.length}{!lite && <span className="honor-hint"> · {ui.medalHint}</span>}</span>
-            <button type="button" className="icon-link" aria-label={ui.nextAward} onClick={() => setChosen(neighbour(1))}><ChevronRight aria-hidden size={22} /></button>
-          </div>
-          <article key={idOf(current)} className="honor-story" aria-live="polite">
-            <p><strong className="honor-figure">{current.figure}</strong> <span className="honor-label">{current.figureLabel}</span></p>
-            <h2 className="honor-title">{current.title}</h2>
-            <p className="text-muted-foreground">{sourceOf(current)}</p>
-            <p className="honor-about"><NumberedText text={current.description} /></p>
-          </article>
-        </div>
-        <ol ref={list} className="honor-list" onKeyDown={onArrow}>{shown.map((award) => {
-          const on = award === current;
-          return (
-            <li key={award.title}>
-              <button type="button" data-award={idOf(award)} aria-current={on || undefined} onClick={() => setChosen(idOf(award))}>
-                <OrgLogo name="" src={award.logo} />
-                <span className="row-main"><span className="row-title">{award.title}</span><span className="row-sub">{sourceOf(award)}</span></span>
-                <span className="honor-result">{award.figure}</span>
-              </button>
-              {on && <p className="honor-inline"><NumberedText text={award.description} /></p>}
-            </li>
-          );
-        })}</ol>
-      </div>
+      <ul className="lead-awards">{awards.slice(0, LEADING).map((award) => <LeadingAward key={award.title} award={award} />)}</ul>
+      <ul className="award-tiles">{awards.slice(LEADING).map((award) => <AwardTile key={award.title} award={award} />)}</ul>
     </section>
     <section id="certifications" className="band">
       <h2 className="group-title">{ui.certifications}</h2>
@@ -84,10 +64,8 @@ export default function AwardSections() {
           <OrgLogo name={program.issuer ?? program.title} src={program.logo} />
           <div className="row-main">
             <h3 className="row-title">{program.title}</h3>
-            {program.issuer && <p className="row-sub">{program.issuer}</p>}
-            {program.description && <p className="row-sub"><NumberedText text={program.description} /></p>}
+            <p className="row-sub">{[program.issuer, program.year].filter(Boolean).join(" · ")}</p>
           </div>
-          <span className="row-end">{program.year}</span>
         </li>
       ))}</ul>
     </section>

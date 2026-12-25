@@ -1,36 +1,18 @@
 import { useMemo, useState } from "react";
 import { landPoints } from "@/components/stage/landmask";
 import StageSlot from "@/components/stage/StageSlot";
-import { education, experienceGroups, placeOf, skills, slug, ui, work, workPlaces, type WorkItem } from "@/data/content";
+import { education, placeOf, skills, ui, workPlaces } from "@/data/content";
+import { roles } from "@/data/timeline";
+import CareerPrint, { useRole } from "./CareerPrint";
 import OrgLogo from "./OrgLogo";
-import Row from "./Row";
 import { useLite } from "./lite";
-import { useFilter } from "./useFilter";
 
-const roleId = (item: WorkItem) => slug(`${item.org.split(",")[0]} ${item.role}`);
 const words = skills.flatMap((group) => group.items.map((label) => ({ label, group: group.group })));
-const NONE = "";
-const roleIds = [NONE, ...work.map(roleId)];
-
-function RoleRow({ item, open, dim, onToggle }: { item: WorkItem; open: boolean; dim: boolean; onToggle: () => void }) {
-  const current = item.dates.endsWith("Present");
-  const bullets = item.bullets.filter((bullet) => bullet.trim() !== item.impact?.trim());
-  const meta = [item.location, item.employment, item.pi ? `${ui.pi} ${item.pi}` : undefined].filter(Boolean);
-  return (
-    <Row id={roleId(item)} open={open} dim={dim} onToggle={onToggle}
-      lead={<OrgLogo name={item.org} src={item.logo} />}
-      title={item.org} sub={item.role} note={item.impact}
-      end={<span className={current ? "text-signal" : undefined}>{item.dates}</span>}>
-      {(meta.length > 0 || bullets.length > 0) && <>
-        {bullets.length > 0 && <ul className="mb-3 space-y-1.5">{bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>}
-        {meta.length > 0 && <p className="text-muted-foreground">{meta.join(" · ")}</p>}
-      </>}
-    </Row>
-  );
-}
+const rolesAt = (place: string) => roles.filter(({ item }) => placeOf(item.org, item.location) === place).reverse();
+const schoolsAt = (place: string) => education.filter((item) => placeOf(item.institution) === place);
 
 /** Every place in the record as a flat dot map, used when WebGL is off. */
-function PlaceMap({ active }: { active: string | null }) {
+function PlaceMap({ active }: { active: string }) {
   const land = useMemo(() => landPoints(5).map(([lat, lon]) => `M${lon.toFixed(1)} ${-lat}h.01`).join(""), []);
   return (
     <svg viewBox="-180 -80 360 140" className="h-full w-full" aria-hidden>
@@ -43,45 +25,41 @@ function PlaceMap({ active }: { active: string | null }) {
   );
 }
 
+function Places() {
+  const { lite } = useLite();
+  const [, setRole] = useRole();
+  const [place, setPlace] = useState(workPlaces[0].name);
+  function showRole(id: string) {
+    setRole(id);
+    document.getElementById("experience")?.scrollIntoView();
+  }
+  return (
+    <aside className="places" aria-label={ui.places}>
+      <StageSlot view={{ kind: "globe", active: place, onPick: setPlace }} className={lite ? "w-full" : "places-globe"} fallback={<PlaceMap active={place} />} />
+      <div className="places-side">
+        <div role="group" aria-label={ui.places} className="chips">{workPlaces.map(({ name }) => (
+          <button key={name} type="button" className="chip" aria-pressed={place === name} onClick={() => setPlace(name)}>{name} <span className="seg-count">{rolesAt(name).length + schoolsAt(name).length}</span></button>
+        ))}</div>
+        <ul className="places-list" aria-live="polite">
+          {rolesAt(place).map(({ id, item }) => <li key={id}><button type="button" className="text-link" onClick={() => showRole(id)}>{item.org}</button><span className="row-sub">{item.role}</span></li>)}
+          {schoolsAt(place).map((item) => <li key={item.institution}><span className="row-title">{item.institution}</span><span className="row-sub">{item.degree}</span></li>)}
+        </ul>
+      </div>
+    </aside>
+  );
+}
+
 export default function WorkSections() {
   const { lite } = useLite();
-  const [role, setRole] = useFilter("role", roleIds, NONE);
-  const [chosen, setChosen] = useState<string | null>(null);
   const [skill, setSkill] = useState<string | null>(null);
   const pickSkill = (group: string) => setSkill((now) => now === group ? null : group);
-  const openRole = work.find((item) => role && roleId(item) === role);
-  const active = chosen ?? (openRole ? placeOf(openRole.org, openRole.location) : null);
-  const countAt = (name: string) => work.filter((item) => placeOf(item.org, item.location) === name).length + education.filter((item) => placeOf(item.institution) === name).length;
-  const pickPlace = (name: string) => setChosen((now) => now === name ? null : name);
 
   return <>
-    <div className="split">
-      <div className="split-list">
-        {experienceGroups.map((group) => (
-          <section key={group.id} id={group.id} className="mb-9">
-            <h2 className="group-title">{group.title}</h2>
-            <ol className="rows">{group.items.map((item) => (
-              <RoleRow key={roleId(item)} item={item} open={role === roleId(item)}
-                dim={chosen !== null && placeOf(item.org, item.location) !== chosen}
-                onToggle={() => { setChosen(null); setRole(role === roleId(item) ? NONE : roleId(item)); }} />
-            ))}</ol>
-          </section>
-        ))}
-      </div>
-      <aside className="split-stage" aria-label={ui.places}>
-        <StageSlot view={{ kind: "globe", active, onPick: pickPlace }} className={lite ? "w-full" : "aspect-square w-full"} fallback={<PlaceMap active={active} />} />
-        <div role="group" aria-label={ui.places} className="chips justify-center">
-          {workPlaces.map((place) => (
-            <button key={place.name} type="button" className="chip" aria-pressed={active === place.name} onClick={() => pickPlace(place.name)}>{place.name} <span className="seg-count">{countAt(place.name)}</span></button>
-          ))}
-        </div>
-        {!lite && <p className="stage-hint">{ui.globeHint}</p>}
-      </aside>
-    </div>
+    <CareerPrint />
     <section id="education" className="band">
       <h2 className="group-title">{ui.education}</h2>
       <ol className="grid gap-x-10 gap-y-8 md:grid-cols-3">{education.map((item) => (
-        <li key={item.institution} data-dim={chosen !== null && placeOf(item.institution) !== chosen || undefined} className="fade-dim">
+        <li key={item.institution}>
           <OrgLogo name={item.institution} src={item.logo} />
           <h3 className="row-title mt-3">{item.institution}</h3>
           <p className="mt-1">{item.degree}</p>
@@ -90,6 +68,10 @@ export default function WorkSections() {
           {item.activities && <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground"><span className="sr-only">{ui.activities}: </span>{item.activities.join(", ")}</p>}
         </li>
       ))}</ol>
+    </section>
+    <section id="places" className="band">
+      <h2 className="group-title">{ui.places}</h2>
+      <Places />
     </section>
     <section id="skills" className="band">
       <h2 className="group-title">{ui.toolkit}</h2>

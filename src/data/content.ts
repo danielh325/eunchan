@@ -132,7 +132,7 @@ export type Chapter = {
   body: string[]; metrics: Metric[]; links?: LinkItem[]; thumbs?: { src: string; alt: string }[];
 };
 export type WorkItem = {
-  org: string; role: string; dates: string; location?: string; employment?: string; pi?: string; impact?: string; logo: string;
+  org: string; /** the name people use, when it is shorter */ short?: string; role: string; dates: string; location?: string; employment?: string; pi?: string; impact?: string; logo: string;
   bullets: string[]; tags: string[];
 };
 export type Publication = {
@@ -226,23 +226,23 @@ export type ExperienceGroup = { id: string; title: string; kicker: string; compa
 export const experienceGroups: ExperienceGroup[] = [
   { id: "research-experience", title: "Research", kicker: "01 · Clinical & computational", items: [
     { org: "Illumina Health Lab", role: "Researcher", dates: "Nov 2026–Present", location: "Remote", employment: "Part-time", logo: logoIllumina, bullets: [], tags: [] },
-    { org: "Zalvanos Lab, Duke MEMS", role: "Research Assistant", dates: "Oct 2026–Present", location: "Durham, NC", pi: "Michael Zalvanos", logo: logoDukeMems, bullets: [], tags: [] },
-    { org: "Center for Virtual Imaging Trials (CVIT), Duke School of Medicine", role: "Undergraduate Researcher", dates: "Sep 2026–Present", pi: "Joseph Lo", logo: logoDukeCvit, impact: "Domain generalization for CT AI with conformal prediction.", bullets: ["GAN/diffusion counterfactuals testing race signal in Merlin CT embeddings."], tags: [] },
-    { org: "MI2RL, Asan Medical Center", role: "AI Engineering Research Intern", dates: "Jun 2026–Present", location: "Seoul", pi: "Namkug Kim", logo: logoAsan, impact: "Thyroid ultrasound pipeline over ~240,000 images.", bullets: ["Foundation-model embeddings, Attentional CNN + FiLM, and active learning.", "Two sole-author MICCAI 2026 workshop papers; top 1% in RSNA 2026 Knee."], tags: [] },
+    { org: "Zalvanos Lab, Duke MEMS", short: "Zalvanos Lab", role: "Research Assistant", dates: "Oct 2026–Present", location: "Durham, NC", pi: "Michael Zalvanos", logo: logoDukeMems, bullets: [], tags: [] },
+    { org: "Center for Virtual Imaging Trials (CVIT), Duke School of Medicine", short: "Duke CVIT", role: "Undergraduate Researcher", dates: "Sep 2026–Present", pi: "Joseph Lo", logo: logoDukeCvit, impact: "Domain generalization for CT AI with conformal prediction.", bullets: ["GAN/diffusion counterfactuals testing race signal in Merlin CT embeddings."], tags: [] },
+    { org: "MI2RL, Asan Medical Center", short: "MI2RL, Asan", role: "AI Engineering Research Intern", dates: "Jun 2026–Present", location: "Seoul", pi: "Namkug Kim", logo: logoAsan, impact: "Thyroid ultrasound pipeline over ~240,000 images.", bullets: ["Foundation-model embeddings, Attentional CNN + FiLM, and active learning.", "Two sole-author MICCAI 2026 workshop papers; top 1% in RSNA 2026 Knee."], tags: [] },
     { org: "MIT Critical Data", role: "Student Researcher", dates: "May 2026–Present", employment: "Part-time", logo: logoMitCriticalData, impact: "Bias in HIV therapy guidelines.", bullets: ["Reducing large clinical datasets via coreset selection."], tags: [] },
-    { org: "Bioinformatics Dept., Armauer Hansen Research Institute", role: "Visiting Researcher", dates: "Feb 2026–Present", location: "Addis Ababa", logo: logoAhri, impact: "Pipeline on ~100 M. tuberculosis isolates using WHO catalogue + Jaccard K-Modes.", bullets: ["Three novel resistance candidates: Rv3785, Rv0750, ppsA; manuscript in preparation."], tags: [] },
-    { org: "Stanford School of Medicine", role: "Research Assistant & Summer Fellow", dates: "Aug 2024–Oct 2026", logo: logoStanfordMedicine, impact: "CT/PET segmentation in Imalytics and a novel MRI mouse bed.", bullets: ["Research Assistant, Center for Innovation in In-Vivo Imaging (SCi3), remote, PI Frezghi Habte: DICOM compression/PACS pipelines for BiRAT; poster at WMIC 2026.", "Summer Fellow, Molecular Imaging Techniques (Jun–Aug 2025): symposium talk on AI-driven medical image analysis."], tags: [] },
-    { org: "Wolfram", role: "Wolfram High School Summer Research Fellow", dates: "Jun–Jul 2025", location: "Boston", logo: logoWolframSummer, impact: "Prosthetic-hand grasp maps and inverse kinematics.", bullets: ["Below-knee prosthetic FEM + gait simulation; presented at WTC 2025."], tags: [] },
+    { org: "Bioinformatics Dept., Armauer Hansen Research Institute", short: "Armauer Hansen (AHRI)", role: "Visiting Researcher", dates: "Feb 2026–Present", location: "Addis Ababa", logo: logoAhri, impact: "Pipeline on ~100 M. tuberculosis isolates using WHO catalogue + Jaccard K-Modes.", bullets: ["Three novel resistance candidates: Rv3785, Rv0750, ppsA; manuscript in preparation."], tags: [] },
+    { org: "Stanford School of Medicine", short: "Stanford Medicine", role: "Research Assistant & Summer Fellow", dates: "Aug 2024–Oct 2026", logo: logoStanfordMedicine, impact: "CT/PET segmentation in Imalytics and a novel MRI mouse bed.", bullets: ["Research Assistant, Center for Innovation in In-Vivo Imaging (SCi3), remote, PI Frezghi Habte: DICOM compression/PACS pipelines for BiRAT; poster at WMIC 2026.", "Summer Fellow, Molecular Imaging Techniques (Jun–Aug 2025): symposium talk on AI-driven medical image analysis."], tags: [] },
+    { org: "Wolfram", short: "Wolfram summer research", role: "Wolfram High School Summer Research Fellow", dates: "Jun–Jul 2025", location: "Boston", logo: logoWolframSummer, impact: "Prosthetic-hand grasp maps and inverse kinematics.", bullets: ["Below-knee prosthetic FEM + gait simulation; presented at WTC 2025."], tags: [] },
     { org: "ThinkNeuro", role: "Student Researcher", dates: "Jun–Aug 2025", logo: logoThinkNeuro.url, impact: "Bibliometric study of neural-interface technology for neuroprosthetics.", bullets: [], tags: [] },
   ] },
   { id: "leadership", title: "Founder & leadership", kicker: "02 · Building & leading", items: [
     { org: "3D CURE", role: "Founder & Bioengineer", dates: "Mar 2024–Present", location: "Addis Ababa", logo: logo3dcure, impact: "Prosthetics, braces and casts for 150+ patients at ~60% lower cost.", bullets: ["MOUs with 5 hospitals and 2 med-tech firms; raised $5,000 with NGO Dumari; NVIDIA Inception member."], tags: [] },
     { org: "Millennium Campus Network", role: "UN Millennium Fellow", dates: "Aug 2026–Present", location: "Duke + U.S. & MENA virtual exchange", logo: logoMcn, bullets: [], tags: [] },
     { org: "Moonshot Platform", role: "Moonshot Leader", dates: "Jun 2026–Present", location: "Prague", logo: logoMoonshot, bullets: [], tags: [] },
-    { org: "Wolfram", role: "Wolfram|Alpha Student Ambassador", dates: "Aug 2025–Present", logo: logoWolfram, impact: "Mentor and judge at hackathons.", bullets: [], tags: [] },
+    { org: "Wolfram", short: "Wolfram|Alpha", role: "Wolfram|Alpha Student Ambassador", dates: "Aug 2025–Present", logo: logoWolfram, impact: "Mentor and judge at hackathons.", bullets: [], tags: [] },
   ] },
   { id: "service", title: "Service & volunteering", kicker: "03 · Community", compact: true, items: [
-    { org: "Corner for Healthcare Innovation (CHi)", role: "3D Printing Engineer", dates: "Dec 2024–Present", logo: logoChi, impact: "Custom 3D-printed colostomy appliances with surgeons.", bullets: [], tags: [] },
+    { org: "Corner for Healthcare Innovation (CHi)", short: "CHi", role: "3D Printing Engineer", dates: "Dec 2024–Present", logo: logoChi, impact: "Custom 3D-printed colostomy appliances with surgeons.", bullets: [], tags: [] },
     { org: "Teen Research Association", role: "COO & Research Mentor", dates: "Aug 2023–Feb 2026", logo: logoTra, impact: "Taught 40 students, oversaw 20+ papers, reached 2,000+ students.", bullets: [], tags: [] },
     { org: "Developers Ethiopia", role: "President & Lead Developer", dates: "Aug 2023–May 2025", logo: logoDevelopersEthiopia, impact: "Refurbished and donated 40+ computers to under-resourced schools.", bullets: [], tags: [] },
   ] },
@@ -511,7 +511,7 @@ export const awards: Honor[] = [
     description: "Given by the Association of International Schools in Africa to a final-year student for academic achievement, leadership, integrity and service.",
   },
   {
-    kind: "program", year: "2026", title: "Young Planet Leader", figure: "April", figureLabel: "2026 leader, for 3D CURE", note: "April · for 3D CURE", logo: logoHealThePlanet.url,
+    kind: "program", year: "2026", title: "Young Planet Leader", figure: "Leader", figureLabel: "April 2026, for 3D CURE", note: "April · for 3D CURE", logo: logoHealThePlanet.url,
     description: "Youth programme of the nonprofit Heal The Planet that features young environmental leaders.",
   },
   {
@@ -586,8 +586,9 @@ export const pages: { id: PageId; path: string; title: string; intro: string; pr
   { id: "gallery", path: "/gallery", title: "Gallery", intro: "Patient fittings, fresh prints, classrooms, and a few concerts.", preview: "Clinics, classrooms, and a few concerts", kicker: "Photo archive" },
 ];
 export const workSubnav = [
-  ...experienceGroups.map((group) => ({ href: `#${group.id}`, label: group.id === "service" ? "Service" : group.title })),
+  { href: "#experience", label: "Experience" },
   { href: "#education", label: "Education" },
+  { href: "#places", label: "Places" },
   { href: "#skills", label: "Toolkit" },
 ];
 export const awardsSubnav = [{ href: "#honors", label: "Honors" }, { href: "#certifications", label: "Certifications" }];
@@ -597,11 +598,11 @@ export const slug = (text: string) => text.toLowerCase().normalize("NFKD").repla
 export const ui = {
   handClose: "Close the hand", handOpen: "Open the hand", handHint: "Drag to turn it.",
   search: "Search the site", details: "Details", places: "Places", everywhere: "All places",
-  globeHint: "Pick a place, or drag the globe.",
+  globeHint: "Pick a place, or drag the globe.", careerHint: "Click a strip, or drag to spin.", timeline: "Drag through time", now: "Now",
+  previousRole: "Previous role", nextRole: "Next role",
   exhibitHint: "Drag to turn it. Click to close the hand.", helixHint: "Drag to turn it.", wordsHint: "Drag the words, or pick a group.",
   slice: "Slice", window: "Window", windows: { lung: "Lung", soft: "Soft tissue", bone: "Bone" },
   volumeHint: "A public, de-identified research CT. Drag to turn it.",
-  medalHint: "drag to spin",
   galleryViews: { fly: "Fly through", grid: "Grid" }, layout: "Layout", photos: "Photos",
   onThisPage: "On this page",
   timeLabel: "t", noiseLabel: "σ", emailCopied: `Copied ${site.email}`,
@@ -629,7 +630,7 @@ export const ui = {
   story: "Story", actions: "Actions", openResume: "Open résumé (PDF)", openScholar: "Open Google Scholar",
   copyEmail: "Copy email", liteOn: "Turn lite mode on", liteOff: "Turn lite mode off", textVersion: "Text version (/cv)", howItWorks: "How this works", howItWorksLink: "how this works ↗", textVersionLink: "text version", liteMode: "lite mode",
   exploreTitle: "See my work", all: "All", projectProblem: "Problem", projectApproach: "Approach", projectResult: "Result",
-  projectImage: "project image", previousPhoto: "Previous photo", nextPhoto: "Next photo", previousProject: "Previous project", nextProject: "Next project", previousAward: "Previous award", nextAward: "Next award", close: "Close",
+  projectImage: "project image", previousPhoto: "Previous photo", nextPhoto: "Next photo", previousProject: "Previous project", nextProject: "Next project", close: "Close",
   storyChapters: "Story chapters", chapter: "Chapter", skipContent: "Skip to content",
   firstPage: "First page of", viewFirstPage: "View first page of",
   contact: "Contact", contactTitle: "Let\u2019s talk.", contactLead: "Email me about research, collaborations, or any of the work here.", copyEmailCta: "Click to copy", googleScholar: "Google Scholar", modeOn: "on", modeOff: "off", copyright: "© 2026 Eunchan Hwang",

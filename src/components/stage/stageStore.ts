@@ -1,18 +1,18 @@
 import { useSyncExternalStore } from "react";
 
 export type ScanWindow = "lung" | "bone" | "soft";
-export type FaceItem = { id: string; image: string };
 export type Word = { label: string; group: string };
-export type FlightPhoto = FaceItem & { label: string; aspect: number };
+export type FlightPhoto = { id: string; image: string; label: string; aspect: number };
 export type StageView =
   | { kind: "story"; gripped: boolean; onGrip: () => void }
+  | { kind: "career"; selected: string; time: number; onPick: (id: string) => void }
   | { kind: "globe"; active: string | null; onPick: (place: string) => void }
   | { kind: "volume"; slice: number; window: ScanWindow }
   | { kind: "hand" }
   | { kind: "helix" }
   | { kind: "words"; words: Word[]; active: string | null; onPick: (group: string) => void }
   | { kind: "flight"; photos: FlightPhoto[]; onPick: (id: string) => void; onActive: (index: number) => void }
-  | { kind: "medals"; items: FaceItem[]; selected: string; onPick: (id: string) => void };
+  | { kind: "medal"; image: string };
 
 export type Entry = { id: number; el: HTMLElement; view: StageView; onScreen: boolean };
 let entries: readonly Entry[] = [];

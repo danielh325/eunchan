@@ -1,8 +1,13 @@
 /**
- * The palm and forearm cuff of a printed prosthetic hand: a thin shell cut into
- * a Voronoi lattice, meshed with surface nets. Pure and deterministic.
+ * The parts of a printed prosthetic hand, meshed with surface nets: the palm and
+ * cuff are a thin shell cut into a Voronoi lattice. Pure and deterministic.
  */
+type Triple = readonly [number, number, number];
+/** Distances to a surface, sampled on a grid. Negative is inside. */
+type Grid = { field: Float32Array; size: Triple; min: Triple; cell: number };
 export type HandMesh = { positions: Float32Array; indices: Uint32Array };
+/** `light` is how open each vertex is to its surroundings, 0 to 255: crevices and the inside stay dark. */
+export type PartMesh = HandMesh & { normals: Float32Array; light: Uint8Array };
 
 const SHELL = 0.05;
 const STRUT = 0.056;
@@ -10,7 +15,19 @@ const SEED_GAP = 0.3;
 const CUFF_BOTTOM = -2.05;
 export const KNUCKLE_Y = 0.66;
 const MIN = [-1.02, -2.16, -0.72] as const;
-const MAX = [1.02, 0.84, 0.72] as const;
+const MAX = [1.02, 1, 0.72] as const;
+
+export type Digit = { base: Triple; tilt: number; turn: number; lengths: number[]; width: number; curl: number };
+/** Index finger to little finger, then the thumb. */
+export const DIGITS: Digit[] = [
+  { base: [-0.5, KNUCKLE_Y + 0.05, 0], tilt: 0.09, turn: 0, lengths: [0.44, 0.31, 0.25], width: 0.29, curl: 1 },
+  { base: [-0.17, KNUCKLE_Y + 0.08, 0], tilt: 0.025, turn: 0, lengths: [0.5, 0.35, 0.27], width: 0.3, curl: 1 },
+  { base: [0.17, KNUCKLE_Y + 0.08, 0], tilt: -0.025, turn: 0, lengths: [0.47, 0.33, 0.26], width: 0.29, curl: 1 },
+  { base: [0.49, KNUCKLE_Y + 0.04, 0], tilt: -0.1, turn: 0, lengths: [0.37, 0.25, 0.22], width: 0.26, curl: 1 },
+  { base: [-0.72, -0.22, 0.05], tilt: 0.86, turn: 0.5, lengths: [0.45, 0.31], width: 0.3, curl: 0.62 },
+];
+/** Each segment is a little narrower than the one before it. */
+export const segmentWidth = (digit: Digit, i: number) => digit.width * (1 - i * 0.07);
 
 const smoothstep = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const smin = (a: number, b: number, k: number) => { const h = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - h * h * k * 0.25; };
@@ -42,15 +59,44 @@ function latticeSeeds() {
   return seeds;
 }
 
-export function buildHandMesh(cell = 0.024): HandMesh {
+const HINGE = 0.58; // knuckle radius, as a share of half the finger's width
+
+const roundBox = (x: number, y: number, z: number, hx: number, hy: number, hz: number, r: number) => {
+  const qx = Math.abs(x) - hx + r, qy = Math.abs(y) - hy + r, qz = Math.abs(z) - hz + r;
+  return Math.hypot(Math.max(qx, 0), Math.max(qy, 0), Math.max(qz, 0)) + Math.min(Math.max(qx, qy, qz), 0) - r;
+};
+/** A short barrel around a hinge pin, which runs along x. */
+const barrel = (x: number, y: number, z: number, half: number, radius: number) => {
+  const qx = Math.abs(x) - half + 0.018, qr = Math.hypot(y, z) - radius + 0.018;
+  return Math.hypot(Math.max(qx, 0), Math.max(qr, 0)) + Math.min(Math.max(qx, qr), 0) - 0.018;
+};
+
+/** The gap between two ears: just enough for the next tongue to swing through. */
+const fork = (x: number, y: number, z: number, half: number) => roundBox(x, y - half, z, half * 0.46, half * (1 + HINGE * 1.16), half * 2, 0.02);
+
+/** The palm's half of every first joint: two ears around the pin, with room between them for the finger. */
+function withMounts(solid: number, x: number, y: number, z: number) {
+  for (const { base, tilt, turn, width } of DIGITS) {
+    const wx = x - base[0], ly = y - base[1], wz = z - base[2];
+    if (wx * wx + ly * ly + wz * wz > 0.25) continue;
+    const ax = wx * Math.cos(turn) - wz * Math.sin(turn), pz = wx * Math.sin(turn) + wz * Math.cos(turn);
+    const px = ax * Math.cos(tilt) + ly * Math.sin(tilt), py = ly * Math.cos(tilt) - ax * Math.sin(tilt);
+    const half = width / 2, hinge = half * HINGE;
+    const ears = smin(barrel(px, py, pz, half, hinge), roundBox(px, py + hinge * 1.5, pz, half, hinge, half * 0.85, 0.04), 0.05);
+    solid = smax(smin(solid, ears, 0.06), -fork(px, py, pz, half), 0.012);
+  }
+  return solid;
+}
+
+function shellGrid(cell: number): Grid {
   const seeds = latticeSeeds();
-  const n = MIN.map((low, axis) => Math.ceil((MAX[axis] - low) / cell) + 1);
-  const [nx, ny, nz] = n;
+  const size = MIN.map((low, axis) => Math.ceil((MAX[axis] - low) / cell) + 1) as unknown as Triple;
+  const [nx, ny, nz] = size;
   const field = new Float32Array(nx * ny * nz);
   for (let k = 0, at = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++, at++) {
     const x = MIN[0] + i * cell, y = MIN[1] + j * cell, z = MIN[2] + k * cell;
-    const shell = Math.max(Math.abs(body(x, y, z) + SHELL) - SHELL, CUFF_BOTTOM - y);
-    if (shell > cell * 3) { field[at] = shell; continue; }
+    const shell = smax(Math.abs(body(x, y, z) + SHELL) - SHELL, CUFF_BOTTOM - y, 0.05);
+    if (shell > cell * 3) { field[at] = withMounts(shell, x, y, z); continue; }
     let first = 81, second = 81; // squared distances to the two nearest seeds
     for (const s of seeds) {
       const dx = s[0] - x, dy = s[1] - y, dz = s[2] - z, d = dx * dx + dy * dy + dz * dz;
@@ -58,13 +104,51 @@ export function buildHandMesh(cell = 0.024): HandMesh {
     }
     // Solid collars where the fingers mount and around the open end of the cuff.
     const collar = smoothstep(0.38, 0.5, y) + smoothstep(CUFF_BOTTOM + 0.16, CUFF_BOTTOM + 0.08, y);
-    field[at] = smax(shell, (Math.sqrt(second) - Math.sqrt(first)) * 0.5 - STRUT - collar * 0.4, 0.045);
+    field[at] = withMounts(smax(shell, (Math.sqrt(second) - Math.sqrt(first)) * 0.5 - STRUT - collar * 0.4, 0.045), x, y, z);
   }
-  return surfaceNets(field, nx, ny, nz, cell);
+  return { field, size, min: MIN, cell };
+}
+
+export const buildHandMesh = (cell = 0.024) => surfaceNets(shellGrid(cell));
+/** The palm and cuff, ready to draw. */
+export const buildShell = (cell: number) => finish(shellGrid(cell));
+
+/**
+ * One finger segment. A tongue swings on the pin at y = 0; the far end is a fork
+ * that holds the next segment's tongue, or a ridged fingertip on the last one.
+ */
+function segment(x: number, y: number, z: number, length: number, width: number, last: boolean) {
+  const half = width / 2, depth = half * 0.9, hinge = half * HINGE, start = hinge * 1.14;
+  const along = Math.min(1, Math.max(0, y / length));
+  const slim = 1 - (last ? 0.1 : 0.07) * Math.sin(along * Math.PI);
+  const top = last ? length + depth * 0.45 : length - hinge * 0.35;
+  const tongue = Math.min(barrel(x, y, z, half * 0.4, hinge * 0.94), roundBox(x, y - start * 0.6, z, half * 0.4, start * 0.75, hinge * 0.9, 0.02));
+  let solid = roundBox(x / slim, y - (start + top) / 2, z / slim, half, (top - start) / 2, depth, half * (last ? 0.34 + 0.52 * smoothstep(start + 0.02, top, y) : 0.36)) * 0.94;
+  if (last) {
+    const pad = smoothstep(0.2, 0.75, z / depth) * smoothstep(start, start + 0.05, y);
+    solid += pad * 0.007 * Math.cos(y * 88);
+  } else {
+    solid = smin(solid, barrel(x, y - length, z, half * 0.97, hinge), 0.05);
+    solid = smax(solid, -fork(x, y - length, z, half), 0.012);
+  }
+  // A groove down the back for the cord that pulls the finger shut.
+  solid = smax(solid, 0.026 - Math.hypot(x, z + depth * 1.02), 0.012);
+  return Math.min(solid, tongue);
+}
+
+export function buildSegment(length: number, width: number, last: boolean, cell: number): PartMesh {
+  const half = width / 2 + cell * 3;
+  const min: Triple = [-half, -half, -half];
+  const size: Triple = [Math.ceil((half * 2) / cell) + 1, Math.ceil((length + half * 2) / cell) + 1, Math.ceil((half * 2) / cell) + 1];
+  const field = new Float32Array(size[0] * size[1] * size[2]);
+  for (let k = 0, at = 0; k < size[2]; k++) for (let j = 0; j < size[1]; j++) for (let i = 0; i < size[0]; i++, at++) {
+    field[at] = segment(min[0] + i * cell, min[1] + j * cell, min[2] + k * cell, length, width, last);
+  }
+  return finish({ field, size, min, cell });
 }
 
 /** Naive surface nets: one vertex per crossed cell, one quad per crossed edge. */
-export function surfaceNets(field: Float32Array, nx: number, ny: number, nz: number, cell: number): HandMesh {
+export function surfaceNets({ field, size: [nx, ny, nz], min, cell }: Grid): HandMesh {
   const positions: number[] = [];
   const indices: number[] = [];
   const vertexAt = new Int32Array(nx * ny * nz).fill(-1);
@@ -87,7 +171,7 @@ export function surfaceNets(field: Float32Array, nx: number, ny: number, nz: num
       crossings++;
     }
     vertexAt[at] = positions.length / 3;
-    positions.push(MIN[0] + (i + sx / crossings) * cell, MIN[1] + (j + sy / crossings) * cell, MIN[2] + (k + sz / crossings) * cell);
+    positions.push(min[0] + (i + sx / crossings) * cell, min[1] + (j + sy / crossings) * cell, min[2] + (k + sz / crossings) * cell);
     const ijk = [i, j, k];
     for (let axis = 0; axis < 3; axis++) {
       const u = (axis + 1) % 3, v = (axis + 2) % 3;
@@ -117,4 +201,26 @@ export function smoothNormals({ positions: p, indices }: HandMesh) {
     normals[i] /= length; normals[i + 1] /= length; normals[i + 2] /= length;
   }
   return normals;
+}
+
+const FEELERS = [0.04, 0.09, 0.17, 0.28]; // how far out each vertex looks for something in its way
+function openness({ field, size: [nx, ny, nz], min, cell }: Grid, p: Float32Array, normals: Float32Array) {
+  const light = new Uint8Array(p.length / 3);
+  const near = (value: number, axis: number) => Math.round((value - min[axis]) / cell);
+  for (let v = 0, at = 0; at < light.length; v += 3, at++) {
+    let blocked = 0;
+    FEELERS.forEach((reach, i) => {
+      const x = near(p[v] + normals[v] * reach, 0), y = near(p[v + 1] + normals[v + 1] * reach, 1), z = near(p[v + 2] + normals[v + 2] * reach, 2);
+      if (Math.min(x, y, z) < 0 || x >= nx || y >= ny || z >= nz) return; // past the grid there is only open air
+      blocked += Math.max(0, 1 - field[x + y * nx + z * nx * ny] / reach) / (i + 1.4);
+    });
+    light[at] = 255 * Math.max(0.06, 1 - blocked * 0.62);
+  }
+  return light;
+}
+
+function finish(grid: Grid): PartMesh {
+  const mesh = surfaceNets(grid);
+  const normals = smoothNormals(mesh);
+  return { ...mesh, normals, light: openness(grid, mesh.positions, normals) };
 }

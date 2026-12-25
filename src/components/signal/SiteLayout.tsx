@@ -76,7 +76,7 @@ export default function SiteLayout() {
       </header>
       {pathname === "/" && <Hud />}
       <Suspense fallback={<div role="status" className="grid min-h-screen place-items-center text-signal">{ui.loading}</div>}>
-        <RouteSurface key={pathname} home={pageId === "story"} animate={motionEnabled} hash={hash} />
+        <RouteSurface key={pathname} page={pageId} animate={motionEnabled} hash={hash} />
       </Suspense>
       {(settled || menuOpen || paletteOpen) && <Suspense fallback={null}>
         <Overlays menuOpen={menuOpen} setMenuOpen={setMenuOpen} paletteOpen={paletteOpen} setPaletteOpen={setPaletteOpen} links={links(true)} resume={<span className="action">{resumeLink}</span>} />
@@ -87,13 +87,14 @@ export default function SiteLayout() {
 
 // Replace immediately on navigation. Only dissolve the incoming outlet, so
 // interrupted routes never retain a second focus tree or an old story canvas.
-function RouteSurface({ home, animate, hash }: { home: boolean; animate: boolean; hash: string }) {
+function RouteSurface({ page, animate, hash }: { page: string; animate: boolean; hash: string }) {
   useLayoutEffect(() => {
     if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
   }, [hash]);
 
   return (
-    <div className={home ? undefined : `relative z-10 ${animate && !hash ? "page-enter" : ""}`}>
+    // The awards page opens up its layers so its medals can stand in front of their blocks of colour.
+    <div className={page === "story" ? undefined : `relative ${page === "awards" ? "" : "z-10"} ${animate && !hash ? "page-enter" : ""}`}>
       <Outlet />
     </div>
   );

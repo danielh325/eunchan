@@ -21,7 +21,7 @@ void main() {
   float h = ${WORD_H.toFixed(2)} * unit * mix(0.8, 1.05, smoothstep(-1.0, 1.0, front)) * (1.0 + 0.22 * vOn);
   at.xy += position.xy * vec2(aRect.z / aRect.w * ${ATLAS_W.toFixed(1)} / uAtlasH, 1.0) * h;
   vUv = aRect.xy + (position.xy + 0.5) * aRect.zw;
-  vAlpha = uIn * mix(0.1, 1.0, smoothstep(-0.5, 0.75, front)) * (uActive < 0.0 ? 1.0 : mix(0.22, 1.0, vOn));
+  vAlpha = uIn * smoothstep(0.0, 0.7, front) * (uActive < 0.0 ? 1.0 : mix(0.22, 1.0, vOn));
   gl_Position = projectionMatrix * at;
 }`.replace("uniform float uIn;", "uniform float uIn; uniform float uAtlasH;");
 const fragmentShader = /* glsl */ `

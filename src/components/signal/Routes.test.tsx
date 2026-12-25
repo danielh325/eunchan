@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
-import { awards, pages, projects, site, ui } from "@/data/content";
+import { awards, pages, projects, site, ui, work } from "@/data/content";
 import ContentPage from "@/pages/ContentPage";
 import { sectionImports } from "@/pages/sections";
 import Cv from "@/pages/Cv";
@@ -30,6 +30,7 @@ describe("archive routes", () => {
   beforeAll(() => Promise.all(Object.values(sectionImports).map((load) => load())), 60_000);
   beforeEach(() => {
     vi.stubGlobal("scrollTo", vi.fn());
+    Element.prototype.scrollIntoView = vi.fn(); // jsdom has no layout
     vi.stubGlobal("localStorage", { getItem: () => "1", setItem: vi.fn() });
   });
   afterEach(() => {
@@ -91,20 +92,37 @@ describe("archive routes", () => {
     expect(await screen.findByRole("dialog", { name: projects[2].title })).toBeVisible();
   });
 
-  it("features the award picked from the list, and falls back to the first when a filter hides it", async () => {
+  it("shows every award's result at once, and turns a tile over for its story", async () => {
     const { container } = visit("/awards");
-    fireEvent.click(await screen.findByRole("button", { name: /^Diana Award/ }));
-    const featured = () => container.querySelector(".honor-story");
-    expect(featured()).toHaveTextContent(/1 of 198.*Diana Award/);
-    fireEvent.click(screen.getByRole("button", { name: /^Scholarship/ }));
-    expect(featured()).toHaveTextContent("Karsh International Scholarship");
-    expect(container.querySelectorAll(".honor-list > li")).toHaveLength(awards.filter((award) => award.kind === "scholarship").length);
+    const turn = await screen.findByRole("button", { name: `${ui.details}: International Engineering Olympiad Gold Distinction` });
+    for (const award of awards) expect(screen.getByRole("heading", { name: award.title })).toBeInTheDocument();
+    expect(container.querySelectorAll(".lead-award, .award-tile")).toHaveLength(awards.length);
+    fireEvent.click(turn);
+    expect(turn).toHaveAttribute("aria-pressed", "true");
+    expect(turn.closest(".award-tile")).toHaveAttribute("data-turned");
   });
 
-  it("highlights only the roles at the chosen place", async () => {
+  it("tells the story of the role picked from the index, and opens the one named in the URL", async () => {
+    const { container } = visit("/work?role=mi2rl-ai-engineering-research-intern");
+    const story = () => container.querySelector(".career-story");
+    await waitFor(() => expect(story()).toHaveTextContent("Asan Medical Center"));
+    expect(container.querySelectorAll(".career-index button")).toHaveLength(work.length);
+    fireEvent.click(screen.getByRole("button", { name: "Developers Ethiopia" }));
+    expect(story()).toHaveTextContent("President & Lead Developer");
+  });
+
+  it("follows the time slider to a role that was under way then", async () => {
+    const { container } = visit("/work");
+    fireEvent.change(await screen.findByRole("slider", { name: ui.timeline }), { target: { value: "0" } });
+    expect(container.querySelector(".career-story")).toHaveTextContent("Aug 2023");
+    expect(screen.getByText("Aug 2023", { selector: ".career-month" })).toBeInTheDocument();
+  });
+
+  it("lists who I worked with at the chosen place", async () => {
     const { container } = visit("/work");
     fireEvent.click(await screen.findByRole("button", { name: /^Seoul/ }));
-    expect(container.querySelectorAll(".row")).toHaveLength(16);
-    expect(container.querySelectorAll(".row:not([data-dim])")).toHaveLength(1);
+    expect(container.querySelectorAll(".places-list > li")).toHaveLength(1);
+    fireEvent.click(within(container.querySelector<HTMLElement>(".places-list")!).getByRole("button", { name: /Asan/ }));
+    expect(container.querySelector(".career-story")).toHaveTextContent("MI2RL");
   });
 });

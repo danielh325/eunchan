@@ -16,6 +16,7 @@ export function fitRadiograph(shape: Shape): Shape {
 }
 
 /** Phones and upright tablets put the object above the text. Keep in step with the "stacked" media query in index.css. */
+export const STACKED = "(max-width: 768px), (max-width: 1100px) and (orientation: portrait)";
 export const isStacked = (width: number, height: number) => width <= 768 || (width <= 1100 && height > width);
 
 /** The clear band above the text card in the stacked layout, in pixels. It ends just above --object-zone in index.css. */

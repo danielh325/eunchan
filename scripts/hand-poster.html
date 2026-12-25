@@ -1,0 +1,12 @@
+<!doctype html>
+<!-- Draws the opening hand as a still picture, with a clear background.
+     Run by hand after changing the hand or its light: start `npm run dev`, open /scripts/hand-poster.html
+     (and again with ?stacked for phones), save the picture, then run
+     python3 scripts/hand-poster.py <wide.png> <stacked.png>. The output in public/ is committed. -->
+<html lang="en">
+  <body style="margin: 0; background: #07161a; color: #eee; font: 14px sans-serif">
+    <canvas id="stage" style="position: fixed; opacity: 0"></canvas>
+    <a id="picture" download="hand.png"></a>
+    <script type="module" src="./hand-poster.tsx"></script>
+  </body>
+</html>
