@@ -27,9 +27,11 @@ function filesFor(source: string): string[] {
 const preload = (source: string, priority: string) => [...new Set(filesFor(source))]
   .map((file) => `<link rel="modulepreload" crossorigin href="${base}${file}" fetchpriority="${priority}">`).join("");
 
-const sectionSource: Record<string, string> = {
-  work: "src/components/signal/WorkSections.tsx", research: "src/components/signal/ResearchSections.tsx",
-  projects: "src/components/signal/ProjectSections.tsx", awards: "src/components/signal/AwardSections.tsx", gallery: "src/components/GallerySection.tsx",
+const content = "src/pages/ContentPage.tsx";
+const pageSources: Record<string, string[]> = {
+  work: [content, "src/components/signal/WorkSections.tsx"], research: [content, "src/components/signal/ResearchSections.tsx"],
+  projects: [content, "src/components/signal/ProjectSections.tsx"], awards: [content, "src/components/signal/AwardSections.tsx"],
+  gallery: [content, "src/components/GallerySection.tsx"], cv: ["src/pages/Cv.tsx"], missing: ["src/pages/NotFound.tsx"],
 };
 
 // The styles go inside the page: one request fewer, and a cached copy never loses them.
@@ -39,7 +41,7 @@ const shell = replaceOnce(readFileSync("dist/index.html", "utf8"), /<link rel="s
 async function finish(html: string, path: string, id: string) {
   const body = await render(path);
   if (body.includes(`>${ui.loading}<`)) throw new Error(`${path} was written before its content loaded`);
-  const own = sectionSource[id] ? preload("src/pages/ContentPage.tsx", "high") + preload(sectionSource[id], "high") : "";
+  const own = (pageSources[id] ?? []).map((source) => preload(source, "high")).join("");
   const cloud = id === "story" ? `<link rel="preload" as="fetch" crossorigin href="${base}speckle-shapes.webp" fetchpriority="low">` : "";
   html = replaceOnce(html, "<html ", () => `<html data-page="${id}" `);
   html = replaceOnce(html, "</head>", () => `${own}${preload("src/components/stage/Stage.tsx", "low")}${cloud}</head>`);

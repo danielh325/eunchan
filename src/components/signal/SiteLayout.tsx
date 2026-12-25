@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useLayoutEffect, useState, type ReactNode } from "react";
+import { lazy, startTransition, Suspense, useEffect, useLayoutEffect, useState, type ReactNode } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { Menu, Search } from "lucide-react";
 import { pages, site, ui } from "@/data/content";
@@ -37,8 +37,9 @@ export default function SiteLayout() {
   // The canvas is not in the pre-rendered HTML, so it joins after the first render.
   const [mounted, setMounted] = useState(false);
   useEffect(() => {
-    setMounted(true);
-    const cancel = whenIdle(() => setSettled(true));
+    // Transitions, because an urgent update would discard pre-rendered content whose code is still loading.
+    startTransition(() => setMounted(true));
+    const cancel = whenIdle(() => startTransition(() => setSettled(true)));
     // Other pages wait until this one has had the connection to itself.
     const preload = window.setTimeout(preloadPages, PRELOAD_AFTER_MS);
     return () => { cancel(); window.clearTimeout(preload); };
