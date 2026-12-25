@@ -7,7 +7,7 @@ import ContactEnding from "./ContactEnding";
 export default function HomeClosing() {
   return (
     <div id="closing" className="closing">
-      <div className="wrap grid gap-12 py-16 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] md:gap-20 md:py-20">
+      <div className="wrap grid gap-12 py-16 min-[1024px]:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] min-[1024px]:gap-20 md:py-20">
         <section aria-labelledby="about-title">
           <h2 id="about-title" className="section-title">{ui.about}</h2>
           <div className="mt-6 flex items-start gap-6">

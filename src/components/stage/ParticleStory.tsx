@@ -5,7 +5,7 @@ import { ANCHORS, buildShapes, nameFont, nameShape, closingNoiseShape } from "@/
 import { CHAPTER_COUNT, computeState, closingState, weightOf, smooth } from "@/components/signal/schedule";
 import { signal } from "@/components/signal/store";
 import { loadSpeckleShapes, SCAN_CHAPTERS, SCAN_SCALE } from "@/components/signal/speckle";
-import { radiographLayout } from "@/components/signal/framing";
+import { isStacked, objectZone, radiographLayout } from "@/components/signal/framing";
 import { whenIdle } from "@/lib/idle";
 import Hand, { type HandPose } from "./Hand";
 import { CHAPTER, PrintedInCloud, presence, useBuiltParts, type Stand } from "./StorySolids";
@@ -237,13 +237,16 @@ export default function ParticleStory({ el, shown, count, gripped, onGrip, motio
       const o = outer.current;
       o.rotation.y += ((motionEnabled ? (pointer.x > -1e3 ? (pointer.x / size.width) * 2 - 1 : 0) : 0) * PARALLAX * (1 - flat) - o.rotation.y) * Math.min(1, dt * 2);
       o.rotation.x += ((motionEnabled ? (pointer.x > -1e3 ? (pointer.y / size.height) * 2 - 1 : 0) : 0) * PARALLAX * 0.6 * (1 - flat) - o.rotation.x) * Math.min(1, dt * 2);
-      // Fit the ~4.6-unit-wide shapes into the free area: right ~56% on desktop, full width on mobile.
-      const mobile = size.width < 768;
+      // Fit the ~4.6-unit-wide shapes into the free area: right ~56% side by side, the band above the card when stacked.
+      const stacked = isStacked(size.width, size.height);
+      const zone = objectZone(size.width, size.height);
       const worldH = WORLD_H;
       const worldW = worldH * (size.width / size.height);
-      const area = mobile ? 0.92 : 0.56;
-      const sc = Math.min(mobile ? 0.8 : 0.9, (worldW * area) / 4.6, (worldH * (mobile ? 0.6 : 0.9)) / 4.6) * (1 - 0.16 * globe);
-      o.position.set(mobile ? 0 : worldW * (0.47 - area / 2), mobile ? worldH * 0.17 : 0, 0);
+      const area = stacked ? 0.92 : 0.56;
+      const tall = stacked ? (zone.bottom - zone.top) / size.height : Math.min(0.9, 1 - 84 / size.height);
+      const drop = !stacked && size.height < 520 ? (30 / size.height) * worldH : 0; // a landscape phone's header takes a real share of the height
+      const sc = Math.min(0.9, (worldW * area) / 4.6, (worldH * tall) / 4.6) * (1 - (stacked ? 0.04 : 0.16) * globe);
+      o.position.set(stacked ? 0 : worldW * (0.47 - area / 2), stacked ? worldH * (0.5 - (zone.top + zone.bottom) / 2 / size.height) : -drop, 0);
       const fit = radiographLayout(size.width, size.height);
       const xray = weightOf(4, s);
       o.position.x += (fit.x - o.position.x) * xray;
@@ -254,9 +257,9 @@ export default function ParticleStory({ el, shown, count, gripped, onGrip, motio
       // The solid hand shares the cloud's place and is printed from the cuff up.
       if (solid.current) {
         const h = solid.current;
-        const centre = mobile ? worldH * 0.27 : 0.13;
-        const hs = mobile ? sc * 0.8 : sc * 1.08;
-        const hx = o.position.x + (mobile || signal.P > 1 ? 0 : HERO_SHIFT * present);
+        const centre = stacked ? o.position.y : 0.13 - drop;
+        const hs = stacked ? sc : sc * 1.08;
+        const hx = o.position.x + (stacked || signal.P > 1 ? 0 : HERO_SHIFT * present);
         h.visible = present > 0.002;
         h.position.set(hx, centre + 0.14 * hs, 0);
         h.scale.setScalar(hs);
@@ -283,7 +286,8 @@ export default function ParticleStory({ el, shown, count, gripped, onGrip, motio
         tmp.project(state.camera);
         const x = (tmp.x * 0.5 + 0.5) * size.width;
         const y = (-tmp.y * 0.5 + 0.5) * size.height;
-        el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+        const flip = x > size.width - 96 ? " translateX(calc(-100% - 0.6rem))" : ""; // near the edge, read leftwards
+        el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)${flip}`;
         el.style.opacity = String(w * behind);
       });
     }

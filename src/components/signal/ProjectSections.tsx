@@ -57,7 +57,7 @@ export default function ProjectSections() {
               <button type="button" data-project={idOf(project)} aria-current={on || undefined} aria-expanded={on} onClick={() => setChosen(idOf(project))}>
                 <span className="row-title">{project.title}</span><span className="row-sub">{project.tag}</span>
               </button>
-              {on && <div className="project-inline">{!lite && <div className="mb-4"><Picture project={project} /></div>}<Detail project={project} /></div>}
+              {on && <div className="project-inline">{!lite && <div className="project-inline-picture"><Picture project={project} /></div>}<Detail project={project} /></div>}
             </li>
           );
         })}

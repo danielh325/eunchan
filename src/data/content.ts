@@ -138,7 +138,7 @@ export type Project = {
 
 export const site = {
   name: "Eunchan Hwang",
-  positioning: "I build AI for medical scans and design lower-cost prosthetics.",
+  positioning: "I 3D-print braces and prosthetics, and build AI for medical scans.",
   credentials: "Biomedical engineering & computer science at Duke · Karsh International Scholar",
   email: "eunchan.hwang@duke.edu",
   github: "https://github.com/danielh325",
@@ -158,14 +158,14 @@ export const chapters: Chapter[] = [
   },
   {
     id: "origins", name: "Origins", t: 860, kicker: "Origins",
-    heading: "I grew up across Sri Lanka, Tanzania, and Ethiopia.",
-    body: ["Addis Ababa is where I began building devices for people who struggled to afford a prosthesis."],
+    heading: "I grew up in Ethiopia, where about 300 radiologists serve 100 million people.",
+    body: ["I also grew up in Sri Lanka and Tanzania. In Addis Ababa, that number has faces for me: the patients in the hospitals where my team fits braces and prosthetics."],
     metrics: [{ label: "places", value: "6" }, { label: "languages", value: "4" }],
   },
   {
     id: "hands", name: "Hands", t: 715, kicker: "3D CURE",
-    heading: "A prosthetic hand people could afford.",
-    body: ["I founded 3D CURE in 2024 to make 3D-printed hands and braces. We partnered with hospitals to fit the devices and have served more than 150 patients at about 60% lower cost."],
+    heading: "I 3D-print braces and prosthetics for patients who can’t afford them.",
+    body: ["I founded 3D CURE in 2024. We work with hospitals to fit each device, and have served more than 150 patients, many of them war amputees and refugees, at about 60% lower cost."],
     metrics: [{ label: "patients served", value: "150+" }, { label: "cost reduction", value: "~60%" }, { label: "hospital agreements", value: "5" }],
     links: [{ label: "Visit 3D CURE ↗", href: "https://3d-cure.vercel.app/" }],
     thumbs: [
@@ -176,33 +176,33 @@ export const chapters: Chapter[] = [
   },
   {
     id: "mouse", name: "Mouse", t: 570, kicker: "Preclinical imaging",
-    heading: "From building devices to working with scans.",
-    body: ["At Stanford’s preclinical imaging lab, I developed software to segment CT and PET scans and built a pipeline to compress and archive the images."],
+    heading: "At Stanford, I segmented mouse scans and designed a mouse bed for MRI.",
+    body: ["I worked remotely from Addis Ababa, segmenting CT and PET scans for the preclinical imaging lab. I also built a pipeline to compress and archive the images."],
     metrics: [{ label: "imaging lab", value: "Stanford SCI³" }, { label: "poster", value: "WMIC 2026" }],
     links: [{ label: "Stanford SCI³ ↗", href: "https://med.stanford.edu/sci3.html" }],
   },
   {
     id: "lungs", name: "Lungs", t: 430, kicker: "Chest X-rays",
-    heading: "Will a model hold up at a different hospital?",
-    body: ["I adapted a chest X-ray model to screen for tuberculosis. Its F1 score fell from 0.99 on internal data to 0.83 on a held-out multi-country challenge set."],
+    heading: "My TB screening model scored 0.99 on internal data, but 0.83 on new data.",
+    body: ["I adapted a chest X-ray model to screen for tuberculosis. The drop came on a held-out set from several countries, and that gap taught me more than the headline number."],
     metrics: [{ label: "internal F1", value: "0.99" }, { label: "external F1", value: "0.90" }, { label: "challenge F1", value: "0.83" }],
   },
   {
     id: "genome", name: "Genome", t: 285, kicker: "Genomics",
-    heading: "What can genetics tell us about drug resistance?",
-    body: ["At the Armauer Hansen Research Institute, I studied genetic patterns associated with tuberculosis drug resistance. The work drew me toward a broader question of how computation can support biological research."],
+    heading: "I studied TB samples from Ethiopia to find genes linked to drug resistance.",
+    body: ["At the Armauer Hansen Research Institute, I built a pipeline for about 100 samples. It found three new candidates: Rv3785, Rv0750, and ppsA. The manuscript is in preparation."],
     metrics: [],
   },
   {
     id: "uncertainty", name: "Uncertainty", t: 140, kicker: "Duke CVIT",
-    heading: "When should a CT model ask for a second look?",
-    body: ["At Duke, I study how conformal prediction can flag uncertain CT predictions. I also examine what demographic information imaging models encode."],
+    heading: "At Duke, I help CT models flag their own unreliable predictions.",
+    body: ["I use conformal prediction so a model can report when its output should not be trusted. I also test what demographic information imaging models pick up."],
     metrics: [],
   },
   {
     id: "signal", name: "Signal", t: 0, kicker: "Signal",
-    heading: "What it takes to work in a clinic.",
-    body: ["Two MICCAI workshop papers test how screening and scan quality models behave when the data changes. 3D CURE tests a different kind of constraint: what a hospital can make and a patient can afford."],
+    heading: "I want to build medical technology that reaches the people who need it most.",
+    body: ["My two MICCAI workshop papers test whether models still work when the scanner, the hospital, or the patient changes. 3D CURE works within what a hospital can make and a patient can afford."],
     metrics: [],
   },
 ];
@@ -543,12 +543,12 @@ export const socialLinks: (LinkItem & { icon: "github" | "linkedin" | "scholar" 
 
 export type PageId = "story" | "work" | "research" | "projects" | "awards" | "gallery";
 export const pages: { id: PageId; path: string; title: string; intro: string; preview: string; kicker: string }[] = [
-  { id: "story", path: "/", title: "Story", intro: "From a prosthetics workshop in Addis Ababa to medical imaging research at Duke.", preview: "Follow the story from prosthetics to medical imaging.", kicker: "Signal from noise" },
-  { id: "work", path: "/work", title: "Work", intro: "Research appointments, engineering work, and education across Duke, Stanford, South Korea, and Ethiopia.", preview: "Research appointments, engineering, and education", kicker: "Experience & education" },
-  { id: "research", path: "/research", title: "Research", intro: "How well do imaging models hold up when the patients, hospitals, or scanners change? Papers on TB screening, MRI quality, and prosthetic biomechanics.", preview: "Papers on chest X-rays, MRI quality, and biomechanics", kicker: "Publications & presentations" },
-  { id: "projects", path: "/projects", title: "Projects", intro: "Fifteen projects across medical AI, 3D-printed prosthetics, software and data science, with links to the code where it is public.", preview: "Prototypes, clinical tools, and software", kicker: "Engineering & design" },
-  { id: "awards", path: "/awards", title: "Awards", intro: "Scholarships, competition results, and recognition for research, engineering, and service.", preview: "Scholarships, honors, and programs", kicker: "Honors & programs" },
-  { id: "gallery", path: "/gallery", title: "Gallery", intro: "Patient fittings, prototypes, classrooms, and performances.", preview: "Photos from clinics, workshops, and concerts", kicker: "Photo archive" },
+  { id: "story", path: "/", title: "Story", intro: "From 3D-printed prosthetics in Addis Ababa to medical imaging research at Duke.", preview: "How I got from 3D-printed hands to medical scans", kicker: "Signal from noise" },
+  { id: "work", path: "/work", title: "Work", intro: "The labs, hospitals, and teams I’ve worked with, from Addis Ababa to Seoul to Durham.", preview: "The labs, hospitals, and teams I’ve worked with", kicker: "Experience & education" },
+  { id: "research", path: "/research", title: "Research", intro: "My research keeps coming back to one question: will the model still work when the scanner, the hospital, or the patient changes? These are my papers on TB screening, MRI quality, and prosthetic biomechanics.", preview: "Papers on TB screening, MRI quality, and prosthetics", kicker: "Publications & presentations" },
+  { id: "projects", path: "/projects", title: "Projects", intro: "Fifteen things I’ve built: medical AI, 3D-printed prosthetics, software, and data science. The code is linked wherever it’s public.", preview: "Fifteen things I’ve built", kicker: "Engineering & design" },
+  { id: "awards", path: "/awards", title: "Awards", intro: "The scholarships, competitions, and programs that backed my research, engineering, and service.", preview: "Scholarships, competitions, and programs", kicker: "Honors & programs" },
+  { id: "gallery", path: "/gallery", title: "Gallery", intro: "Patient fittings, fresh prints, classrooms, and a few concerts.", preview: "Clinics, classrooms, and a few concerts", kicker: "Photo archive" },
 ];
 export const workSubnav = [
   ...experienceGroups.map((group) => ({ href: `#${group.id}`, label: group.id === "service" ? "Service" : group.title })),
@@ -593,7 +593,7 @@ export const ui = {
   commandPlaceholder: "Jump to a page or run an action…", noResults: "No results.", pages: "Pages",
   story: "Story", actions: "Actions", openResume: "Open résumé (PDF)", openScholar: "Open Google Scholar",
   copyEmail: "Copy email", liteOn: "Turn lite mode on", liteOff: "Turn lite mode off", textVersion: "Text version (/cv)", howItWorks: "How this works", howItWorksLink: "how this works ↗", textVersionLink: "text version", liteMode: "lite mode",
-  exploreTitle: "Explore the work", all: "All", projectProblem: "Problem", projectApproach: "Approach", projectResult: "Result",
+  exploreTitle: "See my work", all: "All", projectProblem: "Problem", projectApproach: "Approach", projectResult: "Result",
   projectImage: "project image", previousPhoto: "Previous photo", nextPhoto: "Next photo", close: "Close",
   storyChapters: "Story chapters", chapter: "Chapter", skipContent: "Skip to content",
   firstPage: "First page of", viewFirstPage: "View first page of",

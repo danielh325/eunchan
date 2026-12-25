@@ -97,6 +97,6 @@ describe("résumé-backed chapter metrics", () => {
   });
   it("uses short chapter bodies and the portfolio positioning line", () => {
     expect(chapters.every((chapter) => chapter.body.length > 0 && chapter.body.length <= 3)).toBe(true);
-    expect(content.site.positioning).toBe("I build AI for medical scans and design lower-cost prosthetics.");
+    expect(content.site.positioning).toBe("I 3D-print braces and prosthetics, and build AI for medical scans.");
   });
 });

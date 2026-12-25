@@ -53,7 +53,7 @@ export default function StaticShape({ chapter }: { chapter?: number }) {
           key={k}
           ref={k === 7 ? last : undefined}
           viewBox={k === 4 ? "-2.05 -2.05 4.1 4.1" : "-2.8 -2.6 5.6 5.2"}
-          className={k === 4 ? "radiograph-lite absolute transition-opacity duration-300 motion-reduce:transition-none" : "absolute inset-y-0 right-0 h-full w-full md:w-[65%] transition-opacity duration-300 motion-reduce:transition-none"}
+          className={k === 4 ? "radiograph-lite absolute transition-opacity duration-300 motion-reduce:transition-none" : "static-shape transition-opacity duration-300 motion-reduce:transition-none"}
           style={{ opacity: k === current ? 1 : 0 }}
         >
           {k === current || Math.abs(k - current) === 1
@@ -65,7 +65,7 @@ export default function StaticShape({ chapter }: { chapter?: number }) {
             : null}
         </svg>
       ))}
-      <svg ref={closing} viewBox="-2.8 -2.6 5.6 5.2" className="absolute inset-y-0 right-0 h-full w-full md:w-[65%]" opacity="0" data-closing-speckle>
+      <svg ref={closing} viewBox="-2.8 -2.6 5.6 5.2" className="static-shape" opacity="0" data-closing-speckle>
         {Array.from({ length: N }, (_, i) => {
           const p = closingShape.pos, c = closingShape.col;
           return <circle key={i} cx={p[i * 3]} cy={-p[i * 3 + 1]} r={0.008 + closingShape.lum[i] * 0.01} fill={`rgb(${c[i * 3] * 255},${c[i * 3 + 1] * 255},${c[i * 3 + 2] * 255})`} opacity={0.85} />;

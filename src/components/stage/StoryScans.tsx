@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type MutableRefObject } from "rea
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { smooth } from "@/components/signal/schedule";
+import { isStacked } from "@/components/signal/framing";
 import { signal } from "@/components/signal/store";
 import { buildBed } from "./mouseBed";
 import { NODULE } from "./scanShader";
@@ -109,8 +110,9 @@ function MouseBed(props: SceneProps) {
     group.visible = shown > 0.002;
     if (!group.visible) return;
     if (props.motion) time.current += dt;
-    const { x, scale, yaw } = props.stand.current;
-    const y = size.width < 768 ? WORLD_H * 0.32 : props.stand.current.y; // this chapter's card is the tallest on a phone
+    const { x, y, scale: stand, yaw } = props.stand.current;
+    // The bed is long and low, so a stacked layout can give it the full width.
+    const scale = isStacked(size.width, size.height) ? Math.min(stand * 1.3, (WORLD_H * size.width / size.height) * 0.2) : stand;
     group.position.set(x, y, 0);
     group.scale.setScalar(scale * 1.38);
     group.rotation.set(0.7, -0.42 + yaw + Math.sin(time.current * 0.3) * 0.16, 0);

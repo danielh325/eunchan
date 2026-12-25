@@ -15,13 +15,21 @@ export function fitRadiograph(shape: Shape): Shape {
   return { ...shape, pos };
 }
 
+/** Phones and upright tablets put the object above the text. Keep in step with the "stacked" media query in index.css. */
+export const isStacked = (width: number, height: number) => width <= 768 || (width <= 1100 && height > width);
+
+/** The clear band above the text card in the stacked layout, in pixels. It ends just above --object-zone in index.css. */
+export function objectZone(width: number, height: number) {
+  const top = 72;
+  return { top, bottom: Math.max(top + 80, height * (width >= 600 ? 0.5 : 0.44)) };
+}
+
 /** The radiograph stays within a six-percent inset of the available canvas. */
 export function radiographLayout(width: number, height: number) {
-  const mobile = width < 768;
-  const left = mobile ? 0 : width * 0.44;
-  const right = width - (mobile ? 0 : 36);
-  const top = 112;
-  const bottom = mobile ? Math.max(top + 80, height * 0.46) : height - 24;
+  const stacked = isStacked(width, height);
+  const left = stacked ? 0 : width * 0.44;
+  const right = width - (stacked ? 0 : 36);
+  const { top, bottom } = stacked ? objectZone(width, height) : { top: 112, bottom: height - 24 };
   const worldPerPixel = (12 * Math.tan(Math.PI / 8)) / height;
   const scale = Math.min((right - left) * 0.88, (bottom - top) * 0.88) * worldPerPixel / 3.7;
   return {
