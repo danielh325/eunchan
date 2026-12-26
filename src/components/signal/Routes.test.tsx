@@ -59,7 +59,7 @@ describe("archive routes", () => {
     expect(await screen.findByRole("heading", { name: "Research", level: 1 })).toBeInTheDocument();
     expect(container.querySelectorAll("main")).toHaveLength(1);
     expect(container.querySelectorAll(".ambient")).toHaveLength(1);
-    expect(document.title).toBe(`Research · ${site.name}`);
+    expect(document.title).toBe(`Research | ${site.name}`);
   });
 
   it("names every project under the turntable, and turns it with the arrows", async () => {

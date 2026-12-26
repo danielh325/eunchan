@@ -82,8 +82,8 @@ describe("résumé-backed chapter metrics", () => {
   it("puts Kairos first with its supplied repository", () => {
     expect(content.projects[0]).toMatchObject({
       title: "Kairos",
-      tag: "Hackathon project · iOS",
-      links: [{ label: "Website ↗", href: "https://loph8.github.io/kairo/" }, { label: "GitHub →", href: "https://github.com/Loph8/kairo" }],
+      tag: "iOS hackathon project",
+      links: [{ label: "Website", href: "https://loph8.github.io/kairo/" }, { label: "GitHub", href: "https://github.com/Loph8/kairo" }],
     });
   });
   it("orders publications by status and newest year first", () => {

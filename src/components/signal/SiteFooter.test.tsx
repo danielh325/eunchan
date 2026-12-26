@@ -21,7 +21,7 @@ describe("shared footer actions", () => {
       if (page.path === "/research") expect(link).toHaveAttribute("aria-current", "page");
       else expect(link).not.toHaveAttribute("aria-current");
     }
-    expect(screen.getByRole("link", { name: "Next: Projects →" })).toHaveAttribute("href", "/projects");
+    expect(screen.getByRole("link", { name: "Next: Projects" })).toHaveAttribute("href", "/projects");
   });
 
   it("uses the existing email, social and PDF destinations", () => {
@@ -30,12 +30,12 @@ describe("shared footer actions", () => {
     expect(screen.getByRole("link", { name: "GitHub" })).toHaveAttribute("href", site.github);
     expect(screen.getByRole("link", { name: "LinkedIn" })).toHaveAttribute("href", site.linkedin);
     expect(screen.getByRole("link", { name: "Google Scholar" })).toHaveAttribute("href", site.scholar);
-    expect(screen.getByRole("link", { name: "Résumé PDF ↗" })).toHaveAttribute("href", site.resume);
+    expect(screen.getByRole("link", { name: "Résumé PDF" })).toHaveAttribute("href", site.resume);
   });
 
   it("keeps the explanation, text version and lite controls working", () => {
     render(<MemoryRouter><SiteFooter /></MemoryRouter>);
-    fireEvent.click(screen.getByRole("button", { name: "how this works ↗" }));
+    fireEvent.click(screen.getByRole("button", { name: "how this works" }));
     expect(openHowItWorks).toHaveBeenCalledOnce();
     expect(screen.getByRole("link", { name: "text version" })).toHaveAttribute("href", "/cv");
     const mode = screen.getByRole("button", { name: "lite mode: on" });

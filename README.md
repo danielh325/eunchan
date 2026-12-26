@@ -1,10 +1,8 @@
 <div align="center">
 
-# Eunchan Hwang: Portfolio
+# Eunchan Hwang's portfolio
 
-**An interactive 3D story about medical-imaging AI and 3D-printed prosthetics**
-
-[Eunchan Hwang](https://eunchan.dev)
+The code for [eunchan.dev](https://eunchan.dev)
 
 <a href="https://eunchan.dev/"><img alt="Live site: eunchan.dev" src="https://img.shields.io/badge/Live%20site-eunchan.dev-0B4F8A?style=flat-square"></a>
 <a href="https://eunchan.dev/Eunchan_Hwang_Resume_CV.pdf"><img alt="Résumé: PDF" src="https://img.shields.io/badge/R%C3%A9sum%C3%A9-PDF-555555?style=flat-square"></a>
@@ -13,19 +11,15 @@
 
 </div>
 
-**In short:** my portfolio. The home page is a scroll story in which one particle cloud becomes a prosthetic hand, a globe, a mouse scan, a chest X-ray, a DNA helix and a CT.
+This is my portfolio site. As you scroll the home page, one cloud of particles turns into a prosthetic hand, a globe, a mouse scan, a chest X-ray, a DNA helix and a CT.
 
-**Built with** TypeScript · React · Vite · Tailwind CSS · Three.js (React Three Fiber) · Bun
+The mouse, X-ray and CT are drawn from public research scans, credited in `public/scans/CREDITS.txt`. If your device is slow, lite mode swaps the 3D for still pictures.
 
-## Highlights
-
-- **Drawn from real data:** the mouse, X-ray and CT come from public research scans, credited in `public/scans/CREDITS.txt`.
-- **Lite mode** replaces the 3D with still illustrations.
-- **Self-contained:** everything needed to build and host it lives in this repo.
+I built it with TypeScript, React, Vite, Tailwind CSS, Three.js (through React Three Fiber) and Bun.
 
 ## How it works
 
-One shared WebGL canvas draws every 3D scene. Text, links and projects live in a single file, `src/data/content.ts`. Every push to `main` tests, builds and publishes the site to GitHub Pages, with each page's text already in the HTML.
+All the 3D scenes share one WebGL canvas. The text, links and projects are in one file, `src/data/content.ts`. When I push to `main`, GitHub tests the site, builds it and publishes it to GitHub Pages, with each page's text already in the HTML.
 
 ## Getting started
 
@@ -36,10 +30,10 @@ bun run test
 bun run build      # output in dist/
 ```
 
-Dependencies are locked in `bun.lock`, so use [Bun](https://bun.sh) (`package-lock.json` is stale).
+Use [Bun](https://bun.sh), because the versions are locked in `bun.lock` and `package-lock.json` is out of date.
 
 <details>
-<summary><b>Deployment and images</b></summary>
+<summary>Deployment and images</summary>
 
 <br>
 
@@ -68,9 +62,9 @@ src/assets/              pointers to images in public/__l5e/assets-v1/
 
 <div align="center">
 
-Questions or bugs? [Open an issue](https://github.com/danielh325/eunchan/issues). If this helped you, a star helps others find it.
+If something is broken, [open an issue](https://github.com/danielh325/eunchan/issues).
 
-**[Eunchan Hwang](https://eunchan.dev)** · BME + CS at Duke<br>
-[GitHub](https://github.com/danielh325) · [LinkedIn](https://www.linkedin.com/in/eunchan-hwang) · [Google Scholar](https://scholar.google.com/citations?user=YrZVmdQAAAAJ) · [Email](mailto:eunchan.hwang@duke.edu)
+[Eunchan Hwang](https://eunchan.dev), BME and CS at Duke<br>
+[GitHub](https://github.com/danielh325) | [LinkedIn](https://www.linkedin.com/in/eunchan-hwang) | [Google Scholar](https://scholar.google.com/citations?user=YrZVmdQAAAAJ) | [Email](mailto:eunchan.hwang@duke.edu)
 
 </div>

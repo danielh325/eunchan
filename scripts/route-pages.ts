@@ -58,7 +58,7 @@ writeFileSync("dist/404.html", await finish(shell, "/404", "missing"));
 
 const routes = [...pages.filter((page) => page.path !== "/"), { id: "cv", path: "/cv", title: ui.cv, intro: "" }];
 for (const { id, path, title, intro } of routes) {
-  const name = () => escape(`${title} · ${site.name}`);
+  const name = () => escape(`${title} | ${site.name}`);
   const address = (url: string) => url.replace(/\/$/, "") + path;
   let html = setAttribute(shell, /(<title>)([^<]*)(<\/title>)/, name);
   html = setAttribute(html, /(<link rel="canonical" href=")([^"]*)(")/, address);

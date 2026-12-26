@@ -6,10 +6,10 @@ const stats = (text: string) => numberSegments(text).filter((s) => s.stat).map((
 describe("award number highlighting", () => {
   it("leaves years, class years, name digits and ages unhighlighted", () => {
     expect(stats("Ten Karsh scholars were named in the Class of 2030.")).toEqual([]);
-    expect(stats("Established in 1999 in memory of Diana. The 2026 roll of honour named 198 recipients from 44 countries.")).toEqual(["198", "44"]);
-    expect(stats("April · for 3D CURE")).toEqual([]);
+    expect(stats("Established in 1999 in memory of Diana. In 2026, 198 people from 44 countries got it.")).toEqual(["198", "44"]);
+    expect(stats("April, for 3D CURE")).toEqual([]);
     expect(stats("competition for teams aged 13 to 18, run by Space Center Houston")).toEqual([]);
-    expect(stats("MVP 2024 & 2025 · team captain")).toEqual([]);
+    expect(stats("MVP 2024 and 2025, team captain")).toEqual([]);
     expect(stats("MICCAI Society network, founded in 2020, supporting researchers")).toEqual([]);
     expect(stats("the entrepreneurship programme that began at MIT in 2012")).toEqual([]);
   });
@@ -24,7 +24,7 @@ describe("award number highlighting", () => {
   });
 
   it("reassembles the original text", () => {
-    const text = "The 2026 roll of honour named 198 recipients from 44 countries.";
+    const text = "In 2026, 198 people from 44 countries got it.";
     expect(numberSegments(text).map((s) => s.text).join("")).toBe(text);
   });
 });

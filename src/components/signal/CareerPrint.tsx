@@ -34,7 +34,7 @@ function RoleStory({ role: { item } }: { role: Role }) {
       <OrgLogo name="" src={item.logo} />
       <div>
         <p className="career-role">{item.role}</p>
-        {meta.length > 0 && <p className="meta">{meta.join(" · ")}</p>}
+        {meta.length > 0 && <p className="meta">{meta.join(", ")}</p>}
         {item.impact && <p className="career-impact">{item.impact}</p>}
         {bullets.length > 0 && <ul className="career-more">{bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>}
       </div>

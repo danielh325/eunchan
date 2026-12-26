@@ -44,7 +44,7 @@ function FirstPage({ image, title }: { image: string; title: string }) {
 
 function Paper({ paper, open, onToggle }: { paper: Publication; open: boolean; onToggle: () => void }) {
   const venue = paper.status === "in-prep" ? ui.inPreparation : paper.venue;
-  const source = [paper.series, paper.publisher, paper.note, paper.citedBy ? `${ui.citedBy} ${paper.citedBy}` : undefined].filter(Boolean).join(" · ");
+  const source = [paper.series, paper.publisher, paper.note, paper.citedBy ? `${ui.citedBy} ${paper.citedBy}` : undefined].filter(Boolean).join(", ");
   return (
     <Row id={paper.key} open={open} onToggle={onToggle} title={paper.title} sub={venue} end={paper.year ?? " "}>
       <div className="flex flex-col gap-5 sm:flex-row sm:gap-7">
@@ -55,7 +55,7 @@ function Paper({ paper, open, onToggle }: { paper: Publication; open: boolean; o
           {source && <p className="text-muted-foreground">{source}</p>}
           {paper.summary && <p className="mt-3">{paper.summary}</p>}
           <div className="chips mt-4">
-            {paper.links.map((link) => <a key={link.href} className="chip" href={link.href} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>)}
+            {paper.links.map((link) => <a key={link.href} className="chip" href={link.href} target="_blank" rel="noopener noreferrer">{link.label}</a>)}
             <button type="button" className="chip" onClick={async () => { if (await copyText(toBibtex(paper))) notify(ui.bibtexCopied); }}>{ui.bibtex}</button>
           </div>
         </div>

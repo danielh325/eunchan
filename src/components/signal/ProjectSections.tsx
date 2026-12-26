@@ -51,7 +51,7 @@ function Caption({ project, index, onStep, onOpen }: { project: Project; index: 
         <button type="button" className="action action-primary" aria-haspopup="dialog" onClick={onOpen}>{model ? <><Play aria-hidden size={16} fill="currentColor" />{ui.tryIt}</> : ui.details}</button>
         <a href={link.href} target="_blank" rel="noopener noreferrer" className="action">{link.label}</a>
       </div>
-      <p className="stage-hint">{index + 1} / {count} · {ui.drumHint}</p>
+      <p className="stage-hint">{ui.drumHint} ({index + 1} / {count})</p>
     </div>
   );
 }

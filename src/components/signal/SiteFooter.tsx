@@ -25,7 +25,7 @@ export default function SiteFooter({ next }: SiteFooterProps) {
   return (
     <footer className="relative z-10 border-t border-border bg-background px-5 py-10 md:px-10 print:hidden">
       <div className="mx-auto max-w-[1320px]">
-        {next && <div className="mb-10 border-b border-border pb-6 font-mono text-base"><Link to={next.path} className={link}>{ui.next} {next.title} →</Link></div>}
+        {next && <div className="mb-10 border-b border-border pb-6 font-mono text-base"><Link to={next.path} className={link}>{ui.next} {next.title}</Link></div>}
         <div className="grid grid-cols-1 gap-x-[--gutter] gap-y-8 md:grid-cols-3 lg:grid-cols-4">
           <div className="min-w-0 lg:col-span-2">
             <p className="text-xl font-extrabold tracking-[-0.03em] text-heading">{site.name}</p>

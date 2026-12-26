@@ -7,7 +7,7 @@ import { numberSegments } from "./numbers";
 import OrgLogo from "./OrgLogo";
 
 const LEADING = 3;
-const sourceOf = (award: Honor) => [award.issuer ?? awardKinds[award.kind], award.year].join(" · ");
+const sourceOf = (award: Honor) => [award.issuer ?? awardKinds[award.kind], award.year].join(", ");
 
 function NumberedText({ text }: { text: string }) {
   return <>{numberSegments(text).map((segment, index) => segment.stat ? <strong key={index} className="font-bold">{segment.text}</strong> : segment.text)}</>;
