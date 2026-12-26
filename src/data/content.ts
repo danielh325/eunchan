@@ -386,13 +386,13 @@ export const projects: Project[] = [
   },
   {
     title: "TB screening across hospitals", area: "AI & imaging", tag: "Domain generalization", image: projectTbHospitals.url,
-    imageAlt: "Two chest X-rays from the study data: tuberculosis on the left, normal on the right",
+    imageAlt: "ChestRead: a chest X-ray with a TB score of 94 and a yellow outline on the lung",
     line: "Keeps TB screening accurate at a new hospital.",
     problem: "A chest X-ray model trained at one site loses accuracy at another.",
     approach: "DenseNet-121 with MixStyle and multi-level augmentation.",
     result: "External Shenzhen accuracy rose from 66% to 89%.",
-    tags: ["PyTorch", "DenseNet", "MixStyle"],
-    links: [{ label: "GitHub →", href: "https://github.com/danielh325/TB-CNN-model" }],
+    tags: ["TensorFlow", "DenseNet", "MixStyle"],
+    links: [{ label: "Website ↗", href: "https://danielh325.github.io/tb/" }, { label: "GitHub →", href: "https://github.com/danielh325/TB-CNN-model" }],
   },
   {
     title: "Rare disease diagnosis", area: "Data science", tag: "MVA Hackathon 2026", image: projectRareDisease.url,
@@ -417,7 +417,7 @@ export const projects: Project[] = [
   {
     title: "Malnutrition screening", area: "AI & imaging", tag: "Child health", image: projectMalnutrition.url,
     imageAlt: "NutriSAM: an arm tape reading 110 mm, on a red screen that says severe",
-    line: "Screens children for severe malnutrition.",
+    line: "Tests whether AI can spot severe malnutrition.",
     problem: "Screen children for severe acute malnutrition.",
     approach: "Tabular risk models (XGBoost, random forest, SVM) with class-imbalance handling, plus a ResNet-50 image classifier.",
     tags: ["Python", "XGBoost", "ResNet-50"],
