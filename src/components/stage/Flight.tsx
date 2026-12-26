@@ -47,7 +47,7 @@ const glowShader = {
 function moodOf(texture: THREE.Texture) {
   const dot = document.createElement("canvas");
   dot.width = dot.height = 1;
-  const g = dot.getContext("2d");
+  const g = dot.getContext("2d", { willReadFrequently: true });
   if (!g) return new THREE.Color("#12403f");
   g.drawImage(texture.image as HTMLCanvasElement, 0, 0, 1, 1);
   const [r, green, b] = g.getImageData(0, 0, 1, 1).data;

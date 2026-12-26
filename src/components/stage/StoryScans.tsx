@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type MutableRefObject } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type MutableRefObject } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { smooth } from "@/components/signal/schedule";
@@ -6,6 +6,7 @@ import { isStacked } from "@/components/signal/framing";
 import { signal } from "@/components/signal/store";
 import { buildBed } from "./mouseBed";
 import { NODULE } from "./scanShader";
+import type { ScanName } from "./scanAtlas";
 import type { Scan } from "./scans";
 import { CHAPTER, presence, type Stand } from "./StorySolids";
 import { useChest, useScan, useScanMesh } from "./Volume";
@@ -124,19 +125,38 @@ function MouseBed(props: SceneProps) {
   return <group ref={root}><primitive object={bed.group} />{body.node}</group>;
 }
 
-function ChestScenes(props: Props) {
-  const scan = useScan("chest");
-  return scan ? <><Warm><Radiograph {...props} scan={scan} /></Warm><Warm><ScrolledChest {...props} scan={scan} /></Warm></> : null;
+type Turn = Props & { onReady: () => void };
+/** Hands over to the next scene once this one is ready, or straight away when its scan cannot be shown. */
+function useTurn(name: ScanName, onReady: () => void) {
+  const scan = useScan(name);
+  useEffect(() => { if (scan === null) onReady(); }, [scan, onReady]);
+  return scan;
 }
-function MouseScene(props: Props) {
-  const scan = useScan("mouse");
-  return scan ? <Warm><MouseBed {...props} scan={scan} /></Warm> : null;
+function MouseScene({ onReady, ...props }: Turn) {
+  const scan = useTurn("mouse", onReady);
+  return scan ? <Warm onReady={onReady}><MouseBed {...props} scan={scan} /></Warm> : null;
+}
+function RadiographScene({ onReady, ...props }: Turn) {
+  const scan = useTurn("chest", onReady);
+  return scan ? <Warm onReady={onReady}><Radiograph {...props} scan={scan} /></Warm> : null;
+}
+function ChestScene(props: Props) {
+  const scan = useScan("chest");
+  return scan ? <Warm><ScrolledChest {...props} scan={scan} /></Warm> : null;
 }
 
-const FETCH_FROM = 0.6; // the first page load never pays for the scans; the first scroll does
-/** The three chapters drawn from real research scans, fetched once the reader starts scrolling. */
+const SETTLED_MS = 2500; // the opening has the connection and the graphics chip to itself first
+const STARTED = 0.03; // chapters scrolled
+/** The three chapters drawn from real research scans, prepared one after the other well before they are reached. */
 export default function StoryScans(props: Props) {
-  const [wanted, setWanted] = useState(false);
-  useFrame(() => { if (!wanted && signal.P > FETCH_FROM) setWanted(true); });
-  return wanted ? <><MouseScene {...props} /><ChestScenes {...props} /></> : null;
+  const [step, setStep] = useState(0);
+  const start = useCallback(() => setStep((at) => Math.max(at, 1)), []);
+  const next = useCallback(() => setStep((at) => at + 1), []);
+  useEffect(() => { const timer = window.setTimeout(start, SETTLED_MS); return () => window.clearTimeout(timer); }, [start]);
+  useFrame(() => { if (!step && signal.P > STARTED) start(); });
+  return <>
+    {step > 0 && <MouseScene {...props} onReady={next} />}
+    {step > 1 && <RadiographScene {...props} onReady={next} />}
+    {step > 2 && <ChestScene {...props} />}
+  </>;
 }

@@ -108,7 +108,7 @@ void main() {
     color += (1.0 - alpha) * a * c; alpha += (1.0 - alpha) * a;
   }
   if (alpha < 0.01) discard;
-  gl_FragColor = vec4(color / alpha, alpha * uIn);
+  gl_FragColor = vec4(color, alpha) * uIn;
 }`;
 
 /** The same chest as an X-ray would see it: every ray adds up what it passes through, from any side. */
@@ -141,7 +141,7 @@ void main() {
   color = mix(color, vec3(1.0, 0.45, 0.28), beam * 0.8);
   float alpha = clamp(smoothstep(0.0, 0.5, bright) + beam * 0.7, 0.0, 0.96);
   if (alpha < 0.01) discard;
-  gl_FragColor = vec4(color, alpha * uIn);
+  gl_FragColor = vec4(color * alpha, alpha) * uIn;
 }`;
 
 /** A whole mouse: skin ahead of the scanner ring (x > uCut), skeleton and PET uptake behind it. */
@@ -177,5 +177,5 @@ void main() {
     color += (1.0 - alpha) * a * c; alpha += (1.0 - alpha) * a;
   }
   if (alpha < 0.01) discard;
-  gl_FragColor = vec4(color / alpha, alpha * uIn);
+  gl_FragColor = vec4(color, alpha) * uIn;
 }`;

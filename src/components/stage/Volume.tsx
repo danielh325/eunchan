@@ -5,6 +5,7 @@ import { chestShader, mouseShader, radiographShader, vertexShader } from "./scan
 import { SCANS, type ScanName } from "./scanAtlas";
 import { loadScan, type Scan } from "./scans";
 import { takeDrag, type ScanWindow } from "./stageStore";
+import { volumePass } from "./volumePass";
 import { Warm, ease, fitToSlot, frameTime, useAppear } from "./studio";
 
 /** lowest shown density (as encoded by bake-scans.py), width, and how much the soft tissue is hidden */
@@ -26,17 +27,18 @@ export function useScan(name: ScanName) {
 
 /** One ray-marched scan. Whoever places it moves the cut, the window and the fade. */
 export function useScanMesh(scan: Scan, look: keyof typeof looks) {
-  const { camera } = useThree();
+  const { gl, camera } = useThree();
   const mesh = useRef<THREE.Mesh>(null);
   const half = SCANS[look === "mouse" ? "mouse" : "chest"].half;
   const material = useMemo(() => new THREE.ShaderMaterial({
-    vertexShader, fragmentShader: looks[look], transparent: true, depthWrite: false,
+    vertexShader, fragmentShader: looks[look], blending: THREE.NoBlending, depthTest: false, depthWrite: false,
     uniforms: {
       uEye: { value: new THREE.Vector3() }, uLight: { value: new THREE.Vector3() }, uCut: { value: -1 }, uIn: { value: 0 },
       uWindow: { value: new THREE.Vector3(...windows.lung) }, uDensity: { value: scan.density }, uGuide: { value: scan.guide },
     },
   }), [scan, look]);
-  useEffect(() => () => material.dispose(), [material]);
+  const pass = useMemo(() => volumePass(material, half), [material, half]);
+  useEffect(() => () => pass.dispose(), [pass]);
   const aim = (shown: number, cut: number) => {
     if (!mesh.current) return;
     const u = material.uniforms;
@@ -46,8 +48,9 @@ export function useScanMesh(scan: Scan, look: keyof typeof looks) {
     light.copy(KEY_LIGHT).applyMatrix3(new THREE.Matrix3().setFromMatrix4(mesh.current.matrixWorld).transpose()).normalize();
     u.uIn.value = shown;
     u.uCut.value = cut;
+    pass.draw(gl, camera, mesh.current.matrixWorld);
   };
-  return { mesh, material, aim, half, node: <mesh ref={mesh} material={material}><boxGeometry args={[half[0] * 2, half[1] * 2, half[2] * 2]} /></mesh> };
+  return { mesh, material, aim, half, node: <mesh ref={mesh} geometry={pass.box} material={pass.shown} userData={{ pass }} /> };
 }
 
 /** The opened chest: a slice height of 0..1 and a display window, both eased. */

@@ -12,6 +12,7 @@ const TALL = 4.9; // slot heights and widths are fitted to the whole object, lab
 const WIDE = 2.9;
 const TWIST = 1.9; // rad, bottom to top
 const TILT = 0.2;
+const GROW_SECONDS = 2.6; // from the first role to today, on arrival
 const WIRES = 14;
 const REST = { yaw: 0.35 }; // the chosen strip faces a little to one side, so its curve shows
 /** One colour per kind of role; the page's index uses the same three. */
@@ -35,10 +36,10 @@ function yearLabel(text: string) {
   return texture;
 }
 
-type Props = { el: HTMLElement; selected: string; time: number; onPick: (id: string) => void; motion: boolean };
+type Props = { el: HTMLElement; selected: string; onPick: (id: string) => void; motion: boolean };
 
 /** Every role as one printed strip: it starts at the height of its first month and ends at its last. The top is today. */
-export default function Career({ el, selected, time, onPick, motion }: Props) {
+export default function Career({ el, selected, onPick, motion }: Props) {
   const root = useRef<THREE.Group>(null);
   const spin = useRef<THREE.Group>(null);
   const ring = useRef<THREE.Mesh>(null);
@@ -104,9 +105,8 @@ export default function Career({ el, selected, time, onPick, motion }: Props) {
     }
     spin.current.rotation.y = v.yaw + (motion ? Math.sin(clock.elapsedTime * 0.4) * 0.1 : 0) + (1 - appear.current) * 2.4;
 
-    // The print head rises on arrival, then follows the time slider.
-    v.height = motion ? ease(v.height, time, 7, dt) : time;
-    head.value = v.height * HEIGHT * Math.min(1, appear.current * 1.02);
+    v.height = motion ? Math.min(1, v.height + dt / GROW_SECONDS) : 1;
+    head.value = HEIGHT * (1 - (1 - v.height) ** 2);
     if (ring.current) { ring.current.position.y = head.value; ring.current.scale.setScalar(flare(head.value) + 0.13); }
 
     const inside = pointer.over === el;

@@ -1,5 +1,7 @@
 /** Pixel-ratio caps, sharpest first. */
-export const DPR_CAPS = [1.75, 1.35, 1, 0.75] as const;
+export const DPR_CAPS = [2, 1.5, 1, 0.75] as const;
+/** A 4K screen's worth. Larger windows are drawn a little softer rather than slower. */
+export const MAX_PIXELS = 3840 * 2160;
 const SLOW_MS = 21; // under about 48 frames a second
 const WORTH_IT = 0.88; // a step down has to cut frame time by at least 12%
 

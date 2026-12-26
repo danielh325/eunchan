@@ -3,26 +3,32 @@ import { useSyncExternalStore } from "react";
 export type ScanWindow = "lung" | "bone" | "soft";
 export type Word = { label: string; group: string };
 export type FlightPhoto = { id: string; image: string; label: string; aspect: number };
+export type DrumCard = { id: string; image: string; label: string; colour: string };
 export type StageView =
   | { kind: "story"; gripped: boolean; onGrip: () => void }
-  | { kind: "career"; selected: string; time: number; onPick: (id: string) => void }
-  | { kind: "globe"; active: string | null; onPick: (place: string) => void }
+  | { kind: "career"; selected: string; onPick: (id: string) => void }
   | { kind: "volume"; slice: number; window: ScanWindow }
   | { kind: "hand" }
   | { kind: "helix" }
   | { kind: "words"; words: Word[]; active: string | null; onPick: (group: string) => void }
   | { kind: "flight"; photos: FlightPhoto[]; onPick: (id: string) => void; onActive: (index: number) => void }
+  | { kind: "drum"; cards: DrumCard[]; active: number; onActive: (index: number) => void; onOpen: (index: number) => void; onReady: () => void }
   | { kind: "medal"; image: string };
 
 export type Entry = { id: number; el: HTMLElement; view: StageView; onScreen: boolean };
 let entries: readonly Entry[] = [];
 let nextId = 0;
+let drawn = entries; // the entries the canvas may draw now
+let heldFrom = Infinity;
 const listeners = new Set<() => void>();
-const set = (next: readonly Entry[]) => { entries = next; listeners.forEach((listener) => listener()); };
+const publish = () => { drawn = entries.filter((entry) => entry.id < heldFrom); listeners.forEach((listener) => listener()); };
+const set = (next: readonly Entry[]) => { entries = next; publish(); };
 const subscribe = (listener: () => void) => { listeners.add(listener); return () => { listeners.delete(listener); }; };
 
 /** Every HTML slot the single persistent canvas draws into, with whether it can be seen right now. */
-export const useStageEntries = () => useSyncExternalStore(subscribe, () => entries, () => entries);
+export const useStageEntries = () => useSyncExternalStore(subscribe, () => drawn, () => drawn);
+/** Building a scene stops the page for a moment, so new ones wait until the page change has finished moving. */
+export function holdStage() { heldFrom = nextId; return () => { heldFrom = Infinity; publish(); }; }
 export function showOnStage(el: HTMLElement, view: StageView) {
   set(entries.some((entry) => entry.el === el)
     ? entries.map((entry) => entry.el === el ? { ...entry, view } : entry)

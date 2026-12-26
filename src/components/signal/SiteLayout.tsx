@@ -6,6 +6,7 @@ import { whenIdle } from "@/lib/idle";
 import { preloadPages } from "@/pages/sections";
 import { useLite } from "./lite";
 import Hud from "./Hud";
+import { useFlow } from "./useFlow";
 import Wordmark from "./Wordmark";
 
 const Stage = lazy(() => import("@/components/stage/Stage"));
@@ -14,10 +15,11 @@ const PRELOAD_AFTER_MS = 4000;
 const navigationPages = pages.filter((page) => page.id !== "story");
 
 function PageNavLink({ to, mobile, onNavigate, children }: { to: string; mobile: boolean; onNavigate: () => void; children: ReactNode }) {
+  const flow = useFlow();
   return (
     <NavLink
       to={to}
-      onClick={onNavigate}
+      onClick={(event) => { onNavigate(); flow(event, to); }}
       className={`primary-navigation ${mobile ? "py-2 text-2xl" : ""}`}
     >
       {children}
@@ -88,13 +90,15 @@ export default function SiteLayout() {
 // Replace immediately on navigation. Only dissolve the incoming outlet, so
 // interrupted routes never retain a second focus tree or an old story canvas.
 function RouteSurface({ page, animate, hash }: { page: string; animate: boolean; hash: string }) {
+  // A page that arrives by view transition is already fading in.
+  const [flowing] = useState(() => typeof document !== "undefined" && "flowing" in document.documentElement.dataset);
   useLayoutEffect(() => {
     if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
   }, [hash]);
 
   return (
     // The awards page opens up its layers so its medals can stand in front of their blocks of colour.
-    <div className={page === "story" ? undefined : `relative ${page === "awards" ? "" : "z-10"} ${animate && !hash ? "page-enter" : ""}`}>
+    <div className={page === "story" ? undefined : `relative ${page === "awards" ? "" : "z-10"} ${animate && !hash && !flowing ? "page-enter" : ""}`}>
       <Outlet />
     </div>
   );

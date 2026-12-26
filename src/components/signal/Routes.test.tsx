@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
-import { awards, pages, projects, site, ui, work } from "@/data/content";
+import { awards, pages, projectModels, projects, site, ui, work } from "@/data/content";
 import ContentPage from "@/pages/ContentPage";
 import { sectionImports } from "@/pages/sections";
 import Cv from "@/pages/Cv";
@@ -62,15 +62,28 @@ describe("archive routes", () => {
     expect(document.title).toBe(`Research · ${site.name}`);
   });
 
-  it("restores a project filter from the URL and resets without replacing the page", async () => {
-    const { container } = visit("/projects?area=Hardware");
-    const filter = await screen.findByRole("group", { name: ui.projects });
-    const cards = () => container.querySelectorAll(".project-grid > li");
-    expect(cards()).toHaveLength(projects.filter((p) => p.area === "Hardware").length);
-    const main = screen.getByRole("main");
-    fireEvent.click(within(filter).getByRole("button", { name: /^All / }));
-    await waitFor(() => expect(cards()).toHaveLength(projects.length));
-    expect(screen.getByRole("main")).toBe(main);
+  it("names every project under the turntable, and turns it with the arrows", async () => {
+    vi.stubGlobal("localStorage", { getItem: () => "0", setItem: vi.fn() });
+    const { container } = visit("/projects");
+    const index = within(await screen.findByRole("navigation", { name: ui.allProjects }));
+    expect(index.getAllByRole("button")).toHaveLength(projects.length);
+    const front = () => container.querySelector(".drum-words h2")?.textContent;
+    expect(front()).toBe(projects[0].title);
+    fireEvent.click(screen.getByRole("button", { name: ui.previousProject }));
+    expect(front()).toBe(projects[projects.length - 1].title);
+    fireEvent.click(index.getByRole("button", { name: "GeoNDC Monitor" }));
+    expect(front()).toBe("GeoNDC Monitor");
+    expect(await screen.findByRole("dialog", { name: "GeoNDC Monitor" })).toBeVisible();
+  });
+
+  it("offers a working model next to the picture when a project has one", async () => {
+    visit("/projects?project=malnutrition-screening");
+    const details = within(await screen.findByRole("dialog"));
+    fireEvent.change(await details.findByRole("slider"), { target: { value: "11.2" } });
+    expect(details.getByText(projectModels["malnutrition-screening"].bands.severe)).toBeVisible();
+    fireEvent.click(details.getByRole("button", { name: ui.picture }));
+    expect(details.queryByRole("slider")).toBeNull();
+    expect(details.getByRole("img", { name: /arm tape/ })).toBeInTheDocument();
   });
 
   it("shows only a name and one line on a card, and everything in its details", async () => {
@@ -86,8 +99,8 @@ describe("archive routes", () => {
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
   });
 
-  it("opens the project named in the URL, even outside the chosen area, and steps with arrow keys", async () => {
-    visit("/projects?area=Software&project=3d-cure");
+  it("opens the project named in the URL and steps with arrow keys", async () => {
+    visit("/projects?project=3d-cure");
     fireEvent.keyDown(await screen.findByRole("dialog", { name: "3D CURE" }), { key: "ArrowRight" });
     expect(await screen.findByRole("dialog", { name: projects[2].title })).toBeVisible();
   });
@@ -102,27 +115,14 @@ describe("archive routes", () => {
     expect(turn.closest(".award-tile")).toHaveAttribute("data-turned");
   });
 
-  it("tells the story of the role picked from the index, and opens the one named in the URL", async () => {
+  it("opens the role named in the URL, then the one picked from the list", async () => {
     const { container } = visit("/work?role=mi2rl-ai-engineering-research-intern");
-    const story = () => container.querySelector(".career-story");
-    await waitFor(() => expect(story()).toHaveTextContent("Asan Medical Center"));
-    expect(container.querySelectorAll(".career-index button")).toHaveLength(work.length);
-    fireEvent.click(screen.getByRole("button", { name: "Developers Ethiopia" }));
-    expect(story()).toHaveTextContent("President & Lead Developer");
-  });
-
-  it("follows the time slider to a role that was under way then", async () => {
-    const { container } = visit("/work");
-    fireEvent.change(await screen.findByRole("slider", { name: ui.timeline }), { target: { value: "0" } });
-    expect(container.querySelector(".career-story")).toHaveTextContent("Aug 2023");
-    expect(screen.getByText("Aug 2023", { selector: ".career-month" })).toBeInTheDocument();
-  });
-
-  it("lists who I worked with at the chosen place", async () => {
-    const { container } = visit("/work");
-    fireEvent.click(await screen.findByRole("button", { name: /^Seoul/ }));
-    expect(container.querySelectorAll(".places-list > li")).toHaveLength(1);
-    fireEvent.click(within(container.querySelector<HTMLElement>(".places-list")!).getByRole("button", { name: /Asan/ }));
-    expect(container.querySelector(".career-story")).toHaveTextContent("MI2RL");
+    const story = () => container.querySelectorAll("[data-open] .career-story");
+    await waitFor(() => expect(story()).toHaveLength(1));
+    expect(story()[0]).toHaveTextContent("AI Engineering Research Intern");
+    expect(container.querySelectorAll(".career-row")).toHaveLength(work.length);
+    fireEvent.click(screen.getByRole("button", { name: /^Developers Ethiopia/ }));
+    expect(story()).toHaveLength(1);
+    expect(story()[0]).toHaveTextContent("President & Lead Developer");
   });
 });

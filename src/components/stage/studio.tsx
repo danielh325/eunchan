@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
+import type { VolumePass } from "./volumePass";
 
 /** Long lens: objects stay undistorted wherever their slot sits on the page. */
 export const FOV = 28;
@@ -12,7 +13,7 @@ export const palette = { bone: "#f4ecdf", coral: "#ff5c38", teal: "#2fd6bf", ink
 
 /** Frame-rate independent easing toward a target. */
 export const ease = (value: number, target: number, rate: number, dt: number) => value + (target - value) * (1 - Math.exp(-rate * dt));
-export const frameTime = (delta: number) => Math.min(delta, 0.05);
+export const frameTime = (delta: number) => Math.max(0, Math.min(delta, 0.05));
 
 /** Three softboxes in a dark room: a white key, a teal strip and a coral strip. */
 export function Studio() {
@@ -67,10 +68,18 @@ export function useAppear(rate = 3.2) {
   return value;
 }
 
+/** Scans that are traced into a picture of their own before the group is drawn. */
+function passesOf(group: THREE.Object3D) {
+  const passes: VolumePass[] = [];
+  group.traverse((node) => { if (node.userData.pass) passes.push(node.userData.pass as VolumePass); });
+  return passes;
+}
+
 /** Draw a hidden group into one pixel. Drivers only finish a shader on its first draw, not when it is compiled. */
 function drawOnce(gl: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.Camera, group: THREE.Object3D) {
   const before: [THREE.Object3D, boolean, boolean][] = [];
   group.traverse((node) => { before.push([node, node.visible, node.frustumCulled]); node.visible = true; node.frustumCulled = false; });
+  passesOf(group).forEach((pass) => pass.draw(gl, camera));
   gl.setScissor(0, 0, 1, 1);
   gl.setScissorTest(true);
   gl.render(scene, camera);
@@ -87,7 +96,7 @@ export function Warm({ children, show = true, onReady }: { children: ReactNode; 
   useEffect(() => {
     let alive = true;
     const done = () => { if (alive) { compiled.current = true; invalidate(); } };
-    if (group.current) gl.compileAsync(group.current, camera, scene).then(done, done);
+    if (group.current) Promise.all([gl.compileAsync(group.current, camera, scene), ...passesOf(group.current).map((pass) => pass.compile(gl, camera))]).then(done, done);
     return () => { alive = false; };
   }, [gl, camera, scene, invalidate]);
   // Inside the frame, so the normal render that follows repaints the whole canvas.

@@ -79,7 +79,7 @@ export default function ResearchSections() {
         <p className="mt-6 text-[15px] text-muted-foreground"><span className="capitalize text-foreground">{ui.presentations}</span> {presentations}</p>
       </section>
       {!lite && <aside className="split-stage">
-        <StageSlot view={view} className="aspect-square w-full" />
+        <StageSlot view={view} className="split-object" />
         <div className={`flex flex-wrap items-center gap-x-6 gap-y-3 ${view.kind === "volume" ? "" : "invisible"}`}>
           <label className="flex min-w-[11rem] flex-1 items-center gap-3 text-sm font-medium">{ui.slice}
             <input type="range" min={2} max={100} value={slice} onChange={(event) => setSlice(Number(event.target.value))} className="slider" />

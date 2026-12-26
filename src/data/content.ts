@@ -48,18 +48,18 @@ import logoWolframSummerAsset from "@/assets/logos/wolfram-summer-png.webp.asset
 import imgHandAsset from "@/assets/gallery/hand-prosthetic-jpeg.webp.asset.json";
 import imgFittingAsset from "@/assets/gallery/fitting-patient-jpeg.webp.asset.json";
 import imgVoronoiAsset from "@/assets/gallery/yellow-voronoi-brace-jpeg.webp.asset.json";
-import project3dcureAsset from "@/assets/project-3dcure-jpg.webp.asset.json";
-import projectWolframAsset from "@/assets/project-wolfram-png.webp.asset.json";
-import projectStanfordAsset from "@/assets/project-stanford-png.webp.asset.json";
-import projectSpringmassAsset from "@/assets/project-springmass-jpg.webp.asset.json";
-import projectEatawayAsset from "@/assets/project-eataway-jpg.webp.asset.json";
+import project3dcureAsset from "@/assets/thumb-3d-cure.webp.asset.json";
+import projectWolframAsset from "@/assets/thumb-hand.webp.asset.json";
+import projectStanfordAsset from "@/assets/thumb-birat.webp.asset.json";
+import projectSpringmassAsset from "@/assets/thumb-leg.webp.asset.json";
+import projectEatawayAsset from "@/assets/thumb-eataway.webp.asset.json";
 import profilePhotoAsset from "@/assets/profile-photo-jpeg.webp.asset.json";
 import paperTbLoraAsset from "@/assets/paper-tb-lora-page1-png.webp.asset.json";
 import paperKspaceAsset from "@/assets/paper-kspace-page1-png.webp.asset.json";
 import paperMixstyleAsset from "@/assets/paper-mixstyle-page1-png.webp.asset.json";
 import paperWolframHandAsset from "@/assets/paper-wolfram-hand-page1-png.webp.asset.json";
 import paperWolframFemAsset from "@/assets/paper-wolfram-fem-page1-png.webp.asset.json";
-import kairosScreensAsset from "@/assets/kairos-screens.webp.asset.json";
+import kairosScreensAsset from "@/assets/thumb-kairos.webp.asset.json";
 import logoDiana from "@/assets/logos/diana.webp.asset.json";
 import logoRsna from "@/assets/logos/rsna.webp.asset.json";
 import logoConrad from "@/assets/logos/conrad.webp.asset.json";
@@ -81,15 +81,15 @@ import logoIssea from "@/assets/logos/issea.webp.asset.json";
 import logoThinkNeuro from "@/assets/logos/thinkneuro.webp.asset.json";
 import logoIndigo from "@/assets/logos/indigo-research.webp.asset.json";
 import logoHealThePlanet from "@/assets/logos/heal-the-planet.webp.asset.json";
-import projectTbDetection from "@/assets/project-tb-detection.webp.asset.json";
-import projectTbHospitals from "@/assets/project-tb-hospitals.webp.asset.json";
-import projectRareDisease from "@/assets/project-rare-disease.webp.asset.json";
-import projectCatQubit from "@/assets/project-cat-qubit.webp.asset.json";
-import projectMalnutrition from "@/assets/project-malnutrition.webp.asset.json";
-import projectBasketball from "@/assets/project-basketball.webp.asset.json";
-import projectGeondc from "@/assets/project-geondc.webp.asset.json";
-import projectTeenResearch from "@/assets/project-teen-research.webp.asset.json";
-import projectEarlyWebsites from "@/assets/project-early-websites.webp.asset.json";
+import projectTbDetection from "@/assets/thumb-tb-detection.webp.asset.json";
+import projectTbHospitals from "@/assets/thumb-tb-hospitals.webp.asset.json";
+import projectRareDisease from "@/assets/thumb-rare-disease.webp.asset.json";
+import projectCatQubit from "@/assets/thumb-cat-qubit.webp.asset.json";
+import projectMalnutrition from "@/assets/thumb-malnutrition.webp.asset.json";
+import projectBasketball from "@/assets/thumb-basketball.webp.asset.json";
+import projectGeondc from "@/assets/thumb-geondc.webp.asset.json";
+import projectTeenResearch from "@/assets/thumb-teen-research.webp.asset.json";
+import projectEarlyWebsites from "@/assets/thumb-early-websites.webp.asset.json";
 
 const logo3dcure = logo3dcureAsset.url;
 const logoAhri = logoAhriAsset.url;
@@ -182,7 +182,7 @@ export const chapters: Chapter[] = [
     heading: "I 3D-print braces and prosthetics for patients who can’t afford them.",
     body: ["I founded 3D CURE in 2024. We work with hospitals to fit each device, and have served more than 150 patients, many of them war amputees and refugees, at about 60% lower cost."],
     metrics: [{ label: "patients served", value: "150+" }, { label: "cost reduction", value: "~60%" }, { label: "hospital agreements", value: "5" }],
-    links: [{ label: "Visit 3D CURE ↗", href: "https://3d-cure.vercel.app/" }],
+    links: [{ label: "Visit 3D CURE ↗", href: "https://3d-cure.us/" }],
     thumbs: [
       { src: imgVoronoi, alt: "Yellow 3D-printed Voronoi mesh hand brace" },
       { src: imgHand, alt: "Fitted 3D-printed prosthetic hand" },
@@ -247,18 +247,6 @@ export const experienceGroups: ExperienceGroup[] = [
     { org: "Developers Ethiopia", role: "President & Lead Developer", dates: "Aug 2023–May 2025", logo: logoDevelopersEthiopia, impact: "Refurbished and donated 40+ computers to under-resourced schools.", bullets: [], tags: [] },
   ] },
 ];
-/** Places named in the record, for the globe on the Work page. */
-export const workPlaces: { name: string; match: RegExp; lat: number; lon: number }[] = [
-  { name: "Addis Ababa", match: /Addis/, lat: 9.03, lon: 38.74 },
-  { name: "Durham", match: /Durham|Duke/, lat: 35.99, lon: -78.9 },
-  { name: "Seoul", match: /Seoul/, lat: 37.57, lon: 126.98 },
-  { name: "Boston", match: /Boston/, lat: 42.36, lon: -71.06 },
-  { name: "Prague", match: /Prague/, lat: 50.08, lon: 14.44 },
-  { name: "Dar es Salaam", match: /Dar es Salaam/, lat: -6.79, lon: 39.21 },
-];
-/** The place an entry states, or null when it was remote or names none. */
-export const placeOf = (...text: (string | undefined)[]) => workPlaces.find((place) => place.match.test(text.join(" ")))?.name ?? null;
-
 export const work: WorkItem[] = experienceGroups.flatMap((g) => g.items);
 
 export type EducationItem = { institution: string; degree: string; dates: string; detail?: string; activities?: string[]; logo: string };
@@ -337,20 +325,21 @@ export const projects: Project[] = [
     approach: "Learns pickup patterns and uses Thompson sampling to schedule family calls fairly across time zones.",
     result: "In simulation, 34–36% all-answer calls versus 29% for the typed schedule.",
     tags: ["Swift", "Supabase", "Thompson sampling"],
-    links: [{ label: "GitHub →", href: "https://github.com/Loph8/kairo" }],
+    links: [{ label: "Website ↗", href: "https://loph8.github.io/kairo/" }, { label: "GitHub →", href: "https://github.com/Loph8/kairo" }],
   },
   {
     title: "3D CURE", area: "Hardware", tag: "Social impact · Hardware", image: project3dcure,
+    imageAlt: "The 3D CURE website, with a red 3D-printed brace",
     line: "Low-cost 3D-printed prosthetics in Ethiopia.",
     problem: "Prosthetics are unaffordable for most amputees in Ethiopia.",
     approach: "Scan-to-print workflow for prosthetics and braces, partnered with hospitals for fitting.",
     result: "150+ patients fitted at ~60% lower cost; 5 hospital MOUs.",
     tags: ["Fusion 360", "3D printing", "Clinical partnerships"],
-    links: [{ label: "Website ↗", href: "https://3d-cure.vercel.app/" }, { label: "GitHub →", href: "https://github.com/danielh325/3D-CURE-website" }],
+    links: [{ label: "Website ↗", href: "https://3d-cure.us/" }, { label: "GitHub →", href: "https://github.com/danielh325/3D-CURE-website" }],
   },
   {
     title: "Prosthetic Hand Kinematics", area: "Hardware", tag: "Wolfram · Computational", image: projectWolfram,
-    imageAlt: "My wireframe model of the prosthetic hand, open and then closed into a grip",
+    imageAlt: "My mesh model of the prosthetic hand, open",
     line: "How a wrist-driven hand grips.",
     problem: "Wrist-driven prosthetic hands need predictable grasps.",
     approach: "Modeled wrist-driven kinematics, grasp maps and force-closure in Wolfram Language.",
@@ -360,6 +349,7 @@ export const projects: Project[] = [
   },
   {
     title: "BiRAT DICOM / PACS pipeline", area: "AI & imaging", tag: "Stanford SCI3 · Infra", image: projectStanford,
+    imageAlt: "The BiRAT desktop app, with study folders lined up to compress",
     line: "Compresses and backs up CT and PET scans.",
     problem: "Preclinical CT/PET studies produce large DICOM volumes that are slow to store and share.",
     approach: "Wrote DICOM compression software and PACS backup pipelines, plus CV-based CT/PET segmentation.",
@@ -369,7 +359,7 @@ export const projects: Project[] = [
   },
   {
     title: "Below-Knee Prosthetic: FEM + SLIP", area: "Hardware", tag: "Biomechanics", image: projectSpringmass,
-    imageAlt: "Our leg-prosthesis model: the mesh, its stress maps and the spring-legged running gait",
+    imageAlt: "Our Wolfram post on the leg prosthesis: the mesh, the spring-legged model and the stress maps",
     line: "Stress and gait model for a leg prosthesis.",
     problem: "A below-knee prosthesis must be strong enough for body weight yet compliant enough for natural gait.",
     approach: "FEM stress/strain under stance-phase load + a spring-loaded inverted pendulum (SLIP) model extended to a two-segment hip–knee system.",
@@ -379,13 +369,14 @@ export const projects: Project[] = [
   },
   {
     title: "EatAway", area: "Software", tag: "Startup · YES Fellowship", image: projectEataway,
+    imageAlt: "The EatAway home page, where you drop in a menu photo",
     line: "An AI-driven food platform.",
     summary: "Entrepreneur-in-residence, Yale Entrepreneurial Society Fellowship 2026 — building an AI-driven food platform.",
-    tags: ["TypeScript", "React", "Supabase", "Gemini vision"], links: [{ label: "GitHub →", href: "https://github.com/danielh325/eataway-nutriscan" }],
+    tags: ["TypeScript", "React", "Supabase", "Gemini vision"], links: [{ label: "Website ↗", href: "https://danielh325.github.io/eataway/" }, { label: "GitHub →", href: "https://github.com/danielh325/eataway-nutriscan" }],
   },
   {
     title: "TB detection with foundation models", area: "AI & imaging", tag: "MICCAI 2026 · TREAT-MMTB", image: projectTbDetection.url,
-    imageAlt: "Attention maps from three models over the same chest X-ray, warm where each one looked for tuberculosis",
+    imageAlt: "Two chest X-rays, the lungs cropped out, and heat maps of where the model looked for tuberculosis",
     line: "Finds tuberculosis on chest X-rays.",
     problem: "Tuberculosis screening models must find disease and cavities on chest X-rays from many hospitals.",
     approach: "LoRA-adapted RAD-DINO, CheXFound and EVA-X for detection, nnU-Net for cavity segmentation, run with Docker and SLURM.",
@@ -405,7 +396,7 @@ export const projects: Project[] = [
   },
   {
     title: "Rare disease diagnosis", area: "Data science", tag: "MVA Hackathon 2026", image: projectRareDisease.url,
-    imageAlt: "Illustration: a dividing cell with chromosomes lined up on the spindle that BUB1B helps control",
+    imageAlt: "The protein that BUB1B makes, in 3D, coloured by how sure the predicted shape is",
     line: "Found the gene behind a child’s rare disease.",
     problem: "Find the genetic cause of a child's rare disease and suggest treatments.",
     approach: "Variant analysis and Exomiser, then drug-repurposing candidates ranked with TxGNN knowledge graphs.",
@@ -415,41 +406,41 @@ export const projects: Project[] = [
   },
   {
     title: "Cat qubit simulation", area: "Data science", tag: "DuQuantum 2026 · Alice & Bob", image: projectCatQubit.url,
-    imageAlt: "Simulated Wigner functions: one state stretching and splitting into a cat state",
+    imageAlt: "Cat Qubit Lab: two orange hills for the two waves, with stripes between them",
     line: "How long a cat qubit holds before it flips.",
     problem: "Characterize dissipatively stabilized cat qubits.",
     approach: "Simulated bit- and phase-flip times, buffer readout and state preparation with dynamiqs.",
     result: "Backed by 400+ tests.",
     tags: ["Python", "dynamiqs", "Quantum"],
-    links: [{ label: "GitHub →", href: "https://github.com/danielh325/Alice-Bob-Challenge-BSE" }],
+    links: [{ label: "Website ↗", href: "https://danielh325.github.io/cat/" }, { label: "GitHub →", href: "https://github.com/danielh325/Alice-Bob-Challenge-BSE" }],
   },
   {
     title: "Malnutrition screening", area: "AI & imaging", tag: "Child health", image: projectMalnutrition.url,
-    imageAlt: "Illustration: a green, yellow and red arm-circumference tape used to screen children",
+    imageAlt: "NutriSAM: an arm tape reading 110 mm, on a red screen that says severe",
     line: "Screens children for severe malnutrition.",
     problem: "Screen children for severe acute malnutrition.",
     approach: "Tabular risk models (XGBoost, random forest, SVM) with class-imbalance handling, plus a ResNet-50 image classifier.",
     tags: ["Python", "XGBoost", "ResNet-50"],
-    links: [{ label: "GitHub →", href: "https://github.com/danielh325/SAM-Malnutrition" }],
+    links: [{ label: "Website ↗", href: "https://danielh325.github.io/nutrisam/" }, { label: "GitHub →", href: "https://github.com/danielh325/SAM-Malnutrition" }],
   },
   {
     title: "College basketball prediction", area: "Data science", tag: "UPenn data science", image: projectBasketball.url,
-    imageAlt: "Illustration: a basketball dropping through the net",
+    imageAlt: "Hoops: every college team’s rating over the season, with three top teams in white",
     line: "Predicts who wins college basketball games.",
     problem: "Predict college basketball game outcomes.",
     approach: "Custom Elo ratings, regression, a PyMC Bayesian model and an attention-LSTM.",
     result: "Evaluated with Brier score and log loss.",
     tags: ["Python", "PyMC", "LSTM"],
-    links: [{ label: "GitHub →", href: "https://github.com/danielh325/UPENN-Data-Science" }],
+    links: [{ label: "Website ↗", href: "https://danielh325.github.io/hoops/" }, { label: "GitHub →", href: "https://github.com/danielh325/UPENN-Data-Science" }],
   },
   {
     title: "GeoNDC Monitor", area: "Data science", tag: "Teens in AI challenge", image: projectGeondc.url,
-    imageAlt: "The GeoNDC Monitor map, with a climate score on each African country",
+    imageAlt: "The GeoNDC Monitor map of greenhouse gas emissions, next to a table of countries",
     line: "Climate dashboard for 54 African countries.",
     problem: "Track air quality across Africa.",
     approach: "Climate dashboard for 54 African countries built with Leaflet and Chart.js, with LightGBM NO₂ anomaly detection.",
     tags: ["JavaScript", "Leaflet", "LightGBM"],
-    links: [{ label: "GitHub →", href: "https://github.com/danielh325/Teens-in-AI-challenge" }],
+    links: [{ label: "Website ↗", href: "https://danielh325.github.io/geondc/" }, { label: "GitHub →", href: "https://github.com/danielh325/Teens-in-AI-challenge" }],
   },
   {
     title: "Teen Research Association", area: "Software", tag: "Web platform", image: projectTeenResearch.url,
@@ -458,7 +449,7 @@ export const projects: Project[] = [
     problem: "Students need a place to find research opportunities and publish.",
     approach: "Opportunities board, a Supabase-backed student journal and a conference hub.",
     tags: ["TypeScript", "React", "Supabase", "Tailwind"],
-    links: [{ label: "GitHub →", href: "https://github.com/danielh325/teenresearchassociation" }],
+    links: [{ label: "Website ↗", href: "https://danielh325.github.io/tra/" }, { label: "GitHub →", href: "https://github.com/danielh325/teenresearchassociation" }],
   },
   {
     title: "Early websites", area: "Software", tag: "HTML & CSS · 2022–2023", image: projectEarlyWebsites.url,
@@ -466,7 +457,7 @@ export const projects: Project[] = [
     line: "My first two sites, in plain HTML and CSS.",
     summary: "My first websites: a personal homepage (2022) and a multi-page school site (2023), written in plain HTML and CSS.",
     tags: ["HTML", "CSS"],
-    links: [{ label: "Homepage →", href: "https://github.com/danielh325/danielh325.github.io" }, { label: "School site →", href: "https://github.com/danielh325/IST-website" }],
+    links: [{ label: "Website ↗", href: "https://danielh325.github.io/ist/" }, { label: "Homepage →", href: "https://github.com/danielh325/danielh325.github.io" }, { label: "School site →", href: "https://github.com/danielh325/IST-website" }],
   },
 ];
 
@@ -588,18 +579,45 @@ export const pages: { id: PageId; path: string; title: string; intro: string; pr
 export const workSubnav = [
   { href: "#experience", label: "Experience" },
   { href: "#education", label: "Education" },
-  { href: "#places", label: "Places" },
   { href: "#skills", label: "Toolkit" },
 ];
 export const awardsSubnav = [{ href: "#honors", label: "Honors" }, { href: "#certifications", label: "Certifications" }];
 /** URL-safe id for list selections. */
 export const slug = (text: string) => text.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
+/** Small working models shown with some projects, by slug. They explain the idea; they are not the project's own code. */
+export const projectModels = {
+  kairos: {
+    hint: "Tap the times your family is free, then place calls. The model isn’t told. It learns from who picks up.",
+    times: ["8 am", "11 am", "2 pm", "5 pm", "8 pm", "11 pm"], free: "Times the family is free", run: "Place 10 calls", result: "picked up",
+  },
+  "prosthetic-hand-kinematics": { hint: "Bend the wrist. A string over the back of the hand pulls the fingers closed, with no motor.", wrist: "Wrist" },
+  "below-knee-prosthetic-fem-slip": {
+    hint: "Change how springy the leg is. The step is solved again each time, for a 70 kg runner with a 1 m leg.",
+    stiffness: "Leg stiffness", squash: "Leg shortens", ground: "On the ground", load: "Push, in body weights",
+  },
+  "cat-qubit-simulation": {
+    hint: "Add photons and the two halves move apart, so bit flips get rarer. The stripes hold the phase, and they fade faster.",
+    photons: "Photons", time: "Time", phase: "Phase has flipped", bit: "Bit-flip rate",
+  },
+  "malnutrition-screening": {
+    hint: "Tighten the tape around the arm. WHO cut-offs for ages 6 to 59 months.",
+    arm: "Upper arm", bands: { severe: "Severe acute malnutrition", moderate: "Moderate acute malnutrition", none: "Above both cut-offs" },
+  },
+  "college-basketball-prediction": {
+    hint: "Elo ratings set the odds. After each game the loser’s points go to the winner, and an upset moves more.",
+    teams: ["Team A", "Team B"], gap: "Rating gap", play: "Play a game",
+  },
+} as const;
+export type ModelId = keyof typeof projectModels;
+export const modelOf = (project: Project): ModelId | null => { const id = slug(project.title); return id in projectModels ? id as ModelId : null; };
+
 export const ui = {
   handClose: "Close the hand", handOpen: "Open the hand", handHint: "Drag to turn it.",
-  search: "Search the site", details: "Details", places: "Places", everywhere: "All places",
-  globeHint: "Pick a place, or drag the globe.", careerHint: "Click a strip, or drag to spin.", timeline: "Drag through time", now: "Now",
-  previousRole: "Previous role", nextRole: "Next role",
+  search: "Search the site", details: "Details", moreHonors: "More honors",
+  careerHint: "Each strip is a role, from 2023 up to now. Drag to spin.",
+  tryIt: "Try it", picture: "Picture", startOver: "Start over", modelNote: "A small model of the idea, made for this page.",
+  allProjects: "All projects", drumHint: "Drag to spin. Click the one in front to open it.",
   exhibitHint: "Drag to turn it. Click to close the hand.", helixHint: "Drag to turn it.", wordsHint: "Drag the words, or pick a group.",
   slice: "Slice", window: "Window", windows: { lung: "Lung", soft: "Soft tissue", bone: "Bone" },
   volumeHint: "A public, de-identified research CT. Drag to turn it.",

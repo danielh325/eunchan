@@ -1,9 +1,18 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
+import { carried } from "./pageLock";
 import { WORLD_H, ease, frameTime, palette } from "./studio";
 
 const COUNT = 420;
+
+/** Moves the specks with the page the canvas is attached to, and brings them round again at the other edge. */
+function followPage(shader: THREE.WebGLProgramParametersWithUniforms) {
+  shader.uniforms.uCarried = carried;
+  shader.vertexShader = shader.vertexShader
+    .replace("#include <common>", "#include <common>\nuniform float uCarried;")
+    .replace("#include <project_vertex>", "#include <project_vertex>\ngl_Position.y = (mod(gl_Position.y / gl_Position.w + uCarried + 1.1, 2.2) - 1.1) * gl_Position.w;");
+}
 
 /** Sparse floating specks that survive navigation; changing page stirs them. */
 export default function Dust({ stir, motion }: { stir: string; motion: boolean }) {
@@ -30,5 +39,5 @@ export default function Dust({ stir, motion }: { stir: string; motion: boolean }
     speed.current = ease(speed.current, 0.012, 2.2, dt);
     points.current.rotation.y += speed.current * dt;
   });
-  return <points ref={points} geometry={geometry} position={[0, 0, -2]}><pointsMaterial size={0.035} vertexColors transparent depthWrite={false} blending={THREE.AdditiveBlending} /></points>;
+  return <points ref={points} geometry={geometry} position={[0, 0, -2]}><pointsMaterial onBeforeCompile={followPage} size={0.035} vertexColors transparent depthWrite={false} blending={THREE.AdditiveBlending} /></points>;
 }

@@ -6,6 +6,10 @@ export const sectionImports = {
   gallery: () => import("@/components/GallerySection"),
 };
 
+type SectionId = keyof typeof sectionImports;
+export const isSection = (id: string): id is SectionId => id in sectionImports;
+export const loadPage = (id: SectionId) => Promise.all([import("./ContentPage"), sectionImports[id]()]);
+
 /** Fetch the other pages' code (a few KB each) so navigation is instant. */
 export function preloadPages() {
   if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return;

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { work } from "./content";
-import { monthAt, roleAt, roles, span, years } from "./timeline";
+import { roles, span, years } from "./timeline";
 
 const today = new Date(2026, 11, 25);
 
@@ -19,14 +19,8 @@ describe("experience timeline", () => {
     expect(roles[0].from).toBe(0);
     expect(roles.every((role) => role.current === (role.to === 1))).toBe(true);
   });
-  it("names the month at a height, and marks each new year", () => {
-    expect(monthAt(0)).toBe("Aug 2023");
-    expect(years.map(({ at }) => monthAt(at))).toEqual(years.map(({ year }) => `Jan ${year}`));
-  });
-  it("keeps the chosen role while it lasts, then moves to one under way", () => {
-    const summer = roles.find((role) => role.item.dates === "Jun–Jul 2025")!;
-    expect(roleAt((summer.from + summer.to) / 2, summer)).toBe(summer);
-    expect(roleAt(1, summer).current).toBe(true);
-    expect(roleAt(0, summer).from).toBe(0);
+  it("marks each new year in order, between the first role and today", () => {
+    expect(years.map(({ year }) => year)).toEqual([2024, 2025, 2026]);
+    expect(years.every(({ at }, i) => at > (years[i - 1]?.at ?? 0) && at < 1)).toBe(true);
   });
 });

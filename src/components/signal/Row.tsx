@@ -13,7 +13,7 @@ export default function Row({ id, open, onToggle, lead, title, sub, note, end, d
     {lead}
     <span className="row-main"><span className="row-title">{title}</span>{sub && <span className="row-sub">{sub}</span>}</span>
     {note && <span className="row-note">{note}</span>}
-    {end && <span className="row-end">{end}</span>}
+    {end && <span className="row-end meta">{end}</span>}
   </>;
   if (!children) return <li className="row" data-dim={dim || undefined}><h3 className="row-head">{line}</h3></li>;
   return (

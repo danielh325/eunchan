@@ -62,7 +62,7 @@ export default function GallerySection() {
           <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-4">
             <div aria-live="polite">
               <DialogTitle className="leading-snug">{current.caption}</DialogTitle>
-              <p className="mt-1 font-mono text-xs text-muted-foreground">{current.category} · {(open ?? 0) + 1}/{shown.length}</p>
+              <p className="mt-1 meta">{current.category} · {(open ?? 0) + 1}/{shown.length}</p>
             </div>
             {shown.length > 1 && <div className="flex shrink-0 gap-2">
               <Button type="button" size="icon" variant="outline" aria-label={ui.previousPhoto} onClick={() => move(-1)}><ChevronLeft aria-hidden /></Button>

@@ -3,12 +3,14 @@ import { Link } from "react-router-dom";
 import AssetImage from "@/components/AssetImage";
 import { aboutAside, aboutWork, pages, site, ui } from "@/data/content";
 import ContactEnding from "./ContactEnding";
+import { useFlow } from "./useFlow";
 
 export default function HomeClosing() {
+  const flow = useFlow();
   return (
     <div id="closing" className="closing">
-      <div className="wrap grid gap-12 py-16 min-[1024px]:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] min-[1024px]:gap-20 md:py-20">
-        <section aria-labelledby="about-title">
+      <div className="closing-grid wrap grid gap-x-[--gutter] gap-y-14 py-[--section]">
+        <section aria-labelledby="about-title" className="min-[1024px]:pr-14">
           <h2 id="about-title" className="section-title">{ui.about}</h2>
           <div className="mt-6 flex items-start gap-6">
             <AssetImage src={site.profilePhoto} alt={site.name} sizes="144px" className="aspect-[4/5] w-28 shrink-0 rounded-xl object-cover object-top md:w-36" />
@@ -18,7 +20,7 @@ export default function HomeClosing() {
         <section aria-labelledby="explore-title">
           <h2 id="explore-title" className="section-title">{ui.exploreTitle}</h2>
           <ul className="mt-4">{pages.filter((page) => page.id !== "story").map((page) => (
-            <li key={page.id}><Link to={page.path} className="directory-link"><span className="directory-title">{page.title}</span><span className="text-[15px] text-muted-foreground">{page.preview}</span><ArrowUpRight size={20} aria-hidden /></Link></li>
+            <li key={page.id}><Link to={page.path} onClick={(event) => flow(event, page.path)} className="directory-link"><span data-flow className="directory-title w-fit">{page.title}</span><span className="text-[15px] text-muted-foreground">{page.preview}</span><ArrowUpRight size={20} aria-hidden /></Link></li>
           ))}</ul>
         </section>
       </div>

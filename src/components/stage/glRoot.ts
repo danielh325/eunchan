@@ -1,4 +1,4 @@
-import { createRoot, extend } from "@react-three/fiber";
+import { addAfterEffect, addEffect, advance, createRoot, extend, invalidate } from "@react-three/fiber";
 import * as THREE from "three";
 
 // Only the classes our JSX names. r3f's <Canvas> registers all of three, which defeats tree-shaking.
@@ -7,4 +7,4 @@ extend({
   BoxGeometry: THREE.BoxGeometry, SphereGeometry: THREE.SphereGeometry,
   MeshPhysicalMaterial: THREE.MeshPhysicalMaterial, PointsMaterial: THREE.PointsMaterial, ShaderMaterial: THREE.ShaderMaterial, SpriteMaterial: THREE.SpriteMaterial,
 });
-export { createRoot };
+export { addAfterEffect, addEffect, advance, createRoot, invalidate };

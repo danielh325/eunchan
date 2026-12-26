@@ -20,7 +20,7 @@ export default function StageSlot({ view, className = "", fallback }: Props) {
     const el = ref.current;
     if (!el) return;
     // The story's slot is fixed to the screen, so its section decides whether it can be seen.
-    const watched = new IntersectionObserver((seen) => setOnScreen(el, seen[seen.length - 1].isIntersecting));
+    const watched = new IntersectionObserver((seen) => setOnScreen(el, seen[seen.length - 1].isIntersecting), { rootMargin: "120px 0px" });
     watched.observe(el.closest("#story") ?? el);
     return () => { watched.disconnect(); clearStage(el); setHeld(el, false); if (pointer.over === el) pointer.over = null; };
   }, [lite]);

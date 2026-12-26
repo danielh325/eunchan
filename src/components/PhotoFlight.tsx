@@ -30,7 +30,7 @@ export default function PhotoFlight({ photos, onOpen }: { photos: Photo[]; onOpe
           <button type="button" className="flight-open" onClick={(event) => onOpen(photos.indexOf(current), event.currentTarget)}>
             <span className="flight-title">{current.caption}</span><Maximize2 aria-hidden size={18} />
           </button>
-          <p className="font-mono text-xs text-muted-foreground">{current.category} · {photos.indexOf(current) + 1}/{photos.length}</p>
+          <p className="meta">{current.category} · {photos.indexOf(current) + 1}/{photos.length}</p>
         </div>
         <div role="group" aria-label={ui.photos} className="flight-marks">{photos.map((photo, index) => (
           <button key={photo.src} type="button" title={photo.caption} aria-label={photo.caption} aria-current={photo === current || undefined} onClick={() => flyTo(index)} />

@@ -31,16 +31,3 @@ export const roles: Role[] = spans
 
 /** Each new year since the first role started. */
 export const years = Array.from({ length: Math.floor(last / 12) - Math.floor(first / 12) }, (_, i) => Math.floor(first / 12) + 1 + i).map((year) => ({ year, at: height(year * 12) }));
-
-/** The month at a height, such as "Jun 2025". */
-export function monthAt(at: number) {
-  const month = Math.min(Math.ceil(last) - 1, Math.floor(first + at ** (1 / STRETCH) * (last - first) + 1e-6));
-  return `${MONTHS[month % 12]} ${Math.floor(month / 12)}`;
-}
-
-const underWay = (role: Role, at: number) => role.from <= at && role.to >= at;
-/** The role to show when time is dragged to `at`: the chosen one while it lasts, otherwise the newest under way. */
-export function roleAt(at: number, chosen: Role): Role {
-  if (underWay(chosen, at)) return chosen;
-  return roles.filter((role) => underWay(role, at)).pop() ?? roles.filter((role) => role.from <= at).pop() ?? roles[0];
-}

@@ -60,6 +60,7 @@ void main() {
   vAlpha *= 1.0 - uBehind * smoothstep(-0.5, 0.0, mv.z + ${CAMERA_Z.toFixed(3)}); // keeps the front of the hand clean
   gl_Position = projectionMatrix * mv;
   gl_PointSize = uSize * uPixelRatio * (0.25 + 0.75 * sqrt(luminance)) * (0.8 + 0.2 * fract(aSeed * 7.31)) / -mv.z;
+  if (vAlpha < 0.004) gl_Position = vec4(2.0, 2.0, 2.0, 1.0); // nothing to see, so nothing to fill in
 }`;
 const fragment = /* glsl */ `
 varying vec3 vColor; varying float vAlpha;

@@ -12,7 +12,7 @@ function painted(width: number, height: number, paint: (g: CanvasRenderingContex
   if (g) paint(g);
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
-  texture.anisotropy = 8;
+  texture.anisotropy = 16;
   return texture;
 }
 
@@ -43,19 +43,21 @@ export function loadSeal(src: string, ready: (texture: THREE.Texture) => void) {
   image.src = src;
 }
 
+/** Unpacked away from the page's own thread, so a picture arriving never interrupts a scroll. */
+const unpacked = async (src: string) => createImageBitmap(await (await fetch(src)).blob());
+
 /** Load a photo and hand it over when ready. A missing file leaves the plain face. */
 export function loadPhoto(src: string, aspect: number, width: number, ready: (texture: THREE.Texture) => void) {
-  const image = new Image();
+  const webp = smallSource(src), sizes = avifSizes(src);
+  const avif = (sizes.find(([, size]) => size >= width) ?? sizes[sizes.length - 1])?.[0];
   // Painted onto a solid card first: some photos are cut-outs with transparent edges.
-  image.onload = () => {
-    const texture = painted(image.naturalWidth, image.naturalHeight, (g) => {
-      g.fillStyle = "#0d2529"; g.fillRect(0, 0, image.naturalWidth, image.naturalHeight); g.drawImage(image, 0, 0);
+  const paint = (photo: ImageBitmap) => {
+    const texture = painted(photo.width, photo.height, (g) => {
+      g.fillStyle = "#0d2529"; g.fillRect(0, 0, photo.width, photo.height); g.drawImage(photo, 0, 0);
     });
+    photo.close();
     cover(texture, aspect);
     ready(texture);
   };
-  const webp = smallSource(src), sizes = avifSizes(src);
-  const avif = (sizes.find(([, size]) => size >= width) ?? sizes[sizes.length - 1])?.[0];
-  if (avif) image.onerror = () => { image.onerror = null; image.src = webp; };
-  image.src = avif ?? webp;
+  unpacked(avif ?? webp).catch(() => unpacked(webp)).then(paint, () => undefined);
 }
