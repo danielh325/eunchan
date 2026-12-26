@@ -4,21 +4,18 @@
 
 **An interactive 3D story about medical-imaging AI and 3D-printed prosthetics**
 
-<img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white">
-<img alt="React" src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=white">
-<img alt="Vite" src="https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white">
-<img alt="Three.js" src="https://img.shields.io/badge/Three.js-000000?style=flat-square&logo=threedotjs&logoColor=white">
-<img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white">
+[Eunchan Hwang](https://eunchan.dev)
 
-[Live site](https://eunchan.dev/) · [Résumé](https://eunchan.dev/Eunchan_Hwang_Resume_CV.pdf)
+<a href="https://eunchan.dev/"><img alt="Live site: eunchan.dev" src="https://img.shields.io/badge/Live%20site-eunchan.dev-0B4F8A?style=flat-square"></a>
+<a href="https://eunchan.dev/Eunchan_Hwang_Resume_CV.pdf"><img alt="Résumé: PDF" src="https://img.shields.io/badge/R%C3%A9sum%C3%A9-PDF-555555?style=flat-square"></a>
 
 <img src="docs/home.webp" alt="Home page: the name Eunchan Hwang beside a 3D-printed prosthetic hand" width="100%">
 
 </div>
 
-## Overview
+**In short:** my portfolio. The home page is a scroll story in which one particle cloud becomes a prosthetic hand, a globe, a mouse scan, a chest X-ray, a DNA helix and a CT.
 
-My portfolio. The home page is a scroll story in which one particle cloud becomes a prosthetic hand, a globe, a mouse scan, a chest X-ray, a DNA helix and a CT.
+**Built with** TypeScript · React · Vite · Tailwind CSS · Three.js (React Three Fiber) · Bun
 
 ## Highlights
 
@@ -26,9 +23,9 @@ My portfolio. The home page is a scroll story in which one particle cloud become
 - **Lite mode** replaces the 3D with still illustrations.
 - **Self-contained:** everything needed to build and host it lives in this repo.
 
-## Tech stack
+## How it works
 
-TypeScript · React · Vite · Tailwind CSS · shadcn/ui · Three.js (React Three Fiber) · Bun
+One shared WebGL canvas draws every 3D scene. Text, links and projects live in a single file, `src/data/content.ts`. Every push to `main` tests, builds and publishes the site to GitHub Pages, with each page's text already in the HTML.
 
 ## Getting started
 
@@ -41,38 +38,39 @@ bun run build      # output in dist/
 
 Dependencies are locked in `bun.lock`, so use [Bun](https://bun.sh) (`package-lock.json` is stale).
 
-## Project structure
+<details>
+<summary><b>Deployment and images</b></summary>
 
-- `src/data/content.ts` — all text, links, awards, publications and projects
-- `src/components/signal/` — page sections, story text, navigation, footer
-- `src/components/stage/` — the 3D: one shared WebGL canvas and everything drawn in it
-- `public/scans/` — scan data for the 3D, made by `scripts/bake-scans.py`
-- `src/assets/**/*.asset.json` — pointers to images; the image files are in `public/__l5e/assets-v1/`
-- `public/` — résumé PDF, favicon, social preview image
+<br>
 
-## Deployment
+The workflow is `.github/workflows/deploy.yml`. `bun run build:pages` also writes the finished HTML of every page, so text shows before the JavaScript arrives.
 
-Every push to `main` runs `.github/workflows/deploy.yml`, which tests, builds and publishes to GitHub Pages.
-
-- `BASE_PATH` — sub-path the site is served from (set automatically by the workflow; `/` by default)
-- `VITE_SITE_URL` — public URL used for canonical and social tags (default in `.env`)
+- `BASE_PATH`: sub-path the site is served from (set by the workflow; `/` by default)
+- `VITE_SITE_URL`: public URL used for canonical and social tags (default in `.env`)
 
 With a custom domain, GitHub Pages serves from `/` and both values adjust on their own.
 
-`bun run build:pages` also writes the finished HTML of every page, so text shows before the JavaScript arrives.
+To add images, store new WebP files in `public/__l5e/assets-v1/` and add their pointers under `src/assets/`. Run `python3 scripts/optimize-images.py` to make the AVIF sizes, and `bun run sync-assets` to check the local files against the pointers. Set `ASSET_HOST` to an asset origin when restoring missing files from an existing mirror.
 
-## Images
+</details>
 
-Store new WebP files in `public/__l5e/assets-v1/` and add their pointers under `src/assets/`.
-Run `python3 scripts/optimize-images.py` to make the AVIF sizes, and `bun run sync-assets` to verify the local files against the pointers.
-Set `ASSET_HOST` to an asset origin when restoring missing files from an existing mirror.
+## Project structure
+
+```
+src/data/content.ts      all text, links, awards, publications and projects
+src/components/signal/   page sections, story text, navigation, footer
+src/components/stage/    the 3D scenes
+public/scans/            scan data for the 3D, made by scripts/bake-scans.py
+src/assets/              pointers to images in public/__l5e/assets-v1/
+```
 
 ---
 
 <div align="center">
 
-**Eunchan (Daniel) Hwang** · BME + CS at Duke
+Questions or bugs? [Open an issue](https://github.com/danielh325/eunchan/issues). If this helped you, a star helps others find it.
 
-[Portfolio](https://eunchan.dev/) · [GitHub](https://github.com/danielh325) · [LinkedIn](https://www.linkedin.com/in/eunchan-hwang) · [Google Scholar](https://scholar.google.com/citations?user=YrZVmdQAAAAJ) · [Email](mailto:eunchan.hwang@duke.edu)
+**[Eunchan Hwang](https://eunchan.dev)** · BME + CS at Duke<br>
+[GitHub](https://github.com/danielh325) · [LinkedIn](https://www.linkedin.com/in/eunchan-hwang) · [Google Scholar](https://scholar.google.com/citations?user=YrZVmdQAAAAJ) · [Email](mailto:eunchan.hwang@duke.edu)
 
 </div>
