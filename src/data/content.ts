@@ -281,8 +281,8 @@ export const publications: Publication[] = [
   },
   {
     key: "hwang2025mixstyle", authors: ["Hwang, E."], year: 2025, status: "published", bibType: "inproceedings",
-    title: "Domain Generalization of Tuberculosis Detection in Chest X-Rays through MixStyle and Multi-Level Augmentation",
-    venue: "MDPI Diagnostics Sci-Forum / SSRN", results: [{ label: "Shenzhen accuracy", value: "66% to 89%" }], image: paperMixstyle,
+    title: "Domain Generalization of Tuberculosis Detection in Chest X-Rays through MixStyle and Multi-Layer Augmentation",
+    venue: "MDPI Diagnostics Sci-Forum / SSRN", results: [{ label: "Pakistan accuracy", value: "71% to 78%" }], image: paperMixstyle,
     note: "IRIS CS Research Fellowship, mentored by Prof. Eric Sakk (Cornell)", citedBy: 3,
     links: [
       { label: "Paper", href: "https://sciforum.net/paper/33925" },
@@ -386,12 +386,12 @@ export const projects: Project[] = [
   },
   {
     title: "TB screening across hospitals", area: "AI & imaging", tag: "Domain generalization", image: projectTbHospitals.url,
-    imageAlt: "ChestRead: a chest X-ray with a TB score of 94 and a yellow outline on the lung",
+    imageAlt: "ChestRead: a chest X-ray with a TB score of 98 and yellow outlines on both lungs",
     line: "Keeps TB screening accurate at a new hospital",
     problem: "A chest X-ray model trained at one hospital gets worse at another.",
-    approach: "I trained a DenseNet-121 with MixStyle and multi-level augmentation.",
-    result: "Accuracy on the external Shenzhen set went from 66% to 89%.",
-    tags: ["TensorFlow", "DenseNet", "MixStyle"],
+    approach: "My paper trained a DenseNet-121 with MixStyle. For the live page I tuned RAD-DINO, a large chest X-ray model, on spots that doctors had marked as TB.",
+    result: "On 327 Shenzhen X-rays it never trained on, the new model gets an AUC of 0.977, up from 0.706 for the first one on the page. Across Shenzhen, Montgomery and Delhi it finds 92 of 100 people with TB and clears 84 of 100 without.",
+    tags: ["PyTorch", "RAD-DINO", "DenseNet", "MixStyle"],
     links: [{ label: "Website", href: "https://danielh325.github.io/tb/" }, { label: "GitHub", href: "https://github.com/danielh325/TB-CNN-model" }],
   },
   {
