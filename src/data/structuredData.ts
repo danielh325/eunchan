@@ -12,7 +12,7 @@ const person = {
   givenName: "Eunchan", familyName: "Hwang", url: `${site.url}/`, image: absolute(site.profilePhoto), email: `mailto:${site.email}`,
   jobTitle: "Medical Imaging AI Researcher", description: `${site.positioning} ${site.credentials}.`,
   affiliation: { "@type": "CollegeOrUniversity", name: "Duke University", url: "https://duke.edu/" },
-  sameAs: [...outside(socialLinks), "https://ousf.duke.edu/profile/eunchan-hwang/", "https://openreview.net/profile?id=~Eunchan_Hwang1", "https://youngplanetleaders.org/leaders/Eunchan-Hwang"],
+  sameAs: [...outside(socialLinks), "https://ousf.duke.edu/profile/eunchan-hwang/", "https://openreview.net/profile?id=~Eunchan_Hwang1", "https://orcid.org/0009-0001-1444-4169", "https://youngplanetleaders.org/leaders/Eunchan-Hwang"],
   knowsAbout: ["Medical imaging", "Machine learning", "Computer vision", "Tuberculosis screening", "Biomedical engineering", "3D printing", "Prosthetics"],
 };
 const website = { "@type": "WebSite", "@id": `${site.url}/#website`, url: `${site.url}/`, name: site.name, alternateName: new URL(site.url).host, inLanguage: "en", publisher: creator };
