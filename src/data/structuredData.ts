@@ -8,7 +8,7 @@ const isPart = { "@id": `${site.url}/#website` };
 const creator = { "@id": PERSON };
 
 const person = {
-  "@type": "Person", "@id": PERSON, name: site.name, alternateName: ["Eunchan (Daniel) Hwang", "Hwang Eunchan"],
+  "@type": "Person", "@id": PERSON, name: site.name, alternateName: [site.fullName, "Daniel Hwang", "Hwang Eunchan", site.koreanName],
   givenName: "Eunchan", familyName: "Hwang", url: `${site.url}/`, image: absolute(site.profilePhoto), email: `mailto:${site.email}`,
   jobTitle: "Medical Imaging AI Researcher", description: `${site.positioning} ${site.credentials}.`,
   affiliation: { "@type": "CollegeOrUniversity", name: "Duke University", url: "https://duke.edu/" },

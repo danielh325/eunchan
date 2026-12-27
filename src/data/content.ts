@@ -153,6 +153,8 @@ export type Project = {
 
 export const site = {
   name: "Eunchan Hwang",
+  fullName: "Eunchan (Daniel) Hwang",
+  koreanName: "황은찬",
   positioning: "I 3D-print braces and prosthetics, and build AI for medical scans.",
   credentials: "Biomedical engineering and computer science at Duke, Karsh International Scholar",
   email: "eunchan.hwang@duke.edu",
@@ -654,7 +656,7 @@ export const ui = {
   projectImage: "project image", previousPhoto: "Previous photo", nextPhoto: "Next photo", previousProject: "Previous project", nextProject: "Next project", close: "Close",
   storyChapters: "Story chapters", chapter: "Chapter", skipContent: "Skip to content",
   firstPage: "First page of", viewFirstPage: "View first page of",
-  contact: "Contact", contactTitle: "Let's talk", contactLead: "Email me about research, or about anything you saw here.", googleScholar: "Google Scholar", modeOn: "on", modeOff: "off", copyright: "© 2026 Eunchan Hwang",
+  contact: "Contact", contactTitle: "Let's talk", contactLead: "Email me about research, or about anything you saw here.", googleScholar: "Google Scholar", modeOn: "on", modeOff: "off", copyright: `© 2026 ${site.fullName}`,
 };
 
 export const galleryCategories = ["All", "3D CURE", "Research", "Outreach", "Design", "Music", "Robotics", "Personal"] as const;

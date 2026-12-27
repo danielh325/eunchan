@@ -7,6 +7,7 @@ const Cv = () => (
   <main id="main-content" tabIndex={-1} className="cv-page mx-auto max-w-4xl px-6 pb-16 pt-28 text-base leading-relaxed">
     <div className="cv-tools mb-6 flex flex-wrap items-center justify-between gap-4 print:hidden"><Link to="/" className="text-signal hover:underline">{ui.interactive}</Link><Button variant="outline" onClick={() => window.print()}>{ui.print}</Button></div>
     <h1 className="text-4xl">{site.name}</h1>
+    <p className="mt-2 text-muted-foreground">{site.fullName}, <span lang="ko">{site.koreanName}</span></p>
     <p className="mt-3">{site.positioning}</p><p className="mt-2 text-muted-foreground">{site.credentials}</p>
     <div className="mt-4 flex flex-wrap gap-4">{socialLinks.map((s) => <a key={s.href} href={s.href} className="text-signal underline">{s.icon === "email" ? site.email : s.label}</a>)}<a href={site.resume} className="text-signal underline">{ui.resumePdf}</a></div>
     <h2 className="mt-12 border-b border-border pb-3 text-3xl">{ui.education}</h2>

@@ -10,7 +10,7 @@ describe("facts for search engines", () => {
     for (const path of [...pages.map((page) => page.path), "/cv", ...projects.map(projectPath)]) {
       const [person, ...others] = ofType(path, "Person");
       expect(others).toHaveLength(0);
-      expect(person).toMatchObject({ name: site.name, sameAs: expect.arrayContaining([site.github, site.linkedin, site.scholar]) });
+      expect(person).toMatchObject({ name: site.name, alternateName: expect.arrayContaining([site.fullName, site.koreanName]), sameAs: expect.arrayContaining([site.github, site.linkedin, site.scholar]) });
       expect(JSON.stringify(graph(path))).not.toContain("undefined");
     }
   });

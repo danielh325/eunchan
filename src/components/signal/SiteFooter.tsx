@@ -50,7 +50,7 @@ export default function SiteFooter({ next }: SiteFooterProps) {
             <Link to="/cv" className={small}>{ui.textVersionLink}</Link>
             <button type="button" className={small} onClick={toggle} aria-pressed={lite}>{ui.liteMode}: {lite ? ui.modeOn : ui.modeOff}</button>
           </div>
-          <p className="text-xs text-muted-foreground">{ui.copyright}</p>
+          <p className="text-xs text-muted-foreground">{ui.copyright}, <span lang="ko">{site.koreanName}</span></p>
         </div>
       </div>
     </footer>

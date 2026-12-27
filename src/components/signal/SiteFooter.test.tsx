@@ -31,6 +31,7 @@ describe("shared footer actions", () => {
     expect(screen.getByRole("link", { name: "LinkedIn" })).toHaveAttribute("href", site.linkedin);
     expect(screen.getByRole("link", { name: "Google Scholar" })).toHaveAttribute("href", site.scholar);
     expect(screen.getByRole("link", { name: "Résumé PDF" })).toHaveAttribute("href", site.resume);
+    expect(screen.getByText(site.koreanName)).toHaveAttribute("lang", "ko");
   });
 
   it("keeps the explanation, text version and lite controls working", () => {
