@@ -1,7 +1,7 @@
 import { lazy, startTransition, Suspense, useEffect, useLayoutEffect, useState, type ReactNode } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { Menu, Search } from "lucide-react";
-import { pages, site, ui } from "@/data/content";
+import { pages, projectPath, projects, site, ui } from "@/data/content";
 import { whenIdle } from "@/lib/idle";
 import { preloadPages } from "@/pages/sections";
 import { useLite } from "./lite";
@@ -31,7 +31,8 @@ export default function SiteLayout() {
   const { pathname: path, hash } = useLocation();
   const pathname = path.replace(/\/+$/, "") || "/";
   const page = pages.find((p) => p.path === pathname);
-  const pageId = page?.id ?? (pathname === "/cv" ? "cv" : "missing");
+  const project = projects.find((item) => projectPath(item) === pathname);
+  const pageId = page?.id ?? (project ? "projects" : pathname === "/cv" ? "cv" : "missing");
   const { lite, motionEnabled } = useLite();
   const [menuOpen, setMenuOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -49,10 +50,10 @@ export default function SiteLayout() {
 
   useLayoutEffect(() => {
     document.documentElement.dataset.page = pageId;
-    document.title = `${page?.title ?? (pageId === "cv" ? ui.cv : ui.notFound)} | ${site.name}`;
+    document.title = `${page?.title ?? project?.title ?? (pageId === "cv" ? ui.cv : ui.notFound)} | ${site.name}`;
     if (!hash) window.scrollTo({ top: 0, behavior: "instant" });
     setMenuOpen(false);
-  }, [pathname, pageId, page, hash]);
+  }, [pathname, pageId, page, project, hash]);
 
   const links = (mobile = false) => navigationPages.map((page) => (
     <PageNavLink key={page.id} to={page.path} mobile={mobile} onNavigate={() => setMenuOpen(false)}>{page.title}</PageNavLink>

@@ -10,9 +10,9 @@ type View = "model" | "picture";
 const views: { id: View; label: string }[] = [{ id: "model", label: ui.tryIt }, { id: "picture", label: ui.picture }];
 
 /** The picture, or a small working model of the project's idea when there is one. */
-function Media({ project }: { project: Project }) {
+function Media({ project, first }: { project: Project; first: View }) {
   const id = modelOf(project);
-  const [view, setView] = useState<View>("model");
+  const [view, setView] = useState<View>(first);
   const Model = id && models[id];
   return (
     <div className="project-media">
@@ -24,14 +24,16 @@ function Media({ project }: { project: Project }) {
   );
 }
 
-export default function ProjectDetails({ project, position, onStep }: { project: Project; position: string; onStep: (step: number) => void }) {
+/** Shown in the dialog, or as a whole page with the picture first. */
+export default function ProjectDetails({ project, position, onStep, page = false }: { project: Project; position: string; onStep: (step: number) => void; page?: boolean }) {
+  const [Title, Line] = page ? ["h1", "p"] as const : [DialogTitle, DialogDescription] as const;
   const facts = ([[ui.projectProblem, project.problem], [ui.projectApproach, project.approach], [ui.projectResult, project.result]] as const).filter(([, value]) => value);
   return <>
-    <Media key={project.title} project={project} />
+    <Media key={project.title} project={project} first={page ? "picture" : "model"} />
     <div className="project-text">
       <p className="text-sm text-kicker">{project.tag}</p>
-      <DialogTitle className="mt-1.5 text-balance text-[2rem] font-extrabold leading-none tracking-[-0.042em] text-heading">{project.title}</DialogTitle>
-      <DialogDescription className="mt-2.5 text-[17px] leading-snug text-supporting">{project.line}</DialogDescription>
+      <Title className="mt-1.5 text-balance text-[2rem] font-extrabold leading-none tracking-[-0.042em] text-heading">{project.title}</Title>
+      <Line className="mt-2.5 text-[17px] leading-snug text-supporting">{project.line}</Line>
       {project.summary && <p className="mt-5 leading-relaxed">{project.summary}</p>}
       {facts.length > 0 && <dl className="facts">{facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>}
       <p className="project-tags">{project.tags.join(", ")}</p>

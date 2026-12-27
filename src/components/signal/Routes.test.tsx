@@ -1,11 +1,12 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
-import { awards, pages, projectModels, projects, site, ui, work } from "@/data/content";
+import { awards, pages, projectModels, projectPath, projects, site, ui, work } from "@/data/content";
 import ContentPage from "@/pages/ContentPage";
 import { sectionImports } from "@/pages/sections";
 import Cv from "@/pages/Cv";
 import NotFound from "@/pages/NotFound";
+import ProjectPage from "@/pages/ProjectPage";
 import { LiteProvider } from "./lite";
 import SiteLayout from "./SiteLayout";
 
@@ -16,6 +17,7 @@ function visit(path: string) {
         <Routes>
           <Route element={<SiteLayout />}>
             {pages.map(({ path, id }) => id !== "story" && <Route key={id} path={path} element={<ContentPage pageId={id} />} />)}
+            <Route path="/projects/:id" element={<ProjectPage />} />
             <Route path="/cv" element={<Cv />} />
             <Route path="*" element={<NotFound />} />
           </Route>
@@ -66,12 +68,12 @@ describe("archive routes", () => {
     vi.stubGlobal("localStorage", { getItem: () => "0", setItem: vi.fn() });
     const { container } = visit("/projects");
     const index = within(await screen.findByRole("navigation", { name: ui.allProjects }));
-    expect(index.getAllByRole("button")).toHaveLength(projects.length);
+    expect(index.getAllByRole("link").map((link) => link.getAttribute("href")).sort()).toEqual(projects.map(projectPath).sort());
     const front = () => container.querySelector(".drum-words h2")?.textContent;
     expect(front()).toBe(projects[0].title);
     fireEvent.click(screen.getByRole("button", { name: ui.previousProject }));
     expect(front()).toBe(projects[projects.length - 1].title);
-    fireEvent.click(index.getByRole("button", { name: "GeoNDC Monitor" }));
+    fireEvent.click(index.getByRole("link", { name: "GeoNDC Monitor" }));
     expect(front()).toBe("GeoNDC Monitor");
     expect(await screen.findByRole("dialog", { name: "GeoNDC Monitor" })).toBeVisible();
   });
@@ -103,6 +105,22 @@ describe("archive routes", () => {
     visit("/projects?project=3d-cure");
     fireEvent.keyDown(await screen.findByRole("dialog", { name: "3D CURE" }), { key: "ArrowRight" });
     expect(await screen.findByRole("dialog", { name: projects[2].title })).toBeVisible();
+  });
+
+  it("gives every project its own page, and steps to the next one", async () => {
+    visit(projectPath(projects[0]));
+    expect(screen.getByRole("heading", { level: 1, name: projects[0].title })).toBeVisible();
+    expect(document.title).toBe(`${projects[0].title} | ${site.name}`);
+    expect(document.documentElement.dataset.page).toBe("projects");
+    expect(screen.getByText(projects[0].approach ?? "")).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: ui.nextProject }));
+    expect(await screen.findByRole("heading", { level: 1, name: projects[1].title })).toBeVisible();
+  });
+
+  it("answers an unknown project with the not-found page", () => {
+    visit("/projects/nothing-here");
+    expect(screen.getByRole("heading", { level: 1, name: ui.notFound })).toBeVisible();
+    expect(document.documentElement.dataset.page).toBe("missing");
   });
 
   it("shows every award's result at once, and turns a tile over for its story", async () => {

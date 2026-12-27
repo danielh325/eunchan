@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
+import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight, Play } from "lucide-react";
 import AssetImage from "@/components/AssetImage";
 import { areaColours } from "@/components/stage/areaColours";
 import StageSlot from "@/components/stage/StageSlot";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
-import { modelOf, projectAreas, projects, slug, ui, type Project } from "@/data/content";
+import { modelOf, projectAreas, projectPath, projects, slug, ui, type Project } from "@/data/content";
 import { useLite } from "./lite";
 import ProjectDetails from "./ProjectDetails";
 import { useFilter } from "./useFilter";
@@ -62,6 +63,14 @@ function Index({ front, onFront, onOpen }: { front: number; onFront: (index: num
   const leave = () => clearTimeout(rest.current);
   const enter = (event: PointerEvent, index: number) => { leave(); if (event.pointerType === "mouse") rest.current = setTimeout(() => onFront(index), HOVER_MS); };
   useEffect(() => leave, []);
+  // Each name is a real link, so search engines and new tabs reach its page; a plain click stays here.
+  const pick = (event: MouseEvent, index: number) => {
+    leave();
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    onFront(index);
+    onOpen(index);
+  };
   return (
     <section className="section">
     <h2 className="section-title">{ui.allProjects}</h2>
@@ -69,9 +78,9 @@ function Index({ front, onFront, onOpen }: { front: number; onFront: (index: num
       {byArea.map(({ area, colour, items }) => <section key={area} style={{ "--area": colour } as React.CSSProperties}>
         <h3 className="group-label">{area}</h3>
         <ul>{items.map(({ project, index }) => <li key={project.title}>
-          <button type="button" aria-haspopup="dialog" aria-current={index === front || undefined} onPointerEnter={(event) => enter(event, index)} onPointerLeave={leave} onFocus={(event) => { if (event.currentTarget.matches(":focus-visible")) onFront(index); }} onClick={() => { leave(); onFront(index); onOpen(index); }}>
+          <Link to={projectPath(project)} aria-haspopup="dialog" aria-current={index === front || undefined} onPointerEnter={(event) => enter(event, index)} onPointerLeave={leave} onFocus={(event) => { if (event.currentTarget.matches(":focus-visible")) onFront(index); }} onClick={(event) => pick(event, index)}>
             {project.title}{modelOf(project) && <Play role="img" aria-label={ui.tryIt} size={11} fill="currentColor" />}
-          </button>
+          </Link>
         </li>)}</ul>
       </section>)}
     </nav>

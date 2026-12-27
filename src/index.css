@@ -391,10 +391,10 @@
   .drum-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-top: 1.4rem; }
   .drum-caption > .stage-hint { grid-column: 1 / -1; margin-top: 1.1rem; font-variant-numeric: tabular-nums; }
   .drum-index h3 { color: var(--area); }
-  .drum-index button { display: flex; align-items: center; gap: 0.5rem; width: 100%; min-height: 2.75rem; padding: 0.5rem 0; text-align: left; font-size: 1.125rem; font-weight: 650; letter-spacing: -0.035em; line-height: 1.2; color: hsl(var(--supporting)); transition: color 120ms; -webkit-tap-highlight-color: transparent; }
-  .drum-index button svg { flex-shrink: 0; color: var(--area); }
-  .drum-index button[aria-current] { color: var(--area); }
-  @media (hover: hover) { .drum-index button:hover { color: var(--area); } }
+  .drum-index a { display: flex; align-items: center; gap: 0.5rem; width: 100%; min-height: 2.75rem; padding: 0.5rem 0; text-align: left; font-size: 1.125rem; font-weight: 650; letter-spacing: -0.035em; line-height: 1.2; color: hsl(var(--supporting)); transition: color 120ms; -webkit-tap-highlight-color: transparent; }
+  .drum-index a svg { flex-shrink: 0; color: var(--area); }
+  .drum-index a[aria-current] { color: var(--area); }
+  @media (hover: hover) { .drum-index a:hover { color: var(--area); } }
   @media (max-width: 599px) {
     .drum { margin-inline: -1.25rem; }
     .drum-caption { grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 0.5rem; }
@@ -422,6 +422,7 @@
   .project-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; }
   .project-tags { margin-top: 1.35rem; font-size: 0.9375rem; color: hsl(var(--muted-foreground)); }
   .project-dialog > button.absolute { border-radius: 999px; background: hsl(var(--background) / 0.8); color: hsl(var(--heading)); opacity: 1; top: 0.75rem; right: 0.75rem; }
+  .project-page { display: grid; margin-top: 1.25rem; overflow: hidden; border: 1px solid hsl(var(--border)); border-radius: 1.25rem; background: hsl(var(--card)); }
   .facts { display: grid; gap: 1rem; margin-top: 1.35rem; }
   .facts dt { font-size: 0.875rem; font-weight: 700; color: hsl(var(--signal)); }
   .facts dd { margin-top: 0.15rem; font-size: 1rem; line-height: 1.5; color: hsl(var(--foreground)); }

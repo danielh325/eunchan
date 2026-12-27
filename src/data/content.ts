@@ -584,6 +584,8 @@ export const workSubnav = [
 export const awardsSubnav = [{ href: "#honors", label: "Honors" }, { href: "#certifications", label: "Programs" }];
 /** URL-safe id for list selections. */
 export const slug = (text: string) => text.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+/** Where a project has its own page. */
+export const projectPath = (project: Project) => `/projects/${slug(project.title)}`;
 
 /** Small working models shown with some projects, by slug. They explain the idea; they are not the project's own code. */
 export const projectModels = {

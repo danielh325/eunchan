@@ -1,14 +1,6 @@
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Twitterbot
-Allow: /
-
-User-agent: facebookexternalhit
-Allow: /
-
 User-agent: *
 Allow: /
+# Has a phone number in it. /cv holds the same record.
+Disallow: /Eunchan_Hwang_Resume_CV.pdf
+
+Sitemap: https://eunchan.dev/sitemap.xml

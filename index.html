@@ -13,6 +13,10 @@
     <link rel="preload" href="/src/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
     <style>html{background:#07161a}</style>
     <script>
+      // The old Lovable address sends visitors and search engines to the real one.
+      if (location.hostname === "eunchan.lovable.app") location.replace("https://eunchan.dev" + location.pathname + location.search + location.hash);
+    </script>
+    <script>
       // A cached page can name files that a newer release removed. Reload once to get the current one.
       (function () {
         function refresh() {
@@ -36,19 +40,6 @@
     <meta name="twitter:title" content="Eunchan Hwang | Medical imaging AI and prosthetics at Duke" />
     <meta name="twitter:description" content="I build AI for medical scans at Duke and started 3D CURE, which makes low-cost 3D-printed prosthetics in Ethiopia." />
     <meta name="twitter:image" content="%VITE_SITE_URL%/og-image.jpg" />
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Eunchan Hwang",
-      "jobTitle": "Medical Imaging AI Researcher",
-      "email": "mailto:eunchan.hwang@duke.edu",
-      "url": "%VITE_SITE_URL%/",
-      "affiliation": { "@type": "CollegeOrUniversity", "name": "Duke University" },
-      "sameAs": ["https://scholar.google.com/citations?user=YrZVmdQAAAAJ", "https://github.com/danielh325", "https://www.linkedin.com/in/eunchan-hwang"],
-      "knowsAbout": ["Medical Imaging", "Machine Learning", "Conformal Prediction", "Computer Vision", "Biomedical Engineering", "3D Printing", "Prosthetics"]
-    }
-    </script>
   </head>
   <body>
     <div id="root"></div>

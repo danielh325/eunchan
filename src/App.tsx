@@ -6,6 +6,7 @@ import SiteLayout from "./components/signal/SiteLayout";
 const Cv = lazy(() => import("./pages/Cv"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const ContentPage = lazy(() => import("./pages/ContentPage"));
+const ProjectPage = lazy(() => import("./pages/ProjectPage"));
 
 export const basename = import.meta.env.BASE_URL.replace(/\/$/, "");
 
@@ -16,6 +17,7 @@ export const AppRoutes = () => (
       <Route path="/work" element={<ContentPage pageId="work" />} />
       <Route path="/research" element={<ContentPage pageId="research" />} />
       <Route path="/projects" element={<ContentPage pageId="projects" />} />
+      <Route path="/projects/:id" element={<ProjectPage />} />
       <Route path="/awards" element={<ContentPage pageId="awards" />} />
       <Route path="/gallery" element={<ContentPage pageId="gallery" />} />
       <Route path="/cv" element={<Cv />} />
