@@ -59,6 +59,7 @@ import paperKspaceAsset from "@/assets/paper-kspace-page1-png.webp.asset.json";
 import paperMixstyleAsset from "@/assets/paper-mixstyle-page1-png.webp.asset.json";
 import paperWolframHandAsset from "@/assets/paper-wolfram-hand-page1-png.webp.asset.json";
 import paperWolframFemAsset from "@/assets/paper-wolfram-fem-page1-png.webp.asset.json";
+import paperKneeLabelsAsset from "@/assets/paper-knee-labels-page1-png.webp.asset.json";
 import kairosScreensAsset from "@/assets/thumb-kairos.webp.asset.json";
 import logoDiana from "@/assets/logos/diana.webp.asset.json";
 import logoRsna from "@/assets/logos/rsna.webp.asset.json";
@@ -123,6 +124,7 @@ const paperKspace = paperKspaceAsset.url;
 const paperMixstyle = paperMixstyleAsset.url;
 const paperWolframHand = paperWolframHandAsset.url;
 const paperWolframFem = paperWolframFemAsset.url;
+const paperKneeLabels = paperKneeLabelsAsset.url;
 const kairosScreens = kairosScreensAsset.url;
 
 export type LinkItem = { label: string; href: string };
@@ -274,6 +276,14 @@ export const publications: Publication[] = [
     results: [{ label: "Micro-F1", value: "0.83" }, { label: "MRI field strength", value: "0.064 T" }, { label: "Patients", value: "244" }],
     summary: "This paper is about checking the quality of 0.064 T brain MRI scans of children, for LISA 2026 Task 1a. The data has 244 patients and seven types of artifact. I used MRI physics to simulate zipper, motion and banding artifacts in 2-D k-space. The classifier knows the scan's orientation, combines slices with attention and uses a MambaOut-Small fine-tuned at 256×256. It got 0.83 micro-F1 on validation.",
     links: [{ label: "Paper", href: "https://papers.miccai.org/miccai-2026-sat/LISA_019.html" }],
+  },
+  {
+    key: "park2026knee", authors: ["Park, S.", "Jeong, H.", "Baek, S.", "Lee, K.", "Hwang, E.", "Kim, N."], year: 2026, status: "published", bibType: "misc",
+    title: "LLM Report Pseudo-Labeling for Multi-Label Knee MRI Classification: Shared Errors, Bounded Student Gains, and Evaluation Pitfalls",
+    venue: "arXiv preprint", image: paperKneeLabels, note: "MI2RL, Asan Medical Center",
+    results: [{ label: "Knee MRI studies", value: "4,407" }, { label: "Findings", value: "12" }, { label: "LLM label accuracy", value: "82% to 84%" }],
+    summary: "An LLM can read radiology reports and turn them into training labels for knee MRI models. We used data from the RSNA 2026 knee challenge to check whether a better LLM labeler also gives you a better image model. On the 58 studies with labels made from the images, six LLM setups got 82% to 84% of the labels right, and all six got the same 92 of 696 wrong. Adding a verifier or an agent didn't cut the errors, and refining the report labels didn't clearly improve the image models.",
+    links: [{ label: "Paper", href: "https://arxiv.org/abs/2612.03312" }, { label: "GitHub", href: "https://github.com/altakori/rsna-knee-report-pseudolabels" }],
   },
   {
     key: "garhyan2026bkp", authors: ["Garhyan, A.", "Hwang, E.", "Chen, B.", "Ahmed, S."], year: 2026, status: "published", bibType: "misc",
@@ -573,7 +583,7 @@ export type PageId = "story" | "work" | "research" | "projects" | "awards" | "ga
 export const pages: { id: PageId; path: string; title: string; intro: string; preview: string }[] = [
   { id: "story", path: "/", title: "Story", intro: "I started with 3D-printed prosthetics in Addis Ababa and now do medical imaging research at Duke.", preview: "How I got from 3D-printed hands to medical scans" },
   { id: "work", path: "/work", title: "Work", intro: "The labs and hospitals I've worked with in Addis Ababa, Seoul and Durham, and the groups I help run.", preview: "The labs and hospitals I've worked with" },
-  { id: "research", path: "/research", title: "Research", intro: "My papers on TB screening, MRI quality and prosthetics. In the TB papers I wanted to know if a model trained at one hospital still works at another.", preview: "My papers on TB screening, MRI quality and prosthetics" },
+  { id: "research", path: "/research", title: "Research", intro: "My papers on TB screening, MRI and prosthetics. In the TB papers I wanted to know if a model trained at one hospital still works at another.", preview: "My papers on TB screening, MRI and prosthetics" },
   { id: "projects", path: "/projects", title: "Projects", intro: "Fifteen things I've built in medical AI, prosthetics, software and data science. If the code is public, I've linked it.", preview: "Fifteen things I've built" },
   { id: "awards", path: "/awards", title: "Awards", intro: "Scholarships, competitions and programs since 2024. Several of them were for 3D CURE.", preview: "Scholarships, competitions and programs" },
   { id: "gallery", path: "/gallery", title: "Gallery", intro: "Photos of patient fittings, new prints, classrooms and a few concerts.", preview: "Clinics, classrooms and a few concerts" },

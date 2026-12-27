@@ -87,7 +87,7 @@ describe("résumé-backed chapter metrics", () => {
     });
   });
   it("orders publications by status and newest year first", () => {
-    expect(publications.map((p) => p.key)).toEqual(["hwang2026tb", "hwang2026kspace", "garhyan2026bkp", "hwang2025mixstyle", "hwang2025hand", "ahri-tb-resistance"]);
+    expect(publications.map((p) => p.key)).toEqual(["hwang2026tb", "hwang2026kspace", "park2026knee", "garhyan2026bkp", "hwang2025mixstyle", "hwang2025hand", "ahri-tb-resistance"]);
     expect(publications.at(-1)?.status).toBe("in-prep");
   });
   it("describes the featured awards and removes the unsupported Wolfram acceptance claim", () => {

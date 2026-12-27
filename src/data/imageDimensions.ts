@@ -176,6 +176,9 @@ import asset105 from "@/assets/thumb-basketball.webp.asset.json";
 import asset106 from "@/assets/thumb-geondc.webp.asset.json";
 import asset107 from "@/assets/thumb-teen-research.webp.asset.json";
 import asset108 from "@/assets/thumb-early-websites.webp.asset.json";
+import asset109 from "@/assets/paper-knee-labels-page1-png.webp.asset.json";
+import asset109v0 from "@/assets/paper-knee-labels-page1-png-480.webp.asset.json";
+import asset109v1 from "@/assets/paper-knee-labels-page1-png-600.webp.asset.json";
 
 export const imageDimensions: Record<string, { width: number; height: number; srcSet: string }> = {
   [asset0.url]: { width: 1920, height: 1080, srcSet: [`${asset0.url} 1920w`].join(", ") },
@@ -287,4 +290,5 @@ export const imageDimensions: Record<string, { width: number; height: number; sr
   [asset106.url]: { width: 2400, height: 1350, srcSet: [`${asset106.url} 2400w`].join(", ") },
   [asset107.url]: { width: 2400, height: 1350, srcSet: [`${asset107.url} 2400w`].join(", ") },
   [asset108.url]: { width: 2400, height: 1350, srcSet: [`${asset108.url} 2400w`].join(", ") },
+  [asset109.url]: { width: 935, height: 1210, srcSet: [`${asset109v0.url} 480w`, `${asset109v1.url} 600w`, `${asset109.url} 935w`].join(", ") },
 };

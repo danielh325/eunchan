@@ -15,7 +15,7 @@ const keys = [...publications.map((paper) => paper.key), CLOSED];
 const OPENING_SLICE = 54; // the level of the highlighted nodule
 const windows = (Object.keys(ui.windows) as ScanWindow[]).map((id) => ({ id, label: ui.windows[id] }));
 
-/** Papers about something other than chest or brain imaging bring their own object. */
+/** Papers about something other than medical scans bring their own object. */
 const objects: Record<string, StageView> = { hwang2025hand: { kind: "hand" }, "ahri-tb-resistance": { kind: "helix" } };
 const hints = { hand: ui.exhibitHint, helix: ui.helixHint, volume: ui.volumeHint };
 
