@@ -390,7 +390,7 @@ export const projects: Project[] = [
     line: "Keeps TB screening accurate at a new hospital",
     problem: "A chest X-ray model trained at one hospital gets worse at another.",
     approach: "My paper trained a DenseNet-121 with MixStyle. For the live page I tuned RAD-DINO, a large chest X-ray model, on spots that doctors had marked as TB.",
-    result: "On 327 Shenzhen X-rays it never trained on, the new model gets an AUC of 0.977, up from 0.706 for the first one on the page. Across Shenzhen, Montgomery and Delhi it finds 92 of 100 people with TB and clears 84 of 100 without.",
+    result: "On all 662 Shenzhen X-rays, which it never trained on, the new model gets an AUC of 0.965, up from 0.696 for the first one on the page. Across Shenzhen, Montgomery and Delhi it finds 90 of 100 people with TB and clears 82 of 100 without (accuracy 0.86, precision 0.82, recall 0.90, F1 0.86).",
     tags: ["PyTorch", "RAD-DINO", "DenseNet", "MixStyle"],
     links: [{ label: "Website", href: "https://danielh325.github.io/tb/" }, { label: "GitHub", href: "https://github.com/danielh325/TB-CNN-model" }],
   },
