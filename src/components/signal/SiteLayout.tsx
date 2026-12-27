@@ -50,7 +50,7 @@ export default function SiteLayout() {
 
   useLayoutEffect(() => {
     document.documentElement.dataset.page = pageId;
-    document.title = `${page?.title ?? project?.title ?? (pageId === "cv" ? ui.cv : ui.notFound)} | ${site.name}`;
+    document.title = pathname === "/" ? ui.homeTitle : `${page?.title ?? project?.title ?? (pageId === "cv" ? ui.cv : ui.notFound)} | ${site.name}`;
     if (!hash) window.scrollTo({ top: 0, behavior: "instant" });
     setMenuOpen(false);
   }, [pathname, pageId, page, project, hash]);

@@ -1,4 +1,5 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { readFileSync } from "node:fs";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { awards, pages, projectModels, projectPath, projects, site, ui, work } from "@/data/content";
@@ -50,6 +51,13 @@ describe("archive routes", () => {
       expect(screen.getByRole("heading", { name: site.name })).toBeVisible();
       expect(screen.getByRole("button", { name: ui.print })).toBeVisible();
     }
+  });
+
+  // Search engines read the title after the page has started, so it has to match the one in index.html.
+  it("names the home page after the person, not the section", () => {
+    visit("/");
+    expect(document.title).toBe(ui.homeTitle);
+    expect(readFileSync("index.html", "utf8")).toContain(`<title>${ui.homeTitle}</title>`);
   });
 
   it("can change direction during a route animation without keeping stale pages", async () => {

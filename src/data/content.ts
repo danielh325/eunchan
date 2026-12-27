@@ -615,6 +615,7 @@ export type ModelId = keyof typeof projectModels;
 export const modelOf = (project: Project): ModelId | null => { const id = slug(project.title); return id in projectModels ? id as ModelId : null; };
 
 export const ui = {
+  homeTitle: "Eunchan Hwang | Medical imaging AI and prosthetics at Duke",
   handClose: "Close the hand", handOpen: "Open the hand", handHint: "Drag to turn it",
   search: "Search the site", details: "Details", moreHonors: "More honors",
   careerHint: "Each strip is a role, starting in 2023. Drag to spin it.",

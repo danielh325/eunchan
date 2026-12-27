@@ -55,6 +55,7 @@ async function finish(html: string, path: string, id: string) {
   return replaceOnce(html, '<div id="root"></div>', () => `<div id="root">${body}</div>`);
 }
 
+if (!shell.includes(`<title>${ui.homeTitle}</title>`)) throw new Error("index.html and ui.homeTitle name the home page differently");
 writeFileSync("dist/index.html", await finish(shell, "/", "story"));
 writeFileSync("dist/404.html", await finish(shell, "/404", "missing"));
 
