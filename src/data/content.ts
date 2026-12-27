@@ -399,7 +399,7 @@ export const projects: Project[] = [
     imageAlt: "The protein that BUB1B makes, in 3D, colored by how sure the predicted shape is",
     line: "Drug ideas for a child with a rare disease",
     problem: "Two changes in a gene called BUB1B leave a child with too little of one protein, so their cells can end up with the wrong number of chromosomes. The question was which existing drugs might help.",
-    approach: "The diagnosis came from team texdata, whose answer scored 100/100 against the clinical one. I started from there and searched ChEMBL, PrimeKG and TxGNN for drugs that could be repurposed.",
+    approach: "The diagnosis was already known. I started from it and searched ChEMBL, PrimeKG and TxGNN for drugs that could be repurposed.",
     result: "I found two lab compounds that keep the protein stable in living cells, which the usual database search misses. Nobody with the disease has tried them yet.",
     tags: ["Python", "ChEMBL", "TxGNN"],
     links: [{ label: "GitHub", href: "https://github.com/danielh325/EVA_MVA2026" }],
