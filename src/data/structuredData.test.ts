@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { pages, projectPath, projects, publications, site } from "./content";
 import { structuredData } from "./structuredData";
@@ -19,5 +20,16 @@ describe("facts for search engines", () => {
     for (const project of projects) expect(ofType(projectPath(project), "CreativeWork")[0]).toMatchObject({ name: project.title, url: site.url + projectPath(project) });
     expect(ofType("/research", "ScholarlyArticle")).toHaveLength(publications.filter((paper) => paper.status === "published").length);
     expect(new Set(projects.map(projectPath)).size).toBe(projects.length);
+  });
+
+  it("offers Google the prosthetic hand as the preview picture, not the profile photo", () => {
+    const [profile] = ofType("/", "ProfilePage");
+    const shared = [...readFileSync("index.html", "utf8").matchAll(/(?:og|twitter):image" content="%VITE_SITE_URL%([^"]+)"/g)].map((match) => match[1]);
+    expect(shared).toHaveLength(2);
+    for (const path of [...shared, String(profile.primaryImageOfPage).replace(site.url, "")]) {
+      expect(path).toContain("prosthetic-hand");
+      expect(existsSync(`public${path}`)).toBe(true);
+    }
+    expect(JSON.stringify(graph("/"))).not.toContain(site.profilePhoto);
   });
 });

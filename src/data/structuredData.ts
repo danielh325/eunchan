@@ -9,7 +9,7 @@ const creator = { "@id": PERSON };
 
 const person = {
   "@type": "Person", "@id": PERSON, name: site.name, alternateName: [site.fullName, "Daniel Hwang", "Hwang Eunchan", site.koreanName],
-  givenName: "Eunchan", familyName: "Hwang", url: `${site.url}/`, image: absolute(site.profilePhoto), email: `mailto:${site.email}`,
+  givenName: "Eunchan", familyName: "Hwang", url: `${site.url}/`, email: `mailto:${site.email}`,
   jobTitle: "Medical Imaging AI Researcher", description: `${site.positioning} ${site.credentials}.`,
   affiliation: { "@type": "CollegeOrUniversity", name: "Duke University", url: "https://duke.edu/" },
   sameAs: [...outside(socialLinks), "https://ousf.duke.edu/profile/eunchan-hwang/", "https://openreview.net/profile?id=~Eunchan_Hwang1", "https://orcid.org/0009-0001-1444-4169", "https://youngplanetleaders.org/leaders/Eunchan-Hwang"],
@@ -18,7 +18,7 @@ const person = {
 const website = { "@type": "WebSite", "@id": `${site.url}/#website`, url: `${site.url}/`, name: site.name, alternateName: new URL(site.url).host, inLanguage: "en", publisher: creator };
 
 const home = [
-  { "@type": "ProfilePage", "@id": `${site.url}/#profile`, url: `${site.url}/`, name: site.name, isPartOf: isPart, mainEntity: creator },
+  { "@type": "ProfilePage", "@id": `${site.url}/#profile`, url: `${site.url}/`, name: site.name, isPartOf: isPart, mainEntity: creator, primaryImageOfPage: absolute("/prosthetic-hand-square.jpg") },
   { "@type": "Organization", name: "3D CURE", url: "https://3d-cure.us/", founder: creator },
 ];
 
