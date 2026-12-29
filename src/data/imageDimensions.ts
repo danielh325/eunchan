@@ -179,6 +179,8 @@ import asset108 from "@/assets/thumb-early-websites.webp.asset.json";
 import asset109 from "@/assets/paper-knee-labels-page1-png.webp.asset.json";
 import asset109v0 from "@/assets/paper-knee-labels-page1-png-480.webp.asset.json";
 import asset109v1 from "@/assets/paper-knee-labels-page1-png-600.webp.asset.json";
+import asset110 from "@/assets/logos/perrin-institute.webp.asset.json";
+import asset111 from "@/assets/thumb-aurafall.webp.asset.json";
 
 export const imageDimensions: Record<string, { width: number; height: number; srcSet: string }> = {
   [asset0.url]: { width: 1920, height: 1080, srcSet: [`${asset0.url} 1920w`].join(", ") },
@@ -291,4 +293,6 @@ export const imageDimensions: Record<string, { width: number; height: number; sr
   [asset107.url]: { width: 2400, height: 1350, srcSet: [`${asset107.url} 2400w`].join(", ") },
   [asset108.url]: { width: 2400, height: 1350, srcSet: [`${asset108.url} 2400w`].join(", ") },
   [asset109.url]: { width: 935, height: 1210, srcSet: [`${asset109v0.url} 480w`, `${asset109v1.url} 600w`, `${asset109.url} 935w`].join(", ") },
+  [asset110.url]: { width: 180, height: 180, srcSet: [`${asset110.url} 180w`].join(", ") },
+  [asset111.url]: { width: 2400, height: 1350, srcSet: [`${asset111.url} 2400w`].join(", ") },
 };

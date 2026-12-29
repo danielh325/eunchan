@@ -72,8 +72,8 @@ describe("résumé-backed chapter metrics", () => {
     expect(publications.find((p) => p.key === "hwang2026kspace")?.results?.map((result) => result.value)).toEqual(["0.83", "0.064 T", "244"]);
   });
   it("gives every project its own real picture and one short line", () => {
-    expect(content.projects).toHaveLength(15);
-    expect(new Set(content.projects.map((project) => project.image)).size).toBe(15);
+    expect(content.projects).toHaveLength(16);
+    expect(new Set(content.projects.map((project) => project.image)).size).toBe(16);
     for (const project of content.projects) {
       expect(imageDimensions[project.image], project.title).toBeDefined();
       expect(project.line.length, project.title).toBeLessThanOrEqual(50);

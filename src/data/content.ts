@@ -76,6 +76,7 @@ import logoNeuromatch from "@/assets/logos/neuromatch.webp.asset.json";
 import logoJhu from "@/assets/logos/jhu.webp.asset.json";
 import logoMatsuo from "@/assets/logos/matsuo.webp.asset.json";
 import logoRoote from "@/assets/logos/roote.webp.asset.json";
+import logoPerrin from "@/assets/logos/perrin-institute.webp.asset.json";
 import logoRevisionVillage from "@/assets/logos/revision-village.webp.asset.json";
 import logoAwareness360 from "@/assets/logos/awareness-360.webp.asset.json";
 import logoIssea from "@/assets/logos/issea.webp.asset.json";
@@ -91,6 +92,7 @@ import projectBasketball from "@/assets/thumb-basketball.webp.asset.json";
 import projectGeondc from "@/assets/thumb-geondc.webp.asset.json";
 import projectTeenResearch from "@/assets/thumb-teen-research.webp.asset.json";
 import projectEarlyWebsites from "@/assets/thumb-early-websites.webp.asset.json";
+import projectAurafall from "@/assets/thumb-aurafall.webp.asset.json";
 
 const logo3dcure = logo3dcureAsset.url;
 const logoAhri = logoAhriAsset.url;
@@ -232,8 +234,8 @@ export const experienceGroups: ExperienceGroup[] = [
     { org: "Illumina Health Lab", role: "Researcher", dates: "Nov 2026–Present", location: "Remote", employment: "Part-time", logo: logoIllumina, bullets: [], tags: [] },
     { org: "Zalvanos Lab, Duke MEMS", short: "Zalvanos Lab", role: "Research Assistant", dates: "Oct 2026–Present", location: "Durham, NC", pi: "Michael Zalvanos", logo: logoDukeMems, bullets: [], tags: [] },
     { org: "Center for Virtual Imaging Trials (CVIT), Duke School of Medicine", short: "Duke CVIT", role: "Undergraduate Researcher", dates: "Sep 2026–Present", pi: "Joseph Lo", logo: logoDukeCvit, impact: "Right now I'm working on CT models that hold up from one hospital to the next. Conformal prediction flags the results you shouldn't trust.", bullets: ["To see whether Merlin's CT embeddings carry a race signal, I make counterfactual scans with GANs and diffusion models."], tags: [] },
-    { org: "MI2RL, Asan Medical Center", short: "MI2RL, Asan", role: "AI Engineering Research Intern", dates: "Jun 2026–Present", location: "Seoul", pi: "Namkug Kim", logo: logoAsan, impact: "My pipeline classifies thyroid ultrasounds, with about 240,000 images.", bullets: ["It uses foundation model embeddings, an attentional CNN with FiLM, and active learning.", "I also wrote two MICCAI 2026 workshop papers as the only author and placed in the top 1% of the RSNA 2026 knee challenge."], tags: [] },
-    { org: "MIT Critical Data", role: "Student Researcher", dates: "May 2026–Present", employment: "Part-time", logo: logoMitCriticalData, impact: "I study bias in HIV therapy guidelines.", bullets: ["I also use coreset selection to shrink large clinical datasets."], tags: [] },
+    { org: "MI2RL, Asan Medical Center", short: "MI2RL, Asan", role: "AI Engineering Research Intern", dates: "Jun 2026–Present", location: "Seoul", pi: "Namkug Kim", logo: logoAsan, impact: "My pipeline classifies thyroid ultrasounds, with about 240,000 images.", bullets: ["It uses foundation model embeddings, an attentional CNN with FiLM, and active learning.", "I'm on the team behind the lab's arXiv paper on labeling knee MRI scans from their reports, and placed in the top 1% of the RSNA 2026 knee challenge."], tags: [] },
+    { org: "MIT Critical Data", role: "Student Researcher", dates: "May 2026–Present", employment: "Part-time", logo: logoMitCriticalData, impact: "I study bias in HIV therapy guidelines.", bullets: ["I also work with researchers at MIT and Politecnico di Milano on coreset selection, which shrinks large clinical datasets. We want the smaller sets to stay fair."], tags: [] },
     { org: "Bioinformatics Dept., Armauer Hansen Research Institute", short: "Armauer Hansen (AHRI)", role: "Visiting Researcher", dates: "Feb 2026–Present", location: "Addis Ababa", logo: logoAhri, impact: "My pipeline checks about 100 M. tuberculosis isolates against the WHO catalogue and clusters them with Jaccard K-Modes.", bullets: ["It found three new resistance candidates (Rv3785, Rv0750 and ppsA). The manuscript is in preparation."], tags: [] },
     { org: "Stanford School of Medicine", short: "Stanford Medicine", role: "Research Assistant & Summer Fellow", dates: "Aug 2024–Oct 2026", logo: logoStanfordMedicine, impact: "I segmented CT and PET scans in Imalytics and designed a new mouse bed for MRI.", bullets: ["I was a remote research assistant for Dr. Frezghi Habte at the Center for Innovation in In-Vivo Imaging (SCi3). I wrote the DICOM compression and PACS pipelines for BiRAT and presented a poster at WMIC 2026.", "From June to August 2025 I was a summer fellow in Molecular Imaging Techniques and gave a symposium talk on using AI to analyze medical images."], tags: [] },
     { org: "Wolfram", short: "Wolfram summer research", role: "Wolfram High School Summer Research Fellow", dates: "Jun–Jul 2025", location: "Boston", logo: logoWolframSummer, impact: "I modeled how a prosthetic hand grips, using grasp maps and inverse kinematics.", bullets: ["I also simulated the stress and gait of a below-knee prosthetic, and presented at the Wolfram Technology Conference 2025."], tags: [] },
@@ -241,7 +243,7 @@ export const experienceGroups: ExperienceGroup[] = [
   ] },
   { id: "leadership", title: "Leadership", items: [
     { org: "3D CURE", role: "Founder & Bioengineer", dates: "Mar 2024–Present", location: "Addis Ababa", logo: logo3dcure, impact: "More than 150 patients have gotten our prosthetics, braces and casts, at about 60% lower cost.", bullets: ["We have agreements with 5 hospitals and 2 med-tech firms, and raised $5,000 with the NGO Dumari. We're also in NVIDIA Inception."], tags: [] },
-    { org: "Millennium Campus Network", role: "UN Millennium Fellow", dates: "Aug 2026–Present", location: "Duke, with a U.S. and MENA virtual exchange", logo: logoMcn, bullets: [], tags: [] },
+    { org: "Millennium Campus Network", role: "UN Millennium Fellow", dates: "Aug 2026–Dec 2026", location: "Duke, with a U.S. and MENA virtual exchange", logo: logoMcn, bullets: [], tags: [] },
     { org: "Moonshot Platform", role: "Moonshot Leader", dates: "Jun 2026–Present", location: "Prague", logo: logoMoonshot, bullets: [], tags: [] },
     { org: "Wolfram", short: "Wolfram|Alpha", role: "Wolfram|Alpha Student Ambassador", dates: "Aug 2025–Present", logo: logoWolfram, impact: "I mentor and judge at hackathons.", bullets: [], tags: [] },
   ] },
@@ -455,6 +457,16 @@ export const projects: Project[] = [
     links: [{ label: "Website", href: "https://danielh325.github.io/geondc/" }, { label: "GitHub", href: "https://github.com/danielh325/Teens-in-AI-challenge" }],
   },
   {
+    title: "Aurafall", area: "Software", tag: "Open-source Mac app", image: projectAurafall.url,
+    imageAlt: "Illustration of the Aurafall bar on a Mac, asking for a check before it sends an email",
+    line: "A Mac assistant that clicks and types for you",
+    problem: "Plenty of small jobs on a computer are just clicking and typing.",
+    approach: "Aurafall is a small glass bar that sees the screen and does what I ask in plain language. Speech is handled on the Mac, and it can run on Claude, DeepSeek, Kimi or a local model. OpenAI's Skydive gave me the idea.",
+    result: "The code is free under the MIT license. It's told to check before it sends, buys or permanently deletes anything, with a 10-second countdown to cancel.",
+    tags: ["Swift", "SwiftUI", "Kotlin", "Claude Code"],
+    links: [{ label: "GitHub", href: "https://github.com/danielh325/aurafall" }],
+  },
+  {
     title: "Teen Research Association", area: "Software", tag: "Web platform", image: projectTeenResearch.url,
     imageAlt: "The Teen Research Association home page",
     line: "Research opportunities and a journal for students",
@@ -502,8 +514,8 @@ export const awards: Honor[] = [
     description: "Set up in 1999 in memory of Diana, Princess of Wales, for young people who do social action and humanitarian work.",
   },
   {
-    kind: "competition", year: "2026", title: "RSNA Knee Abnormality Detection AI Challenge", figure: "Top 1%", figureLabel: "of 6,000+ teams", issuer: "RSNA", note: "Top 1% of 6,000+ teams", logo: logoRsna.url,
-    description: "The Radiological Society of North America runs this medical imaging competition on Kaggle every year.",
+    kind: "competition", year: "2026", title: "RSNA Knee Abnormality Detection AI Challenge", figure: "Top 1%", figureLabel: "of 6,000+ teams", issuer: "RSNA", note: "Silver medal, top 1% of 6,000+ teams", logo: logoRsna.url,
+    description: "The Radiological Society of North America runs this medical imaging competition on Kaggle every year. Mine was a silver medal finish.",
   },
   {
     kind: "competition", year: "2026", title: "Conrad Challenge Innovator & Finalist", figure: "Finalist", figureLabel: "in Health & Nutrition", note: "Health & Nutrition (Conrad)", logo: logoConrad.url,
@@ -550,6 +562,10 @@ export const honors: string[] = awards.map((a) => [a.year, a.title, a.issuer, a.
 export type Program = { title: string; issuer?: string; year: number; description?: string; logo: string };
 export const programs: Program[] = [
   {
+    title: "Alan Turing AI Policy Fellowship", issuer: "Perrin Institute", year: 2026, logo: logoPerrin.url,
+    description: "A six-month remote fellowship. I'm on the Public Policy Team with two other fellows.",
+  },
+  {
     title: "RISE-MICCAI Publication Accelerator", issuer: "MICCAI Society", year: 2026, logo: logoMiccai.url,
     description: "A MICCAI Society network, started in 2020, for researchers from underrepresented regions.",
   },
@@ -584,7 +600,7 @@ export const pages: { id: PageId; path: string; title: string; intro: string; pr
   { id: "story", path: "/", title: "Story", intro: "I started with 3D-printed prosthetics in Addis Ababa and now do medical imaging research at Duke.", preview: "How I got from 3D-printed hands to medical scans" },
   { id: "work", path: "/work", title: "Work", intro: "The labs and hospitals I've worked with in Addis Ababa, Seoul and Durham, and the groups I help run.", preview: "The labs and hospitals I've worked with" },
   { id: "research", path: "/research", title: "Research", intro: "My papers on TB screening, MRI and prosthetics. The TB ones ask if a model trained at one hospital still works at another.", preview: "My papers on TB screening, MRI and prosthetics" },
-  { id: "projects", path: "/projects", title: "Projects", intro: "Fifteen things I've built in medical AI, prosthetics, software and data science. The code is linked wherever it's public.", preview: "Fifteen things I've built" },
+  { id: "projects", path: "/projects", title: "Projects", intro: "Sixteen things I've built in medical AI, prosthetics, software and data science. The code is linked wherever it's public.", preview: "Sixteen things I've built" },
   { id: "awards", path: "/awards", title: "Awards", intro: "Scholarships, competitions and programs since 2024. Several of them were for 3D CURE.", preview: "Scholarships, competitions and programs" },
   { id: "gallery", path: "/gallery", title: "Gallery", intro: "Photos of patient fittings, new prints, classrooms and a few concerts.", preview: "Clinics, classrooms and a few concerts" },
 ];

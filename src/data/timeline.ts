@@ -7,11 +7,12 @@ const count = (name: string, year: string) => {
   return Number(year) * 12 + month;
 };
 
-/** "Aug 2024–Oct 2026", "Jun–Jul 2025" or "Mar 2024–Present" as months since year 0, last month included. */
+/** "Aug 2024–Oct 2026", "Jun–Jul 2025" or "Mar 2024–Present" as months since year 0, last month included but never past today. */
 export function span(dates: string, now = new Date()): [number, number] {
   const [from, to] = dates.split("–").map((part) => part.trim().split(" "));
   const [endMonth, endYear] = to;
-  const end = endMonth === "Present" ? now.getFullYear() * 12 + now.getMonth() + now.getDate() / 31 : count(endMonth, endYear) + 1;
+  const today = now.getFullYear() * 12 + now.getMonth() + now.getDate() / 31;
+  const end = endMonth === "Present" ? today : Math.min(today, count(endMonth, endYear) + 1);
   return [count(from[0], from[1] ?? endYear), end];
 }
 
