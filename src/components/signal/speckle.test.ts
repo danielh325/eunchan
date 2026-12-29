@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { decodeSpeckle, SCAN_CHAPTERS, SCAN_POINTS, type ParticlePalette } from "./speckle";
+import { decodeSpeckle, PHONE_POINTS, SCAN_CHAPTERS, SCAN_POINTS, type ParticlePalette } from "./speckle";
 
 const palette: ParticlePalette = {
   base: [106 / 255, 166 / 255, 240 / 255], light: [232 / 255, 240 / 255, 250 / 255],
@@ -49,6 +49,16 @@ describe("packed scan data", () => {
     const desktop = decodeSpeckle(data, 12000, palette);
     const mobile = decodeSpeckle(data, 5000, palette);
     expect(Array.from(mobile[0].pos)).toEqual(Array.from(desktop[0].pos.slice(0, 15000)));
+  });
+
+  it("reads the phone file, which packs 5,000 points per shape", () => {
+    const data = new Uint8ClampedArray(200 * 200 * 4);
+    data[(3 * PHONE_POINTS + 7) * 4] = 255;
+    data[(7 * PHONE_POINTS + 7) * 4] = 255;
+    const mouse = decodeSpeckle(data, PHONE_POINTS, palette)[3];
+    expect(mouse.pos[7 * 3]).toBeCloseTo(2.1);
+    expect(mouse.lum[7]).toBe(1);
+    expect(() => decodeSpeckle(data, PHONE_POINTS + 1, palette)).toThrow();
   });
 
   it("returns no scans when fetching fails so procedural shapes remain available", async () => {

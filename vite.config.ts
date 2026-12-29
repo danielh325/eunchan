@@ -11,16 +11,16 @@ function resolveBasePath(): string {
   return withLeading.endsWith("/") ? withLeading : `${withLeading}/`;
 }
 
-/** Image pointers store root-relative URLs; prefix them when the site lives under a sub-path. */
+/** Ships only the URL of each image pointer, under the sub-path when the site has one. */
 function assetPointerBase(basePath: string): Plugin {
   return {
     name: "asset-pointer-base",
     enforce: "pre",
     transform(code, id) {
-      if (basePath === "/" || !id.split("?")[0].endsWith(ASSET_POINTER_SUFFIX)) return null;
+      if (!id.split("?")[0].endsWith(ASSET_POINTER_SUFFIX)) return null;
       const pointer = JSON.parse(code);
       if (typeof pointer.url !== "string" || !pointer.url.startsWith("/")) return null;
-      return { code: JSON.stringify({ ...pointer, url: basePath + pointer.url.slice(1) }), map: null };
+      return { code: JSON.stringify({ url: basePath + pointer.url.slice(1) }), map: null };
     },
   };
 }

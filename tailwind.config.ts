@@ -3,7 +3,8 @@ import type { Config } from "tailwindcss";
 export default {
   darkMode: ["class"],
   future: { hoverOnlyWhenSupported: true },
-  content: ["./pages/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
+  // The CSS is inlined in every page, so the ui files nothing imports are left out. Add a file here when you start using it.
+  content: ["./src/**/*.{ts,tsx}", "!./src/components/ui/!(button|command|dialog|sheet|sonner|toast).tsx"],
   prefix: "",
   theme: {
     container: {

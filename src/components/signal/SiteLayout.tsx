@@ -9,8 +9,10 @@ import Hud from "./Hud";
 import { useFlow } from "./useFlow";
 import Wordmark from "./Wordmark";
 
-const Stage = lazy(() => import("@/components/stage/Stage"));
-const Overlays = lazy(() => import("./Overlays"));
+// A failed download leaves that piece out instead of blanking the page.
+const nothing = () => ({ default: () => null });
+const Stage = lazy(() => import("@/components/stage/Stage").catch(nothing));
+const Overlays = lazy(() => import("./Overlays").catch(() => ({ default: (() => null) as unknown as typeof import("./Overlays").default })));
 const PRELOAD_AFTER_MS = 4000;
 const navigationPages = pages.filter((page) => page.id !== "story");
 

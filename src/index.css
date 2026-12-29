@@ -528,7 +528,7 @@
   .chapter-hero { align-items: stretch; min-height: 100svh; padding: 4.75rem 1.25rem 1.25rem; }
   .story-grab { inset: 60px 0 auto 0; height: calc(var(--object-zone) - 60px); }
   .hero-title { z-index: 10; margin-top: auto; font-size: clamp(3rem, 19.6vw, 11rem); }
-  .chapter .hero-poster { --zone: max(152px, 44svh); --s: min(18.107svh, 20vw, (var(--zone) - 72px) / 4.6); --x: 50%; --y: calc((72px + var(--zone)) / 2 - 0.14 * var(--s)); }
+  .chapter .hero-poster { --zone: max(152px, 44svh); --u: min(18.107svh, 20vw, (var(--zone) - 72px) / 4.6); --s: clamp(var(--u), (100svh - 371px) / 4.55, 1.6 * var(--u)); --x: 50%; --y: calc((72px + var(--zone)) / 2 - 2.29 * var(--u) + 2.15 * var(--s)); }
   .hero-copy { margin-block: 0.75rem 0; padding-top: 0; }
   .hero-line { font-size: 1.5rem; }
   .hero-grip { display: none; }
