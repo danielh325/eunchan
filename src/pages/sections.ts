@@ -12,6 +12,7 @@ export const loadPage = (id: SectionId) => Promise.all([import("./ContentPage"),
 
 /** Fetch the other pages' code (a few KB each) so navigation is instant. */
 export function preloadPages() {
+  if (window.matchMedia("(pointer: coarse)").matches) return;
   if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return;
   import("./ContentPage").catch(() => undefined);
   Object.values(sectionImports).forEach((load) => { load().catch(() => undefined); });

@@ -642,7 +642,12 @@ h1.page-title { width: fit-content; view-transition-name: page-title; }
   }
 }
 
-/* Set by the stage when even its lowest resolution is slow: background blur is the next biggest cost. */
+/* A fixed blur over moving 3D would have to be recomposited on every scroll frame. */
+@media (pointer: coarse) {
+  .top-navigation { background: hsl(var(--background) / 0.96); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* Set by the stage when even its lowest resolution is slow. */
 [data-perf="low"] :is(.glass, .top-navigation) { background: hsl(var(--background) / 0.94); -webkit-backdrop-filter: none; backdrop-filter: none; }
 
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {

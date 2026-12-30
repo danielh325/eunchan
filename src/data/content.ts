@@ -50,7 +50,7 @@ import imgFittingAsset from "@/assets/gallery/fitting-patient-jpeg.webp.asset.js
 import imgVoronoiAsset from "@/assets/gallery/yellow-voronoi-brace-jpeg.webp.asset.json";
 import project3dcureAsset from "@/assets/thumb-3d-cure.webp.asset.json";
 import projectWolframAsset from "@/assets/thumb-hand.webp.asset.json";
-import projectStanfordAsset from "@/assets/thumb-birat.webp.asset.json";
+import projectStanfordAsset from "@/assets/project-birat-compress-1280.webp.asset.json";
 import projectSpringmassAsset from "@/assets/thumb-leg.webp.asset.json";
 import projectEatawayAsset from "@/assets/thumb-eataway.webp.asset.json";
 import profilePhotoAsset from "@/assets/profile-photo-jpeg.webp.asset.json";
@@ -363,13 +363,13 @@ export const projects: Project[] = [
   },
   {
     title: "BiRAT DICOM / PACS pipeline", area: "AI & imaging", tag: "Stanford SCi3", image: projectStanford,
-    imageAlt: "The BiRAT desktop app, with study folders lined up to compress",
+    imageAlt: "BiRAT Compress showing five PET/CT studies with file sizes and compression progress",
     line: "Compresses and backs up CT and PET scans",
     problem: "Preclinical CT and PET studies make large DICOM files that are slow to store and share.",
     approach: "My software compresses the DICOM files, and my pipelines back them up to PACS. I also used computer vision to segment the CT and PET scans.",
     result: "I presented it as a poster at WMIC 2026, and at Rice Innovation for Healthcare Access 2025.",
     tags: ["Python", "pydicom", "PACS", "Segmentation"],
-    links: [{ label: "Stanford SCi3", href: "https://med.stanford.edu/sci3.html" }, { label: "GitHub", href: "https://github.com/danielh325/BiRAT-Compression" }],
+    links: [{ label: "GitHub", href: "https://github.com/danielh325/BiRAT-Compression" }, { label: "Stanford SCi3", href: "https://med.stanford.edu/sci3.html" }],
   },
   {
     title: "Below-knee prosthetic: FEM + SLIP", area: "Hardware", tag: "Biomechanics", image: projectSpringmass,

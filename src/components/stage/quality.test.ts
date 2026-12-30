@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DPR_CAPS, nextQuality, startingQuality, type Quality } from "./quality";
+import { DPR_CAPS, mobileQuality, nextQuality, startingQuality, type Quality } from "./quality";
 
 /** Run windows against a device whose frame time depends on the chosen level. */
 const settle = (cost: (level: number) => number) => {
@@ -9,6 +9,10 @@ const settle = (cost: (level: number) => number) => {
 };
 
 describe("resolution governor", () => {
+  it("starts a phone at CSS-pixel resolution and can step down from there", () => {
+    expect(DPR_CAPS[mobileQuality.level]).toBe(1);
+    expect(DPR_CAPS[nextQuality(mobileQuality, 28).level]).toBe(0.75);
+  });
   it("leaves a fast device alone", () => expect(settle(() => 16.7).level).toBe(0));
   it("steps down only as far as a slow GPU needs", () => expect(settle((level) => [40, 28, 17, 12][level]).level).toBe(2));
   it("keeps full sharpness when the browser caps the frame rate", () => expect(settle(() => 33.3)).toMatchObject({ level: 0, settled: true }));

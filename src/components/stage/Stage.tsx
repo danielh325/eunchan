@@ -15,7 +15,7 @@ import Volume from "./Volume";
 import Words from "./Words";
 import { addAfterEffect, addEffect, advance, createRoot, invalidate } from "./glRoot";
 import { pageLock, release } from "./pageLock";
-import { DPR_CAPS, MAX_PIXELS, median, nextQuality, startingQuality } from "./quality";
+import { DPR_CAPS, MAX_PIXELS, mobileQuality, median, nextQuality, startingQuality, type Quality } from "./quality";
 import { pointer, useStageEntries, type Entry } from "./stageStore";
 import { CAMERA_Z, FOV, Studio, Warm } from "./studio";
 
@@ -35,9 +35,9 @@ const ADDRESS_BAR = 160; // px; a phone hiding its address bar is not a new wind
 const pixelRatio = (level: number) => Math.min(window.devicePixelRatio || 1, DPR_CAPS[level], Math.sqrt(MAX_PIXELS / (window.innerWidth * window.innerHeight)));
 
 /** Lowers the resolution when frames run slow, and drops the page's blur effects as a last step. */
-function Governor({ scene, onLevel }: { scene: string; onLevel: (level: number) => void }) {
+function Governor({ scene, initial, onLevel }: { scene: string; initial: Quality; onLevel: (level: number) => void }) {
   const setDpr = useThree((state) => state.setDpr);
-  const quality = useRef(startingQuality);
+  const quality = useRef(initial);
   const frames = useRef<number[]>([]);
   // A different scene costs a different amount, so it is measured afresh at the current level.
   useEffect(() => { quality.current = { ...quality.current, settled: false, before: null }; frames.current = []; }, [scene]);
@@ -86,7 +86,9 @@ export default function Stage({ page }: { page: string }) {
   const root = useRef<ReturnType<typeof createRoot> | null>(null);
   const count = useMemo(() => particleCountForDevice(window.innerWidth, navigator.hardwareConcurrency ?? 8), []);
   const [awake, setAwake] = useState(() => !document.hidden);
-  const [level, setLevel] = useState(0);
+  const [mobile] = useState(() => window.matchMedia("(pointer: coarse) and (max-width: 768px), (pointer: coarse) and (max-height: 500px)").matches);
+  const initial = mobile ? mobileQuality : startingQuality;
+  const [level, setLevel] = useState(initial.level);
   const [size, setSize] = useState({ width: 0, height: 0, top: 0, left: 0 });
 
   useEffect(() => {
@@ -135,8 +137,8 @@ export default function Stage({ page }: { page: string }) {
         // A change draws one frame, and with something to look at the loop below draws steadily. A hidden tab draws nothing.
         frameloop: awake ? "demand" : "never",
         camera: { position: [0, 0, CAMERA_Z], fov: FOV, near: 1, far: 40 },
-        gl: { antialias: true, alpha: true, powerPreference: "high-performance" },
-        shadows: "soft",
+        gl: { antialias: !mobile, alpha: true, powerPreference: "high-performance" },
+        shadows: mobile ? false : "soft",
         onCreated: ({ gl }) => {
           gl.toneMapping = THREE.NeutralToneMapping;
           gl.setClearColor(0x000000, 0);
@@ -147,8 +149,8 @@ export default function Stage({ page }: { page: string }) {
     root.current.render(
       <GLBoundary onFail={webglFailed}>
         <Studio />
-        <Governor scene={page} onLevel={setLevel} />
-        <Shadows />
+        <Governor scene={page} initial={initial} onLevel={setLevel} />
+        {!mobile && <Shadows />}
         {!story && page !== "awards" && <Dust stir={page} motion={motion} />}
         {entries.map((entry) => (
           <Scene key={`${entry.id}-${entry.view.kind}`} entry={entry} motion={motion}>

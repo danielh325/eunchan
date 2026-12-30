@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { carried, pageLock, travels } from "./pageLock";
 import type { Entry } from "./stageStore";
 
@@ -26,7 +26,10 @@ describe("attaching the canvas to the page", () => {
 
   it("leaves the home story's canvas fixed to the screen", () => {
     const host = document.createElement("div");
-    scrollTo(50); pageLock()(host, [slot(2, "story", () => 0)], 800)();
+    const readTop = vi.fn(() => 0), entries = [slot(2, "story", readTop)], look = pageLock();
+    scrollTo(50); look(host, entries, 800)();
+    scrollTo(100); look(host, entries, 800)();
     expect(host.style.position).toBe("");
+    expect(readTop).not.toHaveBeenCalled();
   });
 });

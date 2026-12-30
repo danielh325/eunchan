@@ -7,6 +7,8 @@ const WORTH_IT = 0.88; // a step down has to cut frame time by at least 12%
 
 export type Quality = { level: number; settled: boolean; before: number | null };
 export const startingQuality: Quality = { level: 0, settled: false, before: null };
+// Start phones at CSS-pixel resolution even on a high-density screen.
+export const mobileQuality: Quality = { ...startingQuality, level: 2 };
 
 /**
  * One decision per measured window of frames. Resolution only stays lowered if

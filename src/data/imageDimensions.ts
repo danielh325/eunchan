@@ -25,7 +25,8 @@ import asset13 from "@/assets/project-climate-jpg.webp.asset.json";
 import asset14 from "@/assets/thumb-eataway.webp.asset.json";
 import asset15 from "@/assets/thumb-leg.webp.asset.json";
 import asset16 from "@/assets/project-stanford-jpg.webp.asset.json";
-import asset17 from "@/assets/thumb-birat.webp.asset.json";
+import asset17 from "@/assets/project-birat-compress-1280.webp.asset.json";
+import asset17v0 from "@/assets/project-birat-compress-640.webp.asset.json";
 import asset18 from "@/assets/project-tra-jpg.webp.asset.json";
 import asset19 from "@/assets/project-wolfram-jpg.webp.asset.json";
 import asset20 from "@/assets/thumb-hand.webp.asset.json";
@@ -200,7 +201,7 @@ export const imageDimensions: Record<string, { width: number; height: number; sr
   [asset14.url]: { width: 2400, height: 1350, srcSet: [`${asset14.url} 2400w`].join(", ") },
   [asset15.url]: { width: 2400, height: 1350, srcSet: [`${asset15.url} 2400w`].join(", ") },
   [asset16.url]: { width: 1024, height: 768, srcSet: [`${asset16.url} 1024w`].join(", ") },
-  [asset17.url]: { width: 2400, height: 1350, srcSet: [`${asset17.url} 2400w`].join(", ") },
+  [asset17.url]: { width: 1280, height: 760, srcSet: [`${asset17v0.url} 640w`, `${asset17.url} 1280w`].join(", ") },
   [asset18.url]: { width: 800, height: 512, srcSet: [`${asset18.url} 800w`].join(", ") },
   [asset19.url]: { width: 1024, height: 768, srcSet: [`${asset19.url} 1024w`].join(", ") },
   [asset20.url]: { width: 2400, height: 1350, srcSet: [`${asset20.url} 2400w`].join(", ") },
