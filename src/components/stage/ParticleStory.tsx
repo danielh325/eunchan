@@ -81,9 +81,9 @@ function handWeight(P: number) {
   return Math.max(1 - smooth(x), presence(CHAPTER.hand, P));
 }
 
-type Props = { el: HTMLElement; shown: boolean; count: number; gripped: boolean; onGrip: () => void; motionEnabled: boolean; wrap: MutableRefObject<HTMLDivElement | null>; labels: MutableRefObject<(HTMLSpanElement | null)[]> };
+type Props = { el: HTMLElement; shown: boolean; count: number; renderVolumes: boolean; gripped: boolean; onGrip: () => void; motionEnabled: boolean; wrap: MutableRefObject<HTMLDivElement | null>; labels: MutableRefObject<(HTMLSpanElement | null)[]> };
 
-export default function ParticleStory({ el, shown, count, gripped, onGrip, motionEnabled, wrap, labels }: Props) {
+export default function ParticleStory({ el, shown, count, renderVolumes, gripped, onGrip, motionEnabled, wrap, labels }: Props) {
   const shapes = useMemo(() => [...buildShapes(count), closingNoiseShape(count)], [count]);
   const outer = useRef<THREE.Group>(null);
   const inner = useRef<THREE.Group>(null);
@@ -295,6 +295,7 @@ export default function ParticleStory({ el, shown, count, gripped, onGrip, motio
         <PrintedInCloud stand={stand} built={built} />
       </group>
     </group>
-    <StoryScans stand={stand} arrived={arrived} motion={motionEnabled} />
+    {/* Phones keep the animated scan point clouds without the extra volume pass. */}
+    {renderVolumes && <StoryScans stand={stand} arrived={arrived} motion={motionEnabled} />}
   </>;
 }

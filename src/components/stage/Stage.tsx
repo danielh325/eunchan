@@ -154,7 +154,7 @@ export default function Stage({ page }: { page: string }) {
         {!story && page !== "awards" && <Dust stir={page} motion={motion} />}
         {entries.map((entry) => (
           <Scene key={`${entry.id}-${entry.view.kind}`} entry={entry} motion={motion}>
-            {entry.view.kind === "story" && <ParticleStory el={entry.el} shown={entry.onScreen && !covered} count={count} gripped={entry.view.gripped} onGrip={entry.view.onGrip} motionEnabled={motion} wrap={wrap} labels={labels} />}
+            {entry.view.kind === "story" && <ParticleStory el={entry.el} shown={entry.onScreen && !covered} count={count} renderVolumes={!mobile} gripped={entry.view.gripped} onGrip={entry.view.onGrip} motionEnabled={motion} wrap={wrap} labels={labels} />}
           </Scene>
         ))}
       </GLBoundary>,
